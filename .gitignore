@@ -5,3 +5,5 @@ dist/
 *-debug.log
 01.csv
 .local/
+functions/node_modules/
+functions/.secret.local

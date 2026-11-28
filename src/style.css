@@ -18,6 +18,8 @@
   --border-soft: #e5eae9;
   --soft: #f6f5f1;
   --body: #596b64;
+  --muted-foreground: #899591;
+  --muted-soft: #acb5b2;
   --foreground: #122b22;
 }
 * {
@@ -95,14 +97,16 @@ header {
   height: 64px;
   padding: 0 32px;
   border-bottom: 1px solid #e5eae9;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   background: #fff;
   position: relative;
   z-index: 2;
 }
 .brand {
+  grid-column: 2;
+  justify-self: center;
   font-size: 20px;
   font-weight: 600;
   text-decoration: none;
@@ -110,13 +114,9 @@ header {
   align-items: center;
   gap: 9px;
 }
-.brand-dot {
-  height: 6px;
-  width: 6px;
-  background: var(--primary);
-  border-radius: 50%;
-}
-nav {
+header nav {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   gap: 16px;
 }
@@ -141,6 +141,10 @@ nav {
   height: 2px;
   background: var(--primary);
 }
+.nav-admin {
+  color: var(--muted-soft);
+  font-weight: 400;
+}
 main {
   min-height: 65vh;
 }
@@ -152,6 +156,7 @@ main {
   border-bottom: 1px solid #e5eae9;
 }
 .hero {
+  text-align: center;
   padding: 76px 32px 58px;
   max-width: 1100px;
   margin: auto;
@@ -317,13 +322,17 @@ footer span + span {
   font-size: 28px;
 }
 .viewer-toolbar {
+  border-bottom: 1px solid #e5eae9;
+  font-size: 14px;
+}
+.viewer-toolbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   padding: 16px 32px;
-  border-bottom: 1px solid #e5eae9;
-  font-size: 14px;
 }
 .reading {
   max-width: 920px;
@@ -331,10 +340,11 @@ footer span + span {
   padding: 0 32px;
 }
 .quote-page {
-  min-height: calc(100svh - 64px);
+  height: 600px;
+  min-height: min-content;
   margin: 24px 0;
   padding: 48px 32px 36px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
@@ -631,14 +641,15 @@ legend {
     padding: 0 16px;
     height: auto;
     min-height: 64px;
-    flex-wrap: wrap;
     gap: 8px;
   }
   .brand {
     font-size: 18px;
   }
-  nav {
-    gap: 14px;
+  header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 12px;
   }
   .preview-note {
     padding: 10px 16px;
@@ -693,8 +704,8 @@ legend {
     padding: 32px 20px;
     gap: 36px;
   }
-  .viewer-toolbar {
-    padding: 12px 16px;
+  .viewer-toolbar-inner {
+    padding: 12px 20px;
   }
   footer {
     padding: 28px 16px;
@@ -803,6 +814,21 @@ html[data-page-direction]::view-transition-new(root) {
   animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+/* Keep navigation in its own stationary snapshot while the body slides. */
+html[data-page-direction] header {
+  view-transition-name: site-navigation;
+}
+html[data-page-direction]::view-transition-group(site-navigation) {
+  animation: none;
+  z-index: 1;
+}
+html[data-page-direction]::view-transition-old(site-navigation) {
+  display: none;
+}
+html[data-page-direction]::view-transition-new(site-navigation) {
+  animation: none;
   mix-blend-mode: normal;
 }
 html[data-page-direction="forward"]::view-transition-old(root) {

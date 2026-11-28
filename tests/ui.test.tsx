@@ -51,6 +51,7 @@ const q: Quote = {
   copyrightStatus: "approved",
 };
 beforeEach(() => {
+  localStorage.setItem("counsel.language", "ko");
   location.hash = "";
   vi.clearAllMocks();
   service.loadData.mockResolvedValue({ quotes: [q], tags });

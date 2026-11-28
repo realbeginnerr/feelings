@@ -8,6 +8,7 @@ export type Tag = {
   big3Ids: Big3[];
   isActive: boolean;
   quoteCount: number;
+  popularityRank?: number;
 };
 export type Quote = {
   id: string;
@@ -116,6 +117,56 @@ export function recommend(
       .map((x) => x.q),
     fallback: !direct.length && candidates.length > 0,
   };
+}
+export function createRound(
+  quotes: Quote[],
+  tags: Tag[],
+  selected: string[],
+  randomMode = false,
+  previousLast?: string,
+  random = Math.random,
+) {
+  const result = randomMode
+    ? {
+        quotes: shuffled(
+          quotes.filter(
+            (q) => q.status === "published" && q.copyrightStatus === "approved",
+          ),
+          random,
+        ),
+        fallback: false,
+      }
+    : recommend(quotes, tags, selected, random);
+  if (result.quotes.length > 1 && result.quotes[0].id === previousLast) {
+    const active = tags.filter((t) => t.isActive),
+      chosen = new Set(selected),
+      areas = new Set(
+        active.filter((t) => chosen.has(t.id)).flatMap((t) => t.big3Ids),
+      );
+    const score = (q: Quote) =>
+      randomMode
+        ? 0
+        : result.fallback
+          ? [
+              ...new Set(
+                active
+                  .filter((t) => q.emotionTagIds.includes(t.id))
+                  .flatMap((t) => t.big3Ids),
+              ),
+            ].filter((b) => areas.has(b)).length
+          : q.emotionTagIds.filter(
+              (id) => chosen.has(id) && active.some((t) => t.id === id),
+            ).length;
+    const other = result.quotes.findIndex(
+      (q, i) => i > 0 && score(q) === score(result.quotes[0]),
+    );
+    if (other > 0)
+      [result.quotes[0], result.quotes[other]] = [
+        result.quotes[other],
+        result.quotes[0],
+      ];
+  }
+  return result;
 }
 export type ImportRow = {
   line: number;

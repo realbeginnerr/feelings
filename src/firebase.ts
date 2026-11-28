@@ -13,6 +13,8 @@ import {
   getDocs,
   doc,
   runTransaction,
+  getDoc,
+  connectFirestoreEmulator,
 } from "firebase/firestore";
 import {
   emptyQuote,
@@ -39,6 +41,27 @@ const app = configured
   : null;
 export const auth = app ? getAuth(app) : null;
 const db = app ? getFirestore(app) : null;
+if(db && e.VITE_USE_EMULATORS==='true')connectFirestoreEmulator(db,'127.0.0.1',8085);
+let callableClient:Promise<import('firebase/functions').Functions>|null=null;
+export async function callStatistics<T>(name:string,data:unknown):Promise<T>{
+ if(!app)throw new Error('Firebase 연결 설정이 필요해요.');
+ if(!callableClient)callableClient=(async()=>{
+  if(e.VITE_USE_EMULATORS!=='true'){
+   if(!e.VITE_FIREBASE_APP_CHECK_SITE_KEY)throw new Error('App Check 설정이 필요해요.');
+   const {initializeAppCheck,ReCaptchaV3Provider}=await import('firebase/app-check');
+   initializeAppCheck(app,{provider:new ReCaptchaV3Provider(e.VITE_FIREBASE_APP_CHECK_SITE_KEY),isTokenAutoRefreshEnabled:true});
+  }
+  const {getFunctions,connectFunctionsEmulator}=await import('firebase/functions');const functions=getFunctions(app,e.VITE_FIREBASE_FUNCTIONS_REGION||'asia-northeast3');
+  if(e.VITE_USE_EMULATORS==='true')connectFunctionsEmulator(functions,'127.0.0.1',5001);
+  return functions;
+ })();
+ try{const {httpsCallable}=await import('firebase/functions');return (await httpsCallable<unknown,T>(await callableClient,name)(data)).data;}catch(error){callableClient=null;throw error;}
+}
+export type Statistics={emotionSelections:number;quoteViews:number;emotions:{id:string;count:number}[];quotes:{id:string;count:number}[]};
+export async function getStatistics():Promise<Statistics>{
+ const store=database();const [total,emotions,quotes]=await Promise.all([getDoc(doc(store,'counselStats','totals')),getDocs(collection(store,'counselEmotionStats')),getDocs(collection(store,'counselQuoteStats'))]);
+ return {emotionSelections:total.data()?.emotionSelections||0,quoteViews:total.data()?.quoteViews||0,emotions:emotions.docs.map(d=>({id:d.id,count:d.data().count||0})),quotes:quotes.docs.map(d=>({id:d.id,count:d.data().count||0}))};
+}
 export const ADMIN_EMAIL = "hijmjo@gmail.com";
 export async function login() {
   if (!auth) throw new Error("Firebase 연결 설정이 필요해요.");
@@ -78,10 +101,12 @@ export async function loadData(
     ),
     getDocs(admin ? ts : query(ts, where("isActive", "==", true))),
   ]);
-  return {
+  const result = {
     quotes: q.docs.map((d) => ({ ...d.data(), id: d.id }) as Quote),
     tags: t.docs.map((d) => ({ ...d.data(), id: d.id }) as Tag),
   };
+  if(!admin){try{const {statisticsEnabled}=await import('./statistics');if(statisticsEnabled){const order=await callStatistics<{groups:string[][]}>('getPublicTagOrder',{});const ranks=new Map(order.groups.flatMap((ids,index)=>ids.map(id=>[id,index] as const)));result.tags=result.tags.map(tag=>({...tag,popularityRank:ranks.get(tag.id)}));}}catch{/* Reading stays available if anonymous statistics are offline. */}}
+  return result;
 }
 function database() {
   if (!db) throw new Error("Firebase 설정 후 관리자 기능을 사용할 수 있어요.");

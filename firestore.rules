@@ -39,5 +39,23 @@ service cloud.firestore {
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['quoteId','active'])
     && request.resource.data.quoteId is string && request.resource.data.active is bool;
   }
+  match /counselStats/{id} {
+   allow read: if admin();
+   allow write: if false;
+  }
+  match /counselEmotionStats/{id} {
+   allow read: if admin();
+   allow write: if false;
+  }
+  match /counselQuoteStats/{id} {
+   allow read: if admin();
+   allow write: if false;
+  }
+  match /counselEventReceipts/{id} {
+   allow read, write: if false;
+  }
+  match /counselRateLimits/{id} {
+   allow read, write: if false;
+  }
  }
 }
