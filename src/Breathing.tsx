@@ -60,9 +60,9 @@ export function Breathing({
     setSecond(0);
   }
   return (
-    <main className="breathing">
+    <main className="guide">
       <h1>{t("4-6 호흡", "4-6 breathing")}</h1>
-      <p className="breathing-intro">
+      <p className="guide-intro">
         {t(
           "4초 동안 들이쉬고 6초 동안 내쉬어요. 숨을 참지 않아요.",
           "Breathe in for 4 seconds and out for 6. No breath holding.",
@@ -74,7 +74,7 @@ export function Breathing({
         style={{ transitionDuration: `${inhaling ? INHALE : EXHALE}s` }}
         aria-hidden="true"
       />
-      <p className="breathing-phase" role="status">
+      <p className="guide-phase" role="status">
         {status === "done"
           ? t("잘하셨어요", "Well done")
           : status === "paused"
@@ -85,7 +85,7 @@ export function Breathing({
                 : exhaleText
               : t("준비되면 시작해요", "Start when you are ready")}
       </p>
-      <p className="breathing-count">
+      <p className="guide-count">
         {active
           ? t(
               `${remaining}초 · ${round}/${ROUNDS}번째`,
@@ -93,7 +93,7 @@ export function Breathing({
             )
           : t("약 2분", "About 2 minutes")}
       </p>
-      <div className="breathing-actions">
+      <div className="guide-actions">
         {!active && (
           <button className="primary" onClick={start}>
             {status === "done"
@@ -139,7 +139,7 @@ export function Breathing({
         </button>
       </div>
       {status === "done" && (
-        <div className="breathing-next">
+        <div className="guide-next">
           <button className="text-button" onClick={() => onMenu("senses")}>
             {t("감각으로 가기", "Go to Senses")}
           </button>

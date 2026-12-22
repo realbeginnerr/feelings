@@ -57,6 +57,37 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("senses guide", () => {
+  it("reads each of the five steps and stops", () => {
+    location.hash = "#/senses";
+    render(<App />);
+    expect(document.title).toBe("감각");
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    for (let i = 0; i < 5; i++)
+      fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    expect(spoken()).toEqual([
+      "보이는 것 3개를 말해 보세요.",
+      "들리는 것 3개를 말해 보세요.",
+      "몸에 닿는 것 3개를 말해 보세요.",
+      "맡아지는 냄새 1개를 말해 보세요.",
+      "느껴지는 맛 1개를 말해 보세요.",
+      "잘하셨어요. 지금 여기에 있어요.",
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
+    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    screen.getByRole("button", { name: "시작" });
+  });
+  it("stays silent when muted", () => {
+    location.hash = "#/senses";
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "소리 끄기" }));
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    screen.getByText("2 / 5");
+    expect(spoken()).toEqual([]);
+  });
+});
+
 describe("breathing home", () => {
   it("guides 4 seconds in and 6 seconds out by voice without quote data", async () => {
     render(<App />);

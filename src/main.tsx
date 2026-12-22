@@ -29,6 +29,7 @@ import { SearchField } from "./SearchField";
 import { useNavigation, menuOf } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { Breathing } from "./Breathing";
+import { Senses } from "./Senses";
 import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
@@ -194,7 +195,13 @@ export function App() {
               onMenu={(page) => navigate({ page })}
             />
           )}
-          {(menu === "senses" || menu === "cbt") && (
+          {menu === "senses" && (
+            <Senses
+              language={language}
+              onMenu={(page) => navigate({ page })}
+            />
+          )}
+          {menu === "cbt" && (
             <main className="empty">
               <h1>{title}</h1>
               <p>{t("음성 가이드를 준비하고 있어요.", "The voice guide is coming soon.")}</p>
