@@ -26,7 +26,9 @@ import "./phase2.css";
 import { useAdminText, localizeError } from "./adminText";
 import { Visitor } from "./Visitor";
 import { SearchField } from "./SearchField";
-import { useNavigation } from "./navigation";
+import { useNavigation, menuOf } from "./navigation";
+import { MenuBar, menus } from "./MenuBar";
+import { Breathing } from "./Breathing";
 import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
@@ -41,6 +43,15 @@ export function App() {
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   const admin = !!user && user.email === ADMIN_EMAIL && user.emailVerified;
+  const menu = menuOf(route),
+    // 호흡·감각·CBT는 문장 데이터를 기다리지 않고 바로 연다.
+    needsData = menu === null || menu === "sentences";
+  const current = menus.find((m) => m.page === menu);
+  const title = current ? t(current.ko, current.en) : t("관리자", "Admin");
+  useEffect(() => {
+    // 문장 상세는 Visitor가 문장으로 제목을 정한다.
+    if (route.page !== "detail") document.title = title;
+  }, [title, route.page]);
   async function refresh() {
     setLoading(true);
     setError("");
@@ -141,15 +152,16 @@ export function App() {
             </button>
           )}
         </nav>
-          {(route.page === "home" || route.page === "search") && (
+          {(route.page === "sentences" || route.page === "search") && (
             <SearchField
               query={route.page === "search" ? route.id || "" : ""}
               onSearch={(query) => navigate({ page: "search", id: query })}
             />
           )}
         </div>
+        <MenuBar current={menu} onSelect={(page) => navigate({ page })} />
       </header>
-      {!configured && (
+      {!configured && needsData && (
         <div className="preview-note">
           {t(
             "미리보기 · Firebase 연결 후 관리자 기능을 사용할 수 있어요.",
@@ -157,7 +169,7 @@ export function App() {
           )}
         </div>
       )}
-      {error && (
+      {error && needsData && (
         <div className="message error" role="alert">
           {error}
           <button className="text-button" onClick={() => void refresh()}>
@@ -176,13 +188,33 @@ export function App() {
           data-motion={motion || undefined}
           onAnimationEnd={clearMotion}
         >
-          {loading ? (
-            <main className="empty" role="status">
-              {t("문장을 불러오고 있어요.", "Loading your quotes…")}
+          {menu === "home" && (
+            <Breathing
+              language={language}
+              onMenu={(page) => navigate({ page })}
+            />
+          )}
+          {(menu === "senses" || menu === "cbt") && (
+            <main className="empty">
+              <h1>{title}</h1>
+              <p>{t("음성 가이드를 준비하고 있어요.", "The voice guide is coming soon.")}</p>
+              <button
+                className="primary"
+                onClick={() => navigate({ page: "home" })}
+              >
+                {t("호흡하러 가기", "Go to breathing")}
+              </button>
             </main>
+          )}
+          {loading ? (
+            needsData && (
+              <main className="empty" role="status">
+                {t("문장을 불러오고 있어요.", "Loading your quotes…")}
+              </main>
+            )
           ) : (
             <>
-              <div hidden={route.page === "admin"}>
+              <div hidden={menu !== "sentences"}>
                 <Visitor
                   quotes={quotes}
                   tags={tags}

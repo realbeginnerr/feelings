@@ -52,7 +52,7 @@ const q: Quote = {
 };
 beforeEach(() => {
   localStorage.setItem("counsel.language", "ko");
-  location.hash = "";
+  location.hash = "#/sentences";
   vi.clearAllMocks();
   service.loadData.mockResolvedValue({ quotes: [q], tags });
   service.saveQuote.mockResolvedValue(undefined);

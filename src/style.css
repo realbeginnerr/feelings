@@ -94,7 +94,7 @@ p {
   margin-bottom: 28px;
 }
 header {
-  height: 64px;
+  grid-template-rows: minmax(64px, auto) auto;
   padding: 0 32px;
   border-bottom: 1px solid #e5eae9;
   display: grid;
@@ -105,7 +105,83 @@ header {
   position: relative;
   z-index: 2;
 }
+header nav.header-menu {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 120px));
+  justify-content: center;
+  gap: 8px;
+}
+.header-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-bottom: 2px solid transparent;
+  color: var(--body);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.header-menu a[aria-current="page"] {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+.breathing {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+  text-align: center;
+}
+.breathing h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.breathing-intro {
+  color: var(--body);
+}
+.breathing-circle {
+  width: 200px;
+  height: 200px;
+  margin: 24px auto;
+  border-radius: 50%;
+  background: #e8f0ea;
+  border: 2px solid var(--primary);
+  transform: scale(0.6);
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+.breathing-circle[data-phase="in"] {
+  transform: scale(1);
+}
+.breathing-phase {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+.breathing-count {
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.breathing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.breathing-actions .primary {
+  width: 100%;
+  min-height: 56px;
+}
+.breathing-next {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
 .brand {
+  grid-row: 1;
   grid-column: 2;
   justify-self: center;
   font-size: 20px;
@@ -116,6 +192,7 @@ header {
   gap: 9px;
 }
 .header-end {
+  grid-row: 1;
   grid-column: 3;
   display: flex;
   align-items: center;
@@ -681,9 +758,7 @@ legend {
 @media (max-width: 767px) {
   header {
     padding: 0 16px;
-    height: auto;
-    min-height: 64px;
-    gap: 8px;
+    row-gap: 0;
     column-gap: 8px;
   }
   .brand {
@@ -693,6 +768,7 @@ legend {
     display: contents;
   }
   header nav {
+    grid-row: 1;
     grid-column: 3;
     justify-self: end;
     flex-shrink: 1;
@@ -700,7 +776,15 @@ legend {
     justify-content: flex-end;
     gap: 0 12px;
   }
+  header nav.header-menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .site-search {
+    grid-row: 3;
+    margin-top: 12px;
     grid-column: 1 / -1;
     width: 100%;
     margin-bottom: 12px;

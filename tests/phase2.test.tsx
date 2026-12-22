@@ -68,7 +68,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
   localStorage.setItem("counsel.language", "ko");
-  window.history.replaceState(null, "", "/");
+  window.history.replaceState(null, "", "/#/sentences");
   service.loadData.mockResolvedValue({ quotes, tags });
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
@@ -199,7 +199,7 @@ it("switches language without changing the reading order, and keeps originals wi
   expect(document.documentElement.lang).toBe("en");
   expect(localStorage.getItem("counsel.language")).toBe("en");
   cleanup();
-  window.history.replaceState(null, "", "/");
+  window.history.replaceState(null, "", "/#/sentences");
   render(<App />);
   expect(
     await screen.findByRole("button", { name: "Find words for me ↗" }),

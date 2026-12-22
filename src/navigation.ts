@@ -1,12 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 export type Route = {
-  page: "home" | "viewer" | "list" | "detail" | "search" | "admin";
+  page:
+    | "home"
+    | "senses"
+    | "cbt"
+    | "sentences"
+    | "viewer"
+    | "list"
+    | "detail"
+    | "search"
+    | "admin";
   id?: string;
 };
+export type Menu = "home" | "senses" | "cbt" | "sentences";
+// 뷰어·목록·상세·검색은 모두 문장 메뉴에 속한다.
+export function menuOf(route: Route): Menu | null {
+  if (route.page === "admin") return null;
+  if (route.page === "home" || route.page === "senses" || route.page === "cbt")
+    return route.page;
+  return "sentences";
+}
 export function readRoute(): Route {
   const hash = location.hash;
   if (hash === "#admin") return { page: "admin" };
+  if (hash === "#/senses") return { page: "senses" };
+  if (hash === "#/cbt") return { page: "cbt" };
+  if (hash === "#/sentences") return { page: "sentences" };
   if (hash === "#/read") return { page: "viewer" };
   if (hash === "#/list") return { page: "list" };
   if (hash.startsWith("#/quotes/")) {
@@ -31,7 +51,15 @@ export function routeHash(route: Route) {
   return route.page === "detail"
     ? "#/quotes/" + encodeURIComponent(route.id || "")
     : (
-        { home: "", viewer: "#/read", list: "#/list", admin: "#admin" } as const
+        {
+          home: "",
+          senses: "#/senses",
+          cbt: "#/cbt",
+          sentences: "#/sentences",
+          viewer: "#/read",
+          list: "#/list",
+          admin: "#admin",
+        } as const
       )[route.page];
 }
 export function useNavigation() {
@@ -41,9 +69,11 @@ export function useNavigation() {
     transition = useRef<ViewTransition | null>(null);
   function update(next: Route, prepare = () => {}, history = true) {
     const direction =
-      current.current.page === "home" && next.page === "viewer"
+      current.current.page === "sentences" && next.page === "viewer"
         ? "forward"
-        : current.current.page !== "home" && next.page === "home"
+        : menuOf(current.current) === "sentences" &&
+            current.current.page !== "sentences" &&
+            next.page === "sentences"
           ? "back"
           : null;
     transition.current?.skipTransition();

@@ -264,7 +264,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("← 감정 다시 선택", "← Back to emotions")}
               </button>
@@ -330,7 +330,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               </h1>
               <button
                 className="primary"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("감정 선택하기", "Choose emotions")}
               </button>
@@ -484,7 +484,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("← 감정 선택하기", "← Choose emotions")}
               </button>
@@ -573,7 +573,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               </p>
               <button
                 className="primary"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("감정 선택하기", "Choose emotions")}
               </button>
@@ -586,7 +586,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("← 감정 선택하기", "← Choose emotions")}
               </button>
@@ -626,7 +626,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               </p>
               <button
                 className="primary"
-                onClick={() => navigate({ page: "home" })}
+                onClick={() => navigate({ page: "sentences" })}
               >
                 {t("다른 문장 만나기", "Discover other quotes")}
               </button>
