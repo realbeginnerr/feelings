@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createRound, type Quote, type Tag } from "./domain";
+import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
 import { type Route } from "./navigation";
@@ -29,7 +29,8 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     [manualLink, setManualLink] = useState(""),
     [toast, setToast] = useState(""),
     [index, setIndex] = useState(0),
-    [listPage, setListPage] = useState(1);
+    [listPage, setListPage] = useState(1),
+    [searchPosition, setSearchPosition] = useState({ query: "", page: 1 });
   const restore = useRef<{ id?: string; y?: number } | null>(null),
     viewerY = useRef(0),
     previousPage = useRef(route.page),
@@ -46,7 +47,19 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     .filter((q): q is Quote => !!q);
   const viewing = route.page === "viewer",
     listing = route.page === "list",
-    detail = route.page === "detail";
+    detail = route.page === "detail",
+    searching = route.page === "search";
+  const query = searching ? (route.id || "").trim() : "";
+  const found = searching ? searchQuotes(publicQuotes, tags, query) : [];
+  const searchPages = Math.max(1, Math.ceil(found.length / pageSize));
+  const searchPage =
+    searchPosition.query === query
+      ? Math.min(searchPosition.page, searchPages)
+      : 1;
+  function turnSearchPage(page: number) {
+    setSearchPosition({ query, page });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   const detailQuote = detail
     ? publicQuotes.find((q) => q.id === route.id)
     : undefined;
@@ -462,6 +475,108 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   <span>↓</span>
                 </button>
               </div>
+            </main>
+          )}
+        </>
+      ) : searching ? (
+        <>
+          <div className="viewer-toolbar">
+            <div className="viewer-toolbar-inner">
+              <button
+                className="text-button"
+                onClick={() => navigate({ page: "home" })}
+              >
+                {t("← 감정 선택하기", "← Choose emotions")}
+              </button>
+              <span aria-live="polite">
+                {`${found.length}${t("개의 문장", " quotes")}`}
+              </span>
+            </div>
+          </div>
+          {found.length ? (
+            <main className="result-list">
+              <h1 className="list-heading">
+                {t(`‘${query}’ 검색 결과`, `Results for “${query}”`)}
+              </h1>
+              {found
+                .slice((searchPage - 1) * pageSize, searchPage * pageSize)
+                .map((q, i) => (
+                  <article className="result-item" key={q.id}>
+                    <span className="quote-number">
+                      {String((searchPage - 1) * pageSize + i + 1).padStart(
+                        2,
+                        "0",
+                      )}
+                    </span>
+                    <div>
+                      {quoteBody(q)}
+                      {emotionLabels(q)}
+                      <div className="result-actions">
+                        <button
+                          className="text-button"
+                          onClick={() =>
+                            navigate({ page: "detail", id: q.id })
+                          }
+                        >
+                          {t("이 문장 읽기", "Read this quote")}
+                        </button>
+                        <button
+                          className="text-button"
+                          onClick={() => void share(q)}
+                        >
+                          {t("링크 복사", "Copy link")}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              {searchPages > 1 && (
+                <nav
+                  className="pagination"
+                  aria-label={t("검색 결과 페이지", "Search result pages")}
+                >
+                  <button
+                    className="secondary"
+                    disabled={searchPage === 1}
+                    onClick={() => turnSearchPage(searchPage - 1)}
+                  >
+                    {t("이전", "Previous")}
+                  </button>
+                  <span>
+                    {searchPage} / {searchPages}
+                  </span>
+                  <button
+                    className="secondary"
+                    disabled={searchPage === searchPages}
+                    onClick={() => turnSearchPage(searchPage + 1)}
+                  >
+                    {t("다음", "Next")}
+                  </button>
+                </nav>
+              )}
+            </main>
+          ) : (
+            <main className="empty">
+              <h1>
+                {query
+                  ? t(
+                      `‘${query}’에 맞는 문장이 없어요.`,
+                      `No quotes match “${query}”.`,
+                    )
+                  : t("검색어를 입력해 주세요.", "Enter a search term.")}
+              </h1>
+              <p>
+                {t(
+                  "다른 단어나 감정 이름으로 찾아보세요.",
+                  "Try another word or an emotion name.",
+                )}
+              </p>
+              <button
+                className="primary"
+                onClick={() => navigate({ page: "home" })}
+              >
+                {t("감정 선택하기", "Choose emotions")}
+              </button>
             </main>
           )}
         </>

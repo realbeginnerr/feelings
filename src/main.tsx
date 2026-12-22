@@ -25,6 +25,7 @@ import "./style.css";
 import "./phase2.css";
 import { useAdminText, localizeError } from "./adminText";
 import { Visitor } from "./Visitor";
+import { SearchField } from "./SearchField";
 import { useNavigation } from "./navigation";
 import { useLanguage, LanguageContext } from "./language";
 
@@ -102,6 +103,7 @@ export function App() {
         >
           칠은영 상담소
         </a>
+        <div className="header-end">
         <nav aria-label={t("주요 메뉴", "Main navigation")}>
           <div
             className="language-switch"
@@ -139,6 +141,13 @@ export function App() {
             </button>
           )}
         </nav>
+          {(route.page === "home" || route.page === "search") && (
+            <SearchField
+              query={route.page === "search" ? route.id || "" : ""}
+              onSearch={(query) => navigate({ page: "search", id: query })}
+            />
+          )}
+        </div>
       </header>
       {!configured && (
         <div className="preview-note">

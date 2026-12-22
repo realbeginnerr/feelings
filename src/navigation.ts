@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 export type Route = {
-  page: "home" | "viewer" | "list" | "detail" | "admin";
+  page: "home" | "viewer" | "list" | "detail" | "search" | "admin";
   id?: string;
 };
 export function readRoute(): Route {
@@ -16,9 +16,18 @@ export function readRoute(): Route {
       return { page: "detail", id: "" };
     }
   }
+  if (hash.startsWith("#/search/")) {
+    try {
+      return { page: "search", id: decodeURIComponent(hash.slice(9)) };
+    } catch {
+      return { page: "search", id: "" };
+    }
+  }
   return { page: "home" };
 }
 export function routeHash(route: Route) {
+  if (route.page === "search")
+    return "#/search/" + encodeURIComponent(route.id || "");
   return route.page === "detail"
     ? "#/quotes/" + encodeURIComponent(route.id || "")
     : (

@@ -139,3 +139,17 @@ describe("administrator flow", () => {
     );
   });
 });
+describe("header search", () => {
+  it("opens results from the navigation search field", async () => {
+    render(<App />);
+    const input = await screen.findByRole("searchbox", { name: "문장 검색" });
+    await screen.findByRole("button", { name: /불안/ });
+    fireEvent.change(input, { target: { value: " 마음 " } });
+    fireEvent.submit(input.closest("form")!);
+    await screen.findByRole("heading", { name: "‘마음’ 검색 결과" });
+    expect(location.hash).toBe("#/search/" + encodeURIComponent("마음"));
+    fireEvent.change(input, { target: { value: "없는말" } });
+    fireEvent.submit(input.closest("form")!);
+    await screen.findByRole("heading", { name: "‘없는말’에 맞는 문장이 없어요." });
+  });
+});

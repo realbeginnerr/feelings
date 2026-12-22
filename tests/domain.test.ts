@@ -3,6 +3,7 @@ import {
   parseCsv,
   recommend,
   emptyQuote,
+  searchQuotes,
   validateQuote,
   type Tag,
   type Quote,
@@ -115,5 +116,23 @@ describe("quote validation", () => {
       validateQuote({ ...quote("x", ["a"]), sourceUrl: "javascript:alert(1)" }),
     ).toThrow();
     expect(() => validateQuote(quote("x", [], "draft"))).not.toThrow();
+  });
+});
+describe("search", () => {
+  const tags: Tag[] = [{ ...tag("a"), nameKo: "불안", nameEn: "Anxiety" }];
+  const list: Quote[] = [
+    { ...quote("1", ["a"]), originalText: "Hold on", author: "Kim" },
+    { ...quote("2", []), originalText: "쉬어 가도 괜찮아" },
+    { ...quote("3", ["a"], "draft"), originalText: "Hold on" },
+  ];
+  const ids = (query: string) =>
+    searchQuotes(list, tags, query).map((q) => q.id);
+  it("matches text, author and emotion names of public quotes only", () => {
+    expect(ids("HOLD")).toEqual(["1"]);
+    expect(ids("불안")).toEqual(["1"]);
+    expect(ids("anxiety kim")).toEqual(["1"]);
+    expect(ids("괜찮아".normalize("NFD"))).toEqual(["2"]);
+    expect(ids("hold 괜찮아")).toEqual([]);
+    expect(ids("   ")).toEqual([]);
   });
 });

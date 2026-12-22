@@ -118,6 +118,29 @@ export function recommend(
     fallback: !direct.length && candidates.length > 0,
   };
 }
+// 모든 검색어가 원문·번역·출처·감정 이름 중 어딘가에 들어 있는 공개 문장만 찾는다.
+export function searchQuotes(quotes: Quote[], tags: Tag[], query: string) {
+  const fold = (s: string) => s.normalize("NFC").toLowerCase();
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return quotes.filter((q) => {
+    if (q.status !== "published" || q.copyrightStatus !== "approved")
+      return false;
+    const text = fold(
+      [
+        q.originalText,
+        q.translationKo,
+        q.translationEn,
+        q.author,
+        q.sourceTitle,
+        ...tags
+          .filter((t) => t.isActive && q.emotionTagIds.includes(t.id))
+          .flatMap((t) => [t.nameKo, t.nameEn]),
+      ].join("\n"),
+    );
+    return terms.every((term) => text.includes(term));
+  });
+}
 export function createRound(
   quotes: Quote[],
   tags: Tag[],
