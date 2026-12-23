@@ -196,10 +196,7 @@ export function App() {
             />
           )}
           {menu === "senses" && (
-            <Senses
-              language={language}
-              onMenu={(page) => navigate({ page })}
-            />
+            <Senses language={language} />
           )}
           {menu === "cbt" && (
             <main className="empty">

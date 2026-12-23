@@ -31,13 +31,7 @@ export const senseSteps = [
   },
 ];
 
-export function Senses({
-  language,
-  onMenu,
-}: {
-  language: Language;
-  onMenu: (page: "home" | "sentences") => void;
-}) {
+export function Senses({ language }: { language: Language }) {
   const t = useText(),
     // -1은 시작 전, senseSteps.length는 마친 상태다.
     [step, setStep] = useState(-1),
@@ -132,16 +126,6 @@ export function Senses({
           </button>
         )}
       </div>
-      {done && (
-        <div className="guide-next">
-          <button className="text-button" onClick={() => onMenu("home")}>
-            {t("Step1로 가기", "Go to Step1")}
-          </button>
-          <button className="text-button" onClick={() => onMenu("sentences")}>
-            {t("기타로 가기", "Go to More")}
-          </button>
-        </div>
-      )}
       <p className="muted">
         {t(
           "찾기 어려우면 그냥 넘어가도 괜찮아요.",
