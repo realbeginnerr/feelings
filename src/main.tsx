@@ -114,7 +114,7 @@ export function App() {
             navigate({ page: "home" });
           }}
         >
-          칠은영쌤
+          칠은영쌤이필요해
         </a>
         <div className="header-end">
           {(route.page === "sentences" || route.page === "search") && (
@@ -263,7 +263,7 @@ export function App() {
         </div>
       </div>
       <footer>
-        <span>칠은영쌤</span>
+        <span>칠은영쌤이필요해</span>
         <span>
           {t("당신의 마음에, 한 문장.", "A few words for your heart.")}
         </span>
