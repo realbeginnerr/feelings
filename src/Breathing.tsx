@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
 import { SoundToggle } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
+import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
 
 export const INHALE = 4;
@@ -175,6 +176,7 @@ export function Breathing({
       </div>
       {/* 주 버튼에 시선이 가도록 맨 아래의 글자 버튼으로 둔다. 자리는 늘 잡아 화면이 움직이지 않게 한다. */}
       <div className="guide-stop">
+        {status === "done" && <InstallButton />}
         {active && (
           <button className="text-button" onClick={stop}>
             {t("그만하기", "Stop")}

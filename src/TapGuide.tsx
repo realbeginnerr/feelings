@@ -3,6 +3,7 @@ import { useText, type Language } from "./language";
 import { ScriptViewer } from "./ScriptViewer";
 import { SoundToggle } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
+import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
 
 export type Step = {
@@ -137,6 +138,7 @@ export function TapGuide({
         )}
       </div>
       <div className="guide-stop">
+        {finished && <InstallButton />}
         {active && (
           <button className="text-button" onClick={stop}>
             {t("그만하기", "Stop")}
