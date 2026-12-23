@@ -172,6 +172,15 @@ export function Breathing({
         )}
         {(status === "running" || status === "intro") && (
           <button className="primary" onClick={pause}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+            </svg>
             {t("일시정지", "Pause")}
           </button>
         )}
@@ -183,6 +192,15 @@ export function Breathing({
               status === "paused" ? setStatus("running") : start()
             }
           >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
             {t("계속", "Resume")}
           </button>
         )}

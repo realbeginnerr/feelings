@@ -247,6 +247,7 @@ header nav.header-menu {
 .guide-actions .primary {
   width: 100%;
   min-height: 56px;
+  gap: 8px;
 }
 .guide-next {
   display: flex;
