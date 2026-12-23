@@ -24,6 +24,7 @@ import {
   type Tag,
   type ImportRow,
 } from "./domain";
+import { categorize } from "./categories";
 const e = import.meta.env;
 export const configured = Boolean(
   e.VITE_FIREBASE_API_KEY &&
@@ -85,7 +86,7 @@ export async function loadData(
   if (!db) {
     if (!import.meta.env.DEV) throw new Error("Firebase 연결 설정이 필요해요.");
     const { preview } = await import("./preview");
-    return preview;
+    return admin ? preview : categorize(preview as { quotes: Quote[]; tags: Tag[] });
   }
   const qs = collection(db, "counselQuotes"),
     ts = collection(db, "counselTags");
@@ -106,7 +107,7 @@ export async function loadData(
     tags: t.docs.map((d) => ({ ...d.data(), id: d.id }) as Tag),
   };
   if(!admin){try{const {statisticsEnabled}=await import('./statistics');if(statisticsEnabled){const order=await callStatistics<{groups:string[][]}>('getPublicTagOrder',{});const ranks=new Map(order.groups.flatMap((ids,index)=>ids.map(id=>[id,index] as const)));result.tags=result.tags.map(tag=>({...tag,popularityRank:ranks.get(tag.id)}));}}catch{/* Reading stays available if anonymous statistics are offline. */}}
-  return result;
+  return admin ? result : categorize(result);
 }
 function database() {
   if (!db) throw new Error("Firebase 설정 후 관리자 기능을 사용할 수 있어요.");

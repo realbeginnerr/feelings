@@ -31,6 +31,7 @@ import { MenuBar, menus } from "./MenuBar";
 import { Breathing } from "./Breathing";
 import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
+import { categorize } from "./categories";
 import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
@@ -207,8 +208,8 @@ export function App() {
             <>
               <div hidden={menu !== "sentences"}>
                 <Visitor
-                  quotes={quotes}
-                  tags={tags}
+                  // 관리자 화면에는 원래 키워드를, 방문자 화면에는 묶음을 보여 준다.
+                  {...(admin ? categorize({ quotes, tags }) : { quotes, tags })}
                   language={language}
                   route={route}
                   navigate={navigate}
