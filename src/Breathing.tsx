@@ -204,11 +204,6 @@ export function Breathing({
             {t("계속", "Resume")}
           </button>
         )}
-        {busy && (
-          <button className="secondary" onClick={stop}>
-            {t("그만하기", "Stop")}
-          </button>
-        )}
       </div>
       {status === "done" && (
         <div className="guide-next">
@@ -226,6 +221,11 @@ export function Breathing({
           "If you feel dizzy or uncomfortable, stop and breathe normally.",
         )}
       </p>
+      {busy && (
+        <button className="text-button" onClick={stop}>
+          {t("그만하기", "Stop")}
+        </button>
+      )}
     </main>
   );
 }
