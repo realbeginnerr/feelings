@@ -63,7 +63,7 @@ describe("visitor flow", () => {
   it("requires a selection, allows multi-selection and opens a scrollable reading view", async () => {
     render(<App />);
     const start = await screen.findByRole("button", {
-      name: /위로의 문장/,
+      name: /관련 문장/,
     });
     expect((start as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "불안" }));
@@ -79,7 +79,7 @@ describe("visitor flow", () => {
   it("shows a genuine empty result instead of unrelated quotes", async () => {
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "조급함" }));
-    fireEvent.click(screen.getByRole("button", { name: /위로의 문장/ }));
+    fireEvent.click(screen.getByRole("button", { name: /관련 문장/ }));
     expect(screen.getByText("아직 어울리는 문장이 없어요.")).toBeTruthy();
   });
   it("does not offer editable admin controls before login", async () => {

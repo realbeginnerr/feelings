@@ -522,7 +522,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 }
                 onClick={() => begin()}
               >
-                {t("위로의 문장 보기", "See words of comfort")}
+                {t("관련 문장 보기", "See related quotes")}
               </button>
             </div>
             <div className="random-entry">

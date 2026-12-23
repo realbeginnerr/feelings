@@ -84,7 +84,7 @@ afterEach(() => {
 async function start() {
   render(<App />);
   fireEvent.click(await screen.findByRole("button", { name: "불안" }));
-  fireEvent.click(screen.getByRole("button", { name: /위로의 문장/ }));
+  fireEvent.click(screen.getByRole("button", { name: /관련 문장/ }));
 }
 const order = () =>
   Array.from(document.querySelectorAll<HTMLElement>("[data-quote-id]")).map(
@@ -159,7 +159,7 @@ it("switches language without changing the reading order, and keeps originals wi
   window.history.replaceState(null, "", "/#/sentences");
   render(<App />);
   expect(
-    await screen.findByRole("button", { name: "See words of comfort" }),
+    await screen.findByRole("button", { name: "See related quotes" }),
   ).toBeTruthy();
 });
 it("uses the Korean tag name when no English name is registered", async () => {
