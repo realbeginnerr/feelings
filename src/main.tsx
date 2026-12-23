@@ -27,6 +27,7 @@ import { useAdminText, localizeError } from "./adminText";
 import { Visitor } from "./Visitor";
 import { useNavigation, menuOf, routeHash } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
+import { ModalHead } from "./ModalHead";
 import { Breathing } from "./Breathing";
 import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
@@ -808,10 +809,15 @@ export function Admin({
                 void action(commitQuote);
               }}
             >
-              <h2 id="quote-edit-title">
-                {tr("문장")}
-                {quotes.some((q) => q.id === edit.id) ? tr("수정") : tr("등록")}
-              </h2>
+              <ModalHead
+                id="quote-edit-title"
+                title={
+                  tr("문장") +
+                  (quotes.some((q) => q.id === edit.id) ? tr("수정") : tr("등록"))
+                }
+                disabled={busy}
+                onClose={() => setEdit(null)}
+              />
               <label>
                 {tr("원문")}
                 <textarea
@@ -989,7 +995,12 @@ export function Admin({
                 });
               }}
             >
-              <h2 id="tag-edit-title">{tr("감정 태그 편집")}</h2>
+              <ModalHead
+                id="tag-edit-title"
+                title={tr("감정 태그 편집")}
+                disabled={busy}
+                onClose={() => setTagEdit(null)}
+              />
               <label>
                 {tr("한국어 이름")}
                 <input

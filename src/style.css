@@ -241,7 +241,7 @@ header nav.header-menu {
 .script-dialog {
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100dvh - 64px);
-  padding: 24px;
+  padding: 0;
   border: 1px solid var(--border-soft);
   background: var(--soft);
   text-align: left;
@@ -250,16 +250,41 @@ header nav.header-menu {
 .script-dialog::backdrop {
   background: var(--overlay);
 }
-.script-head {
+.script-body {
+  padding: 0 var(--space-05) var(--space-05);
+}
+/* Carbon modal 머리: 본문이 길어도 위에 남는다. */
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
+  align-items: flex-start;
+  gap: var(--space-05);
+  margin: 0 calc(-1 * var(--space-05)) var(--space-05) 0;
+  background: var(--soft);
 }
-.script-dialog h2 {
-  font-size: 20px;
+.modal-head h2 {
   margin: 0;
+  padding-top: var(--space-05);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+.modal-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--body);
+}
+.modal-close:hover:not(:disabled) {
+  background: var(--layer-hover);
 }
 .script-dialog ul {
   list-style: none;
@@ -876,7 +901,8 @@ label > select {
 }
 .modal {
   background: var(--soft);
-  padding: 32px;
+  border: 1px solid var(--border-soft);
+  padding: 0 var(--space-05) var(--space-05);
   max-width: 720px;
   width: 100%;
   max-height: 90svh;
@@ -886,9 +912,6 @@ label > select {
 .modal.compact {
   max-width: 480px;
 }
-.modal h2 {
-  margin-bottom: 24px;
-}
 .modal form {
   display: grid;
   gap: var(--space-05);
@@ -896,12 +919,33 @@ label > select {
 .modal label {
   display: block;
 }
+/* Carbon transactional modal: 아래 버튼 2개가 폭을 반씩 꽉 채우고, 본문이 길어도 남는다. */
+.modal:has(.modal-actions) {
+  padding-bottom: 0;
+}
 .modal-actions {
+  position: sticky;
+  bottom: 0;
   display: flex;
-  justify-content: end;
-  gap: 12px;
-  border-top: 1px solid var(--border);
-  padding-top: 24px;
+  margin: var(--space-06) calc(-1 * var(--space-05)) 0;
+  background: var(--soft);
+}
+.modal-actions button {
+  flex: 1;
+}
+/* 팝업의 '취소'는 Carbon secondary(진한 회색 면)다. */
+.modal-actions .secondary {
+  border-color: var(--neutral-80);
+  background: var(--neutral-80);
+  color: var(--neutral-0);
+}
+.modal-actions .secondary:hover:not(:disabled) {
+  border-color: var(--neutral-70);
+  background: var(--neutral-70);
+}
+.modal-actions .secondary:active:not(:disabled) {
+  border-color: var(--neutral-60);
+  background: var(--neutral-60);
 }
 fieldset {
   border: 1px solid var(--border);
@@ -1162,12 +1206,22 @@ legend {
   .tabs button {
     font-size: 14px;
   }
+  /* 휴대폰에서는 팝업이 폭을 꽉 채우고 화면 아래에 붙는다. */
   .modal-backdrop {
-    padding: 12px;
+    align-items: flex-end;
+    padding: 0;
   }
   .modal {
-    padding: 24px 16px;
     max-height: 94svh;
+  }
+  .modal.compact,
+  .modal {
+    max-width: none;
+  }
+  .script-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
   }
   .import-row {
     grid-template-columns: 56px 1fr;

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useText } from "./language";
+import { ModalHead } from "./ModalHead";
 
 // 음성 대신 글로 보고 싶은 사람을 위한 대본 보기. 지금 단계는 굵게 표시한다.
 export function ScriptViewer({
@@ -43,19 +44,18 @@ export function ScriptViewer({
         className="script-dialog"
         aria-label={t("스크립트", "Script")}
         onClose={() => setOpen(false)}
+        // 바깥의 어두운 영역을 누르면 닫는다(안쪽은 아래 div가 모두 덮는다).
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
       >
         {open && (
-          <>
+          <div className="script-body">
             {/* 닫기를 맨 위에 두어야 창이 대본 첫 줄부터 열린다. */}
-            <div className="script-head">
-              <h2>{t("스크립트", "Script")}</h2>
-              <button
-                className="stop-button"
-                onClick={() => dialog.current?.close()}
-              >
-                {t("닫기", "Close")}
-              </button>
-            </div>
+            <ModalHead
+              title={t("스크립트", "Script")}
+              onClose={() => dialog.current?.close()}
+            />
             <ul>
               {lines.map((line, i) => (
                 <li key={i} aria-current={i === current ? "step" : undefined}>
@@ -64,7 +64,7 @@ export function ScriptViewer({
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )}
       </dialog>
     </>

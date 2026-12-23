@@ -546,9 +546,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               "Clipboard access is unavailable. Select and copy the address above.",
             )}
           </p>
-          <button className="secondary" onClick={() => setManualLink("")}>
-            {t("닫기", "Close")}
-          </button>
         </Dialog>
       )}
     </>

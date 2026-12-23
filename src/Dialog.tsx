@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { ModalHead } from "./ModalHead";
 export function Dialog({
   title,
   onClose,
@@ -15,7 +16,11 @@ export function Dialog({
     const previous = document.activeElement as HTMLElement,
       overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    ref.current?.focus();
+    // 입력칸이 있으면 입력칸, 없으면 닫기 버튼에 초점을 둔다.
+    (
+      ref.current?.querySelector<HTMLElement>("input") ||
+      ref.current?.querySelector<HTMLElement>(".modal-close")
+    )?.focus();
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -68,7 +73,7 @@ export function Dialog({
         ref={ref}
         tabIndex={-1}
       >
-        <h2>{title}</h2>
+        <ModalHead title={title} onClose={onClose} />
         {children}
       </section>
     </div>
