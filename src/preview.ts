@@ -692,7 +692,7 @@ export const preview = {
     {
       id: "preview-28",
       originalText:
-        "어느 정신과 의사쌤의 말:너무 열심히 살려고 하지마세요. 그냥 살아요. 너무 잘하려고 하니까 예민해지고 힘든거예요. 설렁설렁 해요.",
+        "어느 정신과 의사쌤의 말: 너무 열심히 살려고 하지마세요. 그냥 살아요. 너무 잘하려고 하니까 예민해지고 힘든거예요. 설렁설렁 해요.",
       originalLanguage: "",
       translationKo: "",
       translationEn: "",
@@ -1029,7 +1029,7 @@ export const preview = {
     {
       id: "preview-52",
       originalText:
-        "인스타그램에서 어느 1950년대생 아빠가 한 말:결혼은 선택이다. 스스로 우뚝 서야 삶에서 중심 잡고 살 수 있다. 혹시 남편이 이상하거든 참지 말고 돌아와라. 너에게는 보호처가 항상 있다.",
+        "인스타그램에서 어느 1950년대생 아빠가 한 말: 결혼은 선택이다. 스스로 우뚝 서야 삶에서 중심 잡고 살 수 있다. 혹시 남편이 이상하거든 참지 말고 돌아와라. 너에게는 보호처가 항상 있다.",
       originalLanguage: "",
       translationKo: "",
       translationEn: "",
