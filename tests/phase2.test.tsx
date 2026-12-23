@@ -202,7 +202,7 @@ it("switches language without changing the reading order, and keeps originals wi
   window.history.replaceState(null, "", "/#/sentences");
   render(<App />);
   expect(
-    await screen.findByRole("button", { name: "Find words for me ↗" }),
+    await screen.findByRole("button", { name: "Find words for me" }),
   ).toBeTruthy();
 });
 it("uses the Korean tag name when no English name is registered", async () => {

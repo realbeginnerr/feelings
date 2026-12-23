@@ -667,8 +667,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 }
                 onClick={() => begin()}
               >
-                {t("나에게 맞는 문장 만나기", "Find words for me")}{" "}
-                <span>↗</span>
+                {t("나에게 맞는 문장 만나기", "Find words for me")}
               </button>
             </div>
             <div className="random-entry">
@@ -678,8 +677,8 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 onClick={() => begin([], true)}
               >
                 {t(
-                  "감정을 고르기 어렵다면, 랜덤 문장 보기 ↗",
-                  "Not sure how you feel? Explore at random ↗",
+                  "감정을 고르기 어렵다면, 랜덤 문장 보기",
+                  "Not sure how you feel? Explore at random",
                 )}
               </button>
               {!publicQuotes.length && (
