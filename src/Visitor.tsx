@@ -167,10 +167,10 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     if (!detail) return;
     const previous = document.title;
     document.title = detailQuote
-      ? `${detailQuote.originalText.slice(0, 60)} · 칠은영 상담소`
+      ? `${detailQuote.originalText.slice(0, 60)} · 칠은영쌤`
       : t(
-          "문장을 찾을 수 없어요 · 칠은영 상담소",
-          "Quote unavailable · 칠은영 상담소",
+          "문장을 찾을 수 없어요 · 칠은영쌤",
+          "Quote unavailable · 칠은영쌤",
         );
     return () => {
       document.title = previous;

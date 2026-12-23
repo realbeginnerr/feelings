@@ -1,4 +1,4 @@
-# 칠은영 상담소 — Phase 1 / Phase 2
+# 칠은영쌤 — Phase 1 / Phase 2
 
 > 문서 상태: 이 README는 기존 구현·운영 이력을 보존한다. 현재 기준은 [제품 요구사항](docs/prd.md), [운영·배포·검증](docs/operations.md), [프로젝트 디자인 기준](docs/design-project.md)과 실제 코드·설정이다. 공통 작업 규칙은 [공통 AI 프로젝트 가이드](../.claude/common/README.md)를 따른다.
 >

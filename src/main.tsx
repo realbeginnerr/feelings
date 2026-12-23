@@ -113,7 +113,7 @@ export function App() {
             navigate({ page: "home" });
           }}
         >
-          칠은영 상담소
+          칠은영쌤
         </a>
         <div className="header-end">
         <nav aria-label={t("주요 메뉴", "Main navigation")}>
@@ -279,7 +279,7 @@ export function App() {
         </div>
       </div>
       <footer>
-        <span>칠은영 상담소</span>
+        <span>칠은영쌤</span>
         <span>
           {t("당신의 마음에, 한 문장.", "A few words for your heart.")}
         </span>

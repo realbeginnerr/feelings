@@ -1,4 +1,4 @@
-# 칠은영 상담소 프로젝트 디자인 기준
+# 칠은영쌤 프로젝트 디자인 기준
 
 - 공통 디자인 원칙과 검수는 `../../.claude/references/design-common.md`, `../../.claude/references/design-checklist.md`를 따른다.
 - 이 프로젝트의 실제 색상, 타이포그래피, 레이아웃, 컴포넌트 값은 `src/style.css`와 관련 컴포넌트를 기준으로 확인한다.
