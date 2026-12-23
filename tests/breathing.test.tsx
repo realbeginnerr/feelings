@@ -67,11 +67,11 @@ describe("thought guide", () => {
     expect(spoken()).toHaveLength(1);
     expect(spoken()[0]).toContain("눈을 감아도 괜찮아요");
     expect(spoken()[0]).toMatch(/지금 어떤 감정이 느껴지나요\?$/);
-    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
     screen.getByText("1/5번째");
     for (let i = 0; i < 5; i++)
-      fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+      fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()).toHaveLength(7);
     expect(spoken()[2]).toContain("알아차리기만 하면 돼요. 지금 가장 두려운 것은");
     screen.getByRole("button", { name: "한 번 더" });
@@ -85,7 +85,7 @@ describe("senses guide", () => {
     expect(document.title).toBe("Step2");
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     for (let i = 0; i < 5; i++)
-      fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+      fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()).toEqual([
       "보이는 것 3개를 말해 보세요.",
       "들리는 것 3개를 말해 보세요.",
@@ -103,7 +103,7 @@ describe("senses guide", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "소리 끄기" }));
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
-    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
     screen.getByText("2/5번째");
     expect(spoken()).toEqual([]);
   });
@@ -123,7 +123,7 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     const back = () => screen.getByRole("button", { name: "뒤로" });
     expect((back() as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
     fireEvent.click(back());
     screen.getByText("1/5번째");
     expect(spoken().at(-1)).toBe("보이는 것 3개를 말해 보세요.");
