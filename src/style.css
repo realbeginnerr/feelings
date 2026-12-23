@@ -646,6 +646,13 @@ h1.list-heading {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* 카드의 문장은 화면 제목과 같은 글자 모양을 쓴다. */
+.quote-page .quote-text {
+  font-size: var(--title-size);
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  color: var(--heading, inherit);
+}
 .quote-text:lang(en) {
   font-family: Inter, Pretendard, sans-serif;
   letter-spacing: 0;
