@@ -26,7 +26,7 @@ import "./phase2.css";
 import { useAdminText, localizeError } from "./adminText";
 import { Visitor } from "./Visitor";
 import { SearchField } from "./SearchField";
-import { useNavigation, menuOf } from "./navigation";
+import { useNavigation, menuOf, routeHash } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { Breathing } from "./Breathing";
 import { Senses } from "./Senses";
@@ -58,6 +58,21 @@ export function App() {
   }, [title, route.page]);
   // 다른 화면으로 옮기면 모바일 메뉴를 닫는다.
   useEffect(() => setMenuOpen(false), [route]);
+  // 드로어가 열리면 닫기 버튼에, 닫히면 햄버거 버튼에 초점을 둔다. Esc로도 닫는다.
+  const openMenu = useRef<HTMLButtonElement>(null);
+  const closeMenu = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeMenu.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      openMenu.current?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
   // 마지막에 요청한 데이터만 쓴다. 로그인 직후 늦게 온 방문자용 데이터가 관리자용을 덮으면 저장이 실패한다.
   const latest = useRef(0);
   async function refresh() {
@@ -115,6 +130,26 @@ export function App() {
   return (
     <LanguageContext.Provider value={language}>
       <header className={menuOpen ? "open" : undefined}>
+        {/* PC에서는 헤더에 그대로 놓이고, 모바일에서는 오른쪽에서 열리는 드로어가 된다. */}
+        <div
+          className="drawer"
+          id="drawer"
+          onClick={(e) => {
+            // 지금 화면의 링크를 눌러도 닫는다.
+            if ((e.target as Element).closest("a")) setMenuOpen(false);
+          }}
+        >
+        <button
+          type="button"
+          className="menu-close"
+          ref={closeMenu}
+          aria-label={t("메뉴 닫기", "Close menu")}
+          onClick={() => setMenuOpen(false)}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.5" fill="none" />
+          </svg>
+        </button>
         <a
           className="brand"
           href="#"
@@ -124,6 +159,17 @@ export function App() {
           }}
         >
           칠은영쌤이필요해
+        </a>
+        <a
+          className="drawer-link"
+          href={routeHash({ page: "sentences" })}
+          aria-current={menu === "sentences" ? "page" : undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            navigate({ page: "sentences" });
+          }}
+        >
+          {t("평상시", "Everyday")}
         </a>
         <div className="header-end">
           {(route.page === "sentences" || route.page === "search") && (
@@ -170,24 +216,23 @@ export function App() {
           </div>
         </nav>
         </div>
+        </div>
         <MenuBar current={menu} onSelect={(page) => navigate({ page })} />
         {/* 모바일에서만 보인다. Step 밖의 메뉴를 여닫는다. */}
         <button
           type="button"
           className={"menu-toggle" + (menu === "sentences" ? " current" : "")}
           aria-expanded={menuOpen}
+          aria-controls="drawer"
           aria-label={t("전체 메뉴", "Menu")}
-          onClick={() => setMenuOpen((open) => !open)}
+          ref={openMenu}
+          onClick={() => setMenuOpen(true)}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <path
-              d={menuOpen ? "M4 4l12 12M16 4L4 16" : "M2 5h16M2 10h16M2 15h16"}
-              stroke="currentColor"
-              strokeWidth="1.5"
-              fill="none"
-            />
+            <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" strokeWidth="1.5" fill="none" />
           </svg>
         </button>
+        <div className="drawer-backdrop" onClick={() => setMenuOpen(false)} />
       </header>
       {!configured && needsData && (
         <div className="preview-note">

@@ -427,7 +427,13 @@ header nav {
   height: 2px;
   background: var(--primary);
 }
-.menu-toggle {
+.drawer {
+  display: contents;
+}
+.menu-toggle,
+.menu-close,
+.drawer-link,
+.drawer-backdrop {
   display: none;
 }
 .nav-admin {
@@ -953,23 +959,10 @@ legend {
   .brand {
     font-size: 18px;
   }
-  .header-end {
-    display: contents;
-  }
-  /* 모바일 상단에는 Step만 두고 나머지는 햄버거 버튼 안에 넣는다. */
+  /* 모바일 상단에는 Step과 햄버거 버튼만 둔다. 나머지는 오른쪽에서 열리는 드로어에 있다. */
   header {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto;
-  }
-  header:not(.open) :is(.brand, .site-search, .header-end nav) {
-    display: none;
-  }
-  header nav {
-    grid-row: 4;
-    grid-column: 1 / -1;
-    justify-self: end;
-    justify-content: flex-end;
-    gap: 0 12px;
   }
   header nav.header-menu {
     grid-column: 1;
@@ -980,41 +973,94 @@ legend {
   .header-menu a:nth-child(4) {
     display: none;
   }
-  header.open .header-menu a:nth-child(4) {
-    display: flex;
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
-  header.open .brand {
-    grid-row: 4;
-    grid-column: 1 / -1;
-    justify-self: start;
-    align-self: center;
-  }
-  .menu-toggle {
+  .menu-toggle,
+  .menu-close {
     display: grid;
-    grid-row: 1;
-    grid-column: 2;
-    align-self: start;
     place-items: center;
     width: var(--control-height-lg);
     height: var(--control-height-lg);
     padding: 0;
     border: 0;
-    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--body);
+  }
+  .menu-toggle {
+    grid-row: 1;
+    grid-column: 2;
+    border-bottom: 2px solid transparent;
   }
   .menu-toggle.current {
     border-bottom-color: var(--primary);
     color: var(--primary);
   }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-05);
+    width: min(280px, 85vw);
+    height: 100dvh;
+    padding: var(--space-03) var(--space-05) var(--space-06);
+    overflow-y: auto;
+    background: var(--neutral-0);
+    transform: translateX(100%);
+    visibility: hidden;
+    /* 닫힐 때는 다 밀려난 뒤에 숨기고, 열릴 때는 바로 보여야 초점을 옮길 수 있다. */
+    transition:
+      transform var(--duration-slow),
+      visibility 0s var(--duration-slow);
+  }
+  header.open .drawer {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--duration-slow);
+  }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    height: 100dvh;
+    background: var(--overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-slow),
+      visibility var(--duration-slow);
+  }
+  header.open .drawer-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+  body:has(header.open) {
+    overflow: hidden;
+  }
+  .menu-close {
+    align-self: end;
+    flex-shrink: 0;
+  }
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--control-height-lg);
+    color: var(--body);
+    text-decoration: none;
+  }
+  .drawer-link[aria-current="page"] {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .header-end {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-05);
+  }
   .site-search {
-    grid-row: 3;
-    margin-top: 12px;
-    grid-column: 1 / -1;
     width: 100%;
-    margin-bottom: 12px;
   }
   .site-search input:not([type="checkbox"]) {
     font-size: 16px;
