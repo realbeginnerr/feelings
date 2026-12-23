@@ -1187,17 +1187,22 @@ html[data-page-direction="back"]::view-transition-old(root) {
 html[data-page-direction="back"]::view-transition-new(root) {
   animation-name: page-enter-back;
 }
-/* 모바일의 주 버튼은 본문 폭을 꽉 채운다. 최소 300px이되 본문보다 넓어지지 않는다. */
+/* 주 버튼은 글자에 맞추되 최소 300px이다(본문보다 넓어지지 않는다). 모바일은 본문 폭을 꽉 채운다. */
+.guide-actions .primary,
+.selection-footer .primary {
+  min-width: min(300px, 100%);
+}
+/* 뒤로·다음처럼 짝인 버튼은 한 줄을 나눠 가진다. */
+.guide-actions .stop-button + .primary {
+  min-width: 0;
+}
 @media (max-width: 767px) {
   .guide-actions .primary,
   .selection-footer .primary {
     width: 100%;
-    min-width: min(300px, 100%);
   }
-  /* 뒤로·다음처럼 짝인 버튼은 한 줄을 나눠 가진다. */
   .guide-actions .stop-button + .primary {
     width: auto;
-    min-width: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
