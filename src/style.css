@@ -332,7 +332,7 @@ header nav.header-menu {
 }
 /* 휴대폰에서는 감각 질문이 한 줄이나 두 줄이라, 두 줄 자리를 잡아 버튼이 움직이지 않게 한다. */
 @media (max-width: 767px) {
-  .guide-phase:has(~ .guide-note) {
+  .guide-phase:has(+ .guide-note) {
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -351,10 +351,6 @@ header nav.header-menu {
 .guide-count {
   color: var(--body);
   font-variant-numeric: tabular-nums;
-}
-/* 빈자리가 문구 아래로 가도 버튼 높이는 진행 중 화면과 같게 둔다. */
-.guide-count + .guide-note {
-  margin-top: calc(-1 * var(--space-04));
 }
 .guide-actions {
   display: flex;
