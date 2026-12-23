@@ -14,6 +14,20 @@
 - 남은 것: 6 문장 카드의 감정 태그, 7 주 버튼 좌우 여백, 9 글자 크기, 10 흰색 직접 입력, 모서리·입력창.
 - 아래 표는 수정 전 검수 결과다.
 
+## 버튼·카드 종류 맞춤 (2026-12-23(수))
+
+근거: Carbon [버튼 지침](https://carbondesignsystem.com/building-blocks/core/components/button/guidelines), [타일 규격](https://carbondesignsystem.com/building-blocks/core/components/tile/specifications). 클래스 이름은 그대로 두고 모양만 맞췄다.
+
+| 화면 부품 | 클래스 | Carbon 종류 |
+| --- | --- | --- |
+| 주 버튼 | `.primary` | primary |
+| 테두리 버튼, `뒤로` | `.secondary`, `.stop-button` | tertiary (Carbon secondary는 단독·긍정 동작에 쓰지 않음) |
+| 글자 버튼 | `.text-button` | ghost (밑줄 없음) |
+| 감정 선택 칸 | `.chip` | selectable tile (옅은 면, 선택은 테두리와 ✓) |
+| 문장 카드, 검색 결과 | `.quote-page`, `.result-item` | base tile (옅은 면, 테두리·둥근 모서리 없음) |
+
+남긴 차이: 주 버튼 글자는 가운데 정렬(Carbon은 왼쪽), 선택 테두리는 브랜드색.
+
 ## 맞는 것
 
 | 항목 | 현재 |

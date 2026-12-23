@@ -50,8 +50,9 @@
   margin-bottom: 32px;
 }
 .result-item {
-  border-top: 1px solid var(--border);
-  padding: var(--space-06) 0;
+  background: var(--soft);
+  margin-bottom: var(--space-03);
+  padding: var(--space-05);
 }
 .result-item .quote-text {
   font-size: 20px;
