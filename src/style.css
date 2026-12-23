@@ -352,6 +352,10 @@ header nav.header-menu {
   color: var(--body);
   font-variant-numeric: tabular-nums;
 }
+/* 빈자리가 문구 아래로 가도 버튼 높이는 진행 중 화면과 같게 둔다. */
+.guide-count + .guide-note {
+  margin-top: calc(-1 * var(--space-04));
+}
 .guide-actions {
   display: flex;
   flex-wrap: wrap;
