@@ -105,7 +105,7 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "소리 끄기" }));
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
-    screen.getByText("2/5번째");
+    screen.getByText("두 번째 감각");
     expect(spoken()).toEqual([]);
   });
   it("shows the whole script without speaking", () => {
@@ -126,7 +126,7 @@ describe("senses guide", () => {
     expect((back() as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     fireEvent.click(back());
-    screen.getByText("1/5번째");
+    screen.getByText("첫 번째 감각");
     expect(spoken().at(-1)).toBe("보이는 것 3개를 말해 보세요.");
   });
 });

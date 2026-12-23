@@ -36,8 +36,7 @@ export function Senses({
   language: Language;
   onNext: () => void;
 }) {
-  const t = useText(),
-    length = senseSteps.length;
+  const t = useText();
   return (
     <TapGuide
       language={language}
@@ -50,7 +49,10 @@ export function Senses({
       total={t("5단계", "5 steps")}
       steps={senseSteps.map((item, i) => ({
         circle: t(`${item.amount}개`, String(item.amount)),
-        count: t(`${i + 1}/${length}번째`, `Step ${i + 1} of ${length}`),
+        count: t(
+          `${["첫", "두", "세", "네", "다섯"][i]} 번째 감각`,
+          `${["First", "Second", "Third", "Fourth", "Fifth"][i]} sense`,
+        ),
         label: t(item.ko, item.en),
         speech: t(item.ko, item.en),
       }))}
