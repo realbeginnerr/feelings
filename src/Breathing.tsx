@@ -137,12 +137,6 @@ export function Breathing({ language }: { language: Language }) {
             setMuted(!muted);
           }}
         />
-        {busy && (
-          // 주 버튼에 시선이 가도록 원 오른쪽 위의 작은 고스트 버튼으로 둔다.
-          <button className="stop-button stage-stop" onClick={stop}>
-            {t("그만하기", "Stop")}
-          </button>
-        )}
       </div>
       <p className="guide-phase" role="status">
         {status === "done"
@@ -202,6 +196,14 @@ export function Breathing({ language }: { language: Language }) {
               <path d="M8 5v14l11-7z" />
             </svg>
             {t("계속", "Resume")}
+          </button>
+        )}
+      </div>
+      {/* 주 버튼에 시선이 가도록 맨 아래의 글자 버튼으로 둔다. 자리는 늘 잡아 화면이 움직이지 않게 한다. */}
+      <div className="guide-stop">
+        {busy && (
+          <button className="text-button" onClick={stop}>
+            {t("그만하기", "Stop")}
           </button>
         )}
       </div>
