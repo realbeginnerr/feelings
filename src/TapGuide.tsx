@@ -9,7 +9,6 @@ export type Step = {
   count: string;
   label: string;
   speech: string;
-  caption?: string;
 };
 
 const Chevron = ({ d }: { d: string }) => (
@@ -36,15 +35,13 @@ export function TapGuide({
   total,
   steps,
   done,
-  note,
 }: {
   language: Language;
   title: string;
   intro: string;
   total: string;
   steps: Step[];
-  done: { speech: string; caption?: string };
-  note: string;
+  done: { speech: string };
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
@@ -132,10 +129,6 @@ export function TapGuide({
           </>
         )}
       </div>
-      {/* 평소에는 한 줄 안내만 두어 호흡 화면과 높이를 맞추고, 소리를 끄면 읽을 문장을 보여 준다. */}
-      <p className="muted">
-        {(muted && (finished ? done.caption : step?.caption)) || note}
-      </p>
     </main>
   );
 }

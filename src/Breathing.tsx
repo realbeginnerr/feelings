@@ -205,12 +205,6 @@ export function Breathing({ language }: { language: Language }) {
           </button>
         )}
       </div>
-      <p className="muted">
-        {t(
-          "어지럽거나 답답하면 멈추고 평소처럼 숨 쉬세요.",
-          "If you feel dizzy or uncomfortable, stop and breathe normally.",
-        )}
-      </p>
     </main>
   );
 }

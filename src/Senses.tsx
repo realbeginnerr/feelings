@@ -53,10 +53,6 @@ export function Senses({ language }: { language: Language }) {
           "Well done. You are here, now.",
         ),
       }}
-      note={t(
-        "찾기 어려우면 그냥 넘어가도 괜찮아요.",
-        "If one is hard to find, it is fine to move on.",
-      )}
     />
   );
 }

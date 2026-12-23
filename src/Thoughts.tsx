@@ -76,14 +76,9 @@ export function Thoughts({ language }: { language: Language }) {
           ),
           label: t(item.label[0], item.label[1]),
           speech,
-          caption: speech,
         };
       })}
-      done={{ speech: done, caption: done }}
-      note={t(
-        "시간 제한은 없어요. 준비되면 넘어가세요.",
-        "There is no time limit. Move on when you are ready.",
-      )}
+      done={{ speech: done }}
     />
   );
 }
