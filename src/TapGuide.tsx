@@ -95,8 +95,9 @@ export function TapGuide({
           </button>
         )}
       </div>
+      {/* 평소에는 한 줄 안내만 두어 호흡 화면과 높이를 맞추고, 소리를 끄면 읽을 문장을 보여 준다. */}
       <p className="muted">
-        {(finished ? done.caption : step?.caption) ?? note}
+        {(muted && (finished ? done.caption : step?.caption)) || note}
       </p>
     </main>
   );
