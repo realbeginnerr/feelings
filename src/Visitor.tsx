@@ -676,10 +676,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 disabled={!publicQuotes.length}
                 onClick={() => begin([], true)}
               >
-                {t(
-                  "감정을 고르기 어렵다면, 랜덤 문장 보기",
-                  "Not sure how you feel? Explore at random",
-                )}
+                {t("랜덤 문장 보기", "Explore at random")}
               </button>
               {!publicQuotes.length && (
                 <p className="muted">
