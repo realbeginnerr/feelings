@@ -52,13 +52,20 @@ export const thoughtDone = {
   en: "It is fine if some of the feeling stays. You can return to daily life without it all going away. When you are ready, you may slowly open your eyes.",
 };
 
-export function Thoughts({ language }: { language: Language }) {
+export function Thoughts({
+  language,
+  onNext,
+}: {
+  language: Language;
+  onNext: () => void;
+}) {
   const t = useText(),
     length = thoughtSteps[thoughtSteps.length - 1].question,
     done = t(thoughtDone.ko, thoughtDone.en);
   return (
     <TapGuide
       language={language}
+      onNext={onNext}
       title={t("사실 vs. 상상 구분하기", "Fact vs. imagination")}
       intro={t(
         "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",

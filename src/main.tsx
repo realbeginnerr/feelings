@@ -251,9 +251,17 @@ export function App() {
             />
           )}
           {menu === "senses" && (
-            <Senses language={language} />
+            <Senses
+              language={language}
+              onNext={() => navigate({ page: "cbt" })}
+            />
           )}
-          {menu === "cbt" && <Thoughts language={language} />}
+          {menu === "cbt" && (
+            <Thoughts
+              language={language}
+              onNext={() => navigate({ page: "sentences" })}
+            />
+          )}
           {loading ? (
             needsData && (
               <main className="empty" role="status">

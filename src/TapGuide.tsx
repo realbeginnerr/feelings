@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
 import { ScriptViewer } from "./ScriptViewer";
 import { SoundToggle } from "./SoundToggle";
+import { DoneActions } from "./DoneActions";
 import { speak, stopSpeaking } from "./speech";
 
 export type Step = {
@@ -35,7 +36,9 @@ export function TapGuide({
   total,
   steps,
   done,
+  onNext,
 }: {
+  onNext: () => void;
   language: Language;
   title: string;
   intro: string;
@@ -115,13 +118,12 @@ export function TapGuide({
 
             </button>
           </>
+        ) : finished ? (
+          <DoneActions onRepeat={() => go(0)} onNext={onNext} />
         ) : (
-          <>
-            {finished && back}
-            <button className="primary" onClick={() => go(0)}>
-              {finished ? t("한 번 더", "Once more") : t("시작", "Start")}
-            </button>
-          </>
+          <button className="primary" onClick={() => go(0)}>
+            {t("시작", "Start")}
+          </button>
         )}
       </div>
       <div className="guide-stop">

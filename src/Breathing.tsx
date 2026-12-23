@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useText, type Language } from "./language";
 import { SoundToggle } from "./SoundToggle";
+import { DoneActions } from "./DoneActions";
 import { speak, stopSpeaking } from "./speech";
 
 export const INHALE = 4;
@@ -169,14 +170,7 @@ export function Breathing({
           </button>
         )}
         {status === "done" && (
-          <>
-            <button className="ghost" onClick={start}>
-              {t("한 번 더", "Once more")}
-            </button>
-            <button className="primary" onClick={onNext}>
-              {t("다음 단계", "Next step")}
-            </button>
-          </>
+          <DoneActions onRepeat={start} onNext={onNext} />
         )}
         {(status === "running" || status === "intro") && (
           <button className="primary" onClick={pause}>

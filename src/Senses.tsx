@@ -29,12 +29,19 @@ export const senseSteps = [
   },
 ];
 
-export function Senses({ language }: { language: Language }) {
+export function Senses({
+  language,
+  onNext,
+}: {
+  language: Language;
+  onNext: () => void;
+}) {
   const t = useText(),
     length = senseSteps.length;
   return (
     <TapGuide
       language={language}
+      onNext={onNext}
       title={t("감각에 집중하기", "Focus on your senses")}
       intro={t(
         "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
