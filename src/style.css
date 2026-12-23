@@ -179,8 +179,8 @@ header nav.header-menu {
   font-size: 28px;
   margin-bottom: 8px;
 }
-/* 읽는 문장 길이가 달라도 화면이 위아래로 움직이지 않게 자리를 잡아 둔다. */
-.guide-caption {
+/* 버튼 아래 문구의 길이가 달라도 Step1~3의 세로 위치가 같게 자리를 똑같이 잡아 둔다. */
+.guide .muted {
   min-height: 7.5em;
 }
 .guide-intro {

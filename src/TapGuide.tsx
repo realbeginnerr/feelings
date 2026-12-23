@@ -20,7 +20,6 @@ export function TapGuide({
   steps,
   done,
   note,
-  captioned,
 }: {
   language: Language;
   title: string;
@@ -29,7 +28,6 @@ export function TapGuide({
   steps: Step[];
   done: { speech: string; caption?: string };
   note: string;
-  captioned?: boolean;
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
@@ -97,7 +95,7 @@ export function TapGuide({
           </button>
         )}
       </div>
-      <p className={captioned ? "muted guide-caption" : "muted"}>
+      <p className="muted">
         {(finished ? done.caption : step?.caption) ?? note}
       </p>
     </main>
