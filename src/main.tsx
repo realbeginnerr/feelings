@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { createRoot } from "react-dom/client";
 import { onAuthStateChanged, type User } from "firebase/auth";
@@ -55,14 +55,19 @@ export function App() {
     // 문장 상세는 Visitor가 문장으로 제목을 정한다.
     if (route.page !== "detail") document.title = title;
   }, [title, route.page]);
+  // 마지막에 요청한 데이터만 쓴다. 로그인 직후 늦게 온 방문자용 데이터가 관리자용을 덮으면 저장이 실패한다.
+  const latest = useRef(0);
   async function refresh() {
+    const ticket = ++latest.current;
     setLoading(true);
     setError("");
     try {
       const data = await loadData(admin);
+      if (ticket !== latest.current) return;
       setQuotes(data.quotes);
       setTags(data.tags);
     } catch {
+      if (ticket !== latest.current) return;
       setError(
         t(
           "데이터를 불러오지 못했어요. 연결과 Firebase 권한 설정을 확인해 주세요.",
@@ -70,7 +75,7 @@ export function App() {
         ),
       );
     } finally {
-      setLoading(false);
+      if (ticket === latest.current) setLoading(false);
     }
   }
   useEffect(() => {
