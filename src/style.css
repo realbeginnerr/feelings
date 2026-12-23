@@ -1185,6 +1185,9 @@ html[data-page-direction="back"]::view-transition-new(root) {
 :is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):active:not(:disabled) {
   background: var(--background-active);
 }
+.text-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
 .text-button.danger:hover:not(:disabled),
 .text-button.danger:active:not(:disabled) {
   background: var(--button-danger);
