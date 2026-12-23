@@ -57,6 +57,22 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("thought guide", () => {
+  it("waits for a tap on every step, with no time limit", async () => {
+    location.hash = "#/cbt";
+    render(<App />);
+    expect(document.title).toBe("Step3");
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    await tick(120);
+    expect(spoken()).toHaveLength(1);
+    for (let i = 0; i < 6; i++)
+      fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    expect(spoken()).toHaveLength(7);
+    expect(spoken()[1]).toContain("그 감정을 알아차리기만 하면 돼요");
+    screen.getByRole("button", { name: "한 번 더" });
+  });
+});
+
 describe("senses guide", () => {
   it("reads each of the five steps and stops", () => {
     location.hash = "#/senses";

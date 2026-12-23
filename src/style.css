@@ -179,6 +179,10 @@ header nav.header-menu {
   font-size: 28px;
   margin-bottom: 8px;
 }
+/* 읽는 문장 길이가 달라도 화면이 위아래로 움직이지 않게 자리를 잡아 둔다. */
+.guide-caption {
+  min-height: 7.5em;
+}
 .guide-intro {
   color: var(--body);
   /* 설명이 한 줄이든 두 줄이든 호흡·감각 화면의 버튼 위치를 같게 한다. */

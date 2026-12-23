@@ -30,6 +30,7 @@ import { useNavigation, menuOf } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { Breathing } from "./Breathing";
 import { Senses } from "./Senses";
+import { Thoughts } from "./Thoughts";
 import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
@@ -195,18 +196,7 @@ export function App() {
           {menu === "senses" && (
             <Senses language={language} />
           )}
-          {menu === "cbt" && (
-            <main className="empty">
-              <h1>{title}</h1>
-              <p>{t("음성 가이드를 준비하고 있어요.", "The voice guide is coming soon.")}</p>
-              <button
-                className="primary"
-                onClick={() => navigate({ page: "home" })}
-              >
-                {t("Step1로 가기", "Go to Step1")}
-              </button>
-            </main>
-          )}
+          {menu === "cbt" && <Thoughts language={language} />}
           {loading ? (
             needsData && (
               <main className="empty" role="status">
