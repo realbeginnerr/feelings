@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
+import { SoundToggle } from "./SoundToggle";
 import { speak, stopSpeaking } from "./speech";
 
 export const INHALE = 4;
@@ -27,10 +28,6 @@ export function Breathing({
     active = status === "running" || status === "paused";
   const inhaleText = t("들이쉬세요", "Breathe in"),
     exhaleText = t("내쉬세요", "Breathe out");
-  // 아이콘은 지금 상태를, 이름은 누르면 할 일을 알려 준다.
-  const soundLabel = muted
-    ? t("소리 켜기", "Sound on")
-    : t("소리 끄기", "Sound off");
   function say(text: string, silent = muted) {
     if (!silent) speak(text, language);
   }
@@ -84,36 +81,13 @@ export function Breathing({
             {t(`${count}초`, `${count}s`)}
           </span>
         )}
-        <button
-          className="sound-toggle"
-          aria-label={soundLabel}
-          title={soundLabel}
-          onClick={() => {
+        <SoundToggle
+          muted={muted}
+          onToggle={() => {
             if (!muted) stopSpeaking();
             setMuted(!muted);
           }}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M11 5 6 9H3v6h3l5 4z" />
-            <path
-              d={
-                muted
-                  ? "m16 9 6 6m0-6-6 6"
-                  : "M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
-              }
-            />
-          </svg>
-        </button>
+        />
       </div>
       <p className="guide-phase" role="status">
         {status === "done"

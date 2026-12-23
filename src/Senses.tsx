@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
+import { SoundToggle } from "./SoundToggle";
 import { speak, stopSpeaking } from "./speech";
 
 export const senseSteps = [
@@ -59,6 +60,15 @@ export function Senses({
           "Notice what is around you. Say it aloud or in your head.",
         )}
       </p>
+      <div className="sense-sound">
+        <SoundToggle
+          muted={muted}
+          onToggle={() => {
+            if (!muted) stopSpeaking();
+            setMuted(!muted);
+          }}
+        />
+      </div>
       <p className="guide-phase" role="status">
         {done
           ? doneText
@@ -101,15 +111,6 @@ export function Senses({
             {done ? t("한 번 더", "Once more") : t("시작", "Start")}
           </button>
         )}
-        <button
-          className="secondary"
-          onClick={() => {
-            if (!muted) stopSpeaking();
-            setMuted(!muted);
-          }}
-        >
-          {muted ? t("소리 켜기", "Sound on") : t("소리 끄기", "Sound off")}
-        </button>
       </div>
       {done && (
         <div className="guide-next">

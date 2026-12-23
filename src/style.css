@@ -147,6 +147,11 @@ header nav.header-menu {
   position: relative;
   margin: 24px 0;
 }
+.sense-sound {
+  position: relative;
+  height: 44px;
+  margin-top: 24px;
+}
 .sound-toggle {
   position: absolute;
   top: 0;
