@@ -21,6 +21,8 @@
   --muted-foreground: #899591;
   --muted-soft: #acb5b2;
   --foreground: #122b22;
+  /* 화면 제목 크기. Step1~3과 기타가 같이 쓴다. */
+  --title-size: 28px;
 }
 * {
   box-sizing: border-box;
@@ -176,7 +178,7 @@ header nav.header-menu {
   word-break: keep-all;
 }
 .guide h1 {
-  font-size: 28px;
+  font-size: var(--title-size);
   margin-bottom: 8px;
 }
 .guide-intro {
@@ -436,6 +438,7 @@ main {
   margin: auto;
 }
 .hero h1 {
+  font-size: var(--title-size);
   margin-bottom: 24px;
 }
 .intro {
@@ -592,8 +595,9 @@ footer span + span {
   text-align: center;
   padding: 96px 24px;
 }
-.empty h1 {
-  font-size: 28px;
+.empty h1,
+h1.list-heading {
+  font-size: var(--title-size);
 }
 .viewer-toolbar {
   border-bottom: 1px solid #e5eae9;
@@ -969,9 +973,6 @@ legend {
   }
   .hero {
     padding: 48px 16px 40px;
-  }
-  .hero h1 {
-    font-size: 36px;
   }
   .intro {
     font-size: 16px;
