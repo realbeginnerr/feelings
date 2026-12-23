@@ -1,10 +1,10 @@
 .language-switch {
   display: flex;
-  gap: 2px;
   align-items: center;
+  background: var(--soft);
 }
 .language-button {
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--body);
   font-size: 14px;
@@ -13,10 +13,10 @@
   font-weight: 400;
 }
 .language-button[aria-pressed="true"] {
-  color: var(--primary);
+  border-color: var(--border-strong);
+  background: var(--neutral-0);
+  color: var(--foreground);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 .viewer-toolbar-inner {
   flex-wrap: wrap;

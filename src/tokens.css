@@ -50,6 +50,11 @@
   --focus: var(--brand-70);
   --focus-inset: var(--neutral-0);
   --button-danger: #b43a18;
+  /* 입력·팝업·알림 */
+  --field: var(--neutral-10);
+  --border-strong: var(--neutral-60);
+  --overlay: color-mix(in srgb, var(--neutral-100) 50%, transparent);
+  --support-error: #ec4e20;
   /* 푸터처럼 어두운 면 */
   --background-inverse: var(--neutral-100);
   --text-inverse: var(--neutral-0);

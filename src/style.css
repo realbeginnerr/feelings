@@ -241,12 +241,13 @@ header nav.header-menu {
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100dvh - 64px);
   padding: 24px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-soft);
+  background: var(--soft);
   text-align: left;
   color: var(--body);
 }
 .script-dialog::backdrop {
-  background: rgb(0 0 0 / 40%);
+  background: var(--overlay);
 }
 .script-head {
   display: flex;
@@ -377,21 +378,21 @@ header nav {
   align-items: center;
   width: 240px;
   min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--field);
 }
 .site-search:focus-within {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 .site-search input:not([type="checkbox"]) {
   flex: 1;
   min-width: 0;
   min-height: 40px;
   border: 0;
-  border-radius: 6px;
+  background: transparent;
   outline: 0;
-  padding: 8px 4px 8px 12px;
+  padding: 8px 4px 8px var(--space-05);
   font-size: 14px;
 }
 .site-search button {
@@ -559,6 +560,7 @@ footer span + span {
 .message {
   padding: 16px 24px;
   background: var(--soft);
+  border-left: 3px solid var(--primary);
   margin: 16px 32px;
   display: flex;
   align-items: center;
@@ -567,7 +569,7 @@ footer span + span {
   font-size: 14px;
 }
 .message.error {
-  border-left: 3px solid #ec4e20;
+  border-left-color: var(--support-error);
   position: sticky;
   top: 8px;
   z-index: 110;
@@ -679,7 +681,8 @@ h1.list-heading {
   font-size: 14px;
   color: var(--primary);
   background: var(--neutral-0);
-  padding: var(--space-02) var(--space-03);
+  border-radius: var(--space-05);
+  padding: 2px var(--space-03);
 }
 .admin-shell {
   padding: 48px 32px 80px;
@@ -711,20 +714,25 @@ h1.list-heading {
 }
 .tabs {
   display: flex;
-  gap: 32px;
-  border-bottom: 1px solid var(--border);
   margin-bottom: var(--space-06);
 }
 .tabs button {
+  min-height: var(--control-height-lg);
   background: none;
   border: 0;
-  padding: var(--space-04) 0;
+  border-bottom: 2px solid var(--border-soft);
+  padding: 0 var(--space-05);
   color: var(--body);
   font-size: 16px;
 }
+.tabs button:hover {
+  border-bottom-color: var(--border-strong);
+  color: var(--foreground);
+}
 .tabs button.active {
-  border-bottom: 2px solid var(--primary);
-  color: var(--primary);
+  border-bottom-color: var(--interactive);
+  color: var(--foreground);
+  font-weight: 600;
 }
 .tools {
   display: flex;
@@ -744,11 +752,12 @@ textarea,
 select {
   display: block;
   width: 100%;
-  border: 1px solid var(--border);
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
   border-radius: 0;
-  background: #fff;
+  background: var(--field);
   color: var(--foreground);
-  padding: var(--space-03) 12px;
+  padding: var(--space-03) var(--space-05);
   min-height: var(--control-height-lg);
 }
 textarea {
@@ -799,9 +808,10 @@ label > select {
 }
 .badge {
   display: inline-block;
+  border-radius: var(--space-05);
   background: var(--neutral-20);
   color: var(--body);
-  padding: 2px 8px;
+  padding: 2px var(--space-03);
   font-size: 14px;
 }
 .badge.published {
@@ -812,14 +822,14 @@ label > select {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--neutral-100) 40%, transparent);
+  background: var(--overlay);
   padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .modal {
-  background: white;
+  background: var(--soft);
   padding: 32px;
   max-width: 720px;
   width: 100%;
@@ -863,9 +873,9 @@ legend {
   min-height: var(--control-height-lg);
 }
 .check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
+  width: var(--space-05);
+  height: var(--space-05);
+  accent-color: var(--foreground);
   margin: 0;
 }
 .import-panel > h2 {
@@ -1198,4 +1208,16 @@ html[data-page-direction="back"]::view-transition-new(root) {
 }
 .chip:hover {
   background: var(--layer-hover);
+}
+:is(.header-menu a, .site-search button):hover {
+  background: var(--background-hover);
+}
+:is(.header-menu a, .site-search button):active {
+  background: var(--background-active);
+}
+input:disabled,
+textarea:disabled,
+select:disabled {
+  border-bottom-color: transparent;
+  color: var(--text-disabled);
 }

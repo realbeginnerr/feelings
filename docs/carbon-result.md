@@ -35,6 +35,23 @@
 - 공통 [컬러 체계](../../.claude/references/color-system.md)는 hover에 색을 바꾸지 않고 누름을 brand-80으로 두지만, 대표님 지시로 Carbon을 따라 hover brand-80, 누름 brand-90이다.
 - 확인하지 않은 것: 관리자 화면, 휴대폰에서 실제로 누른 모습, 상단 메뉴 링크의 올림 효과.
 
+## 나머지 부품 (2026-12-23(수))
+
+| 화면 부품 | Carbon 종류 |
+| --- | --- |
+| 입력창, 긴 글 입력, 선택 목록 | text input, select (브라우저 기본 select 유지) |
+| 검색창 | search |
+| 체크박스 | checkbox 16px |
+| 관리자 탭 | line tabs |
+| 관리자 팝업, 스크립트 창 | modal |
+| 안내·오류 줄 | inline notification (low contrast) |
+| 태그, 배지 | read-only tag |
+| KO·EN | content switcher (low contrast) |
+| 상단 메뉴, 검색 아이콘 | ghost와 같은 올림·누름 |
+
+- 맞추지 않은 것: 파일 올리기 영역, 문장 목록(`.record`), 호흡 원(Carbon에 없음).
+- 확인하지 않은 것: 관리자 화면(로그인 필요), 휴대폰 폭.
+
 ## 맞는 것
 
 | 항목 | 현재 |
