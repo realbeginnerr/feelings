@@ -8,8 +8,7 @@
   background: transparent;
   color: var(--body);
   font-size: 14px;
-  min-height: var(--control-height-lg);
-  padding: 8px;
+  padding: var(--space-02);
   font-weight: 400;
 }
 .language-button[aria-pressed="true"] {
@@ -107,9 +106,6 @@ html:lang(en) h1 {
 @media (max-width: 767px) {
   .language-switch {
     gap: 0;
-  }
-  .language-button {
-    padding: 8px var(--space-02);
   }
   .viewer-toolbar-inner {
     gap: 4px 16px;
