@@ -107,6 +107,16 @@ describe("senses guide", () => {
     screen.getByText("2/5번째");
     expect(spoken()).toEqual([]);
   });
+  it("shows the whole script without speaking", () => {
+    location.hash = "#/senses";
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "스크립트 보기" }));
+    screen.getByRole("dialog", { name: "스크립트" });
+    screen.getByText("느껴지는 맛 1개를 말해 보세요.");
+    fireEvent.click(screen.getByRole("button", { name: "닫기" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(spoken()).toEqual([]);
+  });
   it("goes back one step, but not before the first", () => {
     location.hash = "#/senses";
     render(<App />);

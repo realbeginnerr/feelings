@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
+import { ScriptViewer } from "./ScriptViewer";
 import { SoundToggle } from "./SoundToggle";
 import { speak, stopSpeaking } from "./speech";
 
@@ -75,6 +76,16 @@ export function TapGuide({
         {step?.circle && (
           <span className="breathing-number">{step.circle}</span>
         )}
+        <ScriptViewer
+          current={index}
+          lines={[
+            ...steps.map((item) => ({
+              heading: item.count,
+              text: item.speech,
+            })),
+            { heading: t("마침", "End"), text: done.speech },
+          ]}
+        />
         <SoundToggle
           muted={muted}
           onToggle={() => {
