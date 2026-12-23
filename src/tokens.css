@@ -37,8 +37,19 @@
   --duration-slow: 0.24s;
 
   --interactive: var(--brand-70);
-  --interactive-active: var(--brand-80);
+  --interactive-hover: var(--brand-80);
+  --interactive-active: var(--brand-90);
   --layer-selected: var(--brand-10);
+  /* Carbon 상태: 올림·누름·비활성·포커스 */
+  --layer-hover: var(--neutral-20);
+  --background-hover: color-mix(in srgb, var(--neutral-60) 12%, transparent);
+  --background-active: color-mix(in srgb, var(--neutral-60) 50%, transparent);
+  --interactive-disabled: var(--neutral-40);
+  --text-disabled: var(--neutral-50);
+  --text-on-color-disabled: var(--neutral-60);
+  --focus: var(--brand-70);
+  --focus-inset: var(--neutral-0);
+  --button-danger: #b43a18;
   /* 푸터처럼 어두운 면 */
   --background-inverse: var(--neutral-100);
   --text-inverse: var(--neutral-0);

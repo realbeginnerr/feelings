@@ -119,8 +119,11 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+button:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--focus-inset);
 }
 a {
   color: var(--primary);
@@ -326,9 +329,6 @@ header nav.header-menu {
   align-items: center;
   gap: 8px;
 }
-.stop-button:disabled {
-  opacity: 0.4;
-}
 /* 그만하기는 화면 맨 아래의 글자 버튼이다. */
 .guide-stop {
   min-height: var(--control-height-lg);
@@ -496,9 +496,6 @@ main {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.chip:hover {
-  background: var(--border-soft);
-}
 .chip.selected {
   border-color: var(--primary);
 }
@@ -524,15 +521,6 @@ main {
   white-space: nowrap;
   border-radius: 0;
 }
-.primary:hover:not(:disabled) {
-  background: var(--interactive-active);
-}
-.primary:disabled {
-  background: var(--border);
-  border-color: var(--border);
-  color: var(--neutral-80);
-  opacity: 1;
-}
 .secondary {
   padding: var(--space-03) var(--space-05);
 }
@@ -545,11 +533,6 @@ main {
   background: transparent;
   color: var(--primary);
 }
-.secondary:hover:not(:disabled),
-.stop-button:hover:not(:disabled) {
-  background: var(--primary);
-  color: var(--neutral-0);
-}
 .text-button {
   border: 0;
   background: none;
@@ -560,9 +543,6 @@ main {
   min-height: 40px;
 }
 /* Carbon ghost: 글자 버튼. */
-.text-button:hover:not(:disabled) {
-  background: var(--border-soft);
-}
 footer {
   padding: 32px;
   background: var(--background-inverse);
@@ -594,7 +574,7 @@ footer span + span {
   box-shadow: 0 2px 8px color-mix(in srgb, var(--neutral-90) 6%, transparent);
 }
 .danger {
-  color: #b43a18;
+  color: var(--button-danger);
 }
 .empty {
   text-align: center;
@@ -1169,4 +1149,53 @@ html[data-page-direction="back"]::view-transition-new(root) {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Carbon 상태 효과. 근거: flashcards/docs/Carbon-checklist.md 4장. 기본 타일(문장 카드)은 상태가 없다. */
+.primary:hover:not(:disabled) {
+  background: var(--interactive-hover);
+}
+.primary:active:not(:disabled) {
+  background: var(--interactive-active);
+}
+.primary:disabled {
+  background: var(--interactive-disabled);
+  border-color: var(--interactive-disabled);
+  color: var(--text-on-color-disabled);
+  opacity: 1;
+}
+.secondary:hover:not(:disabled),
+.stop-button:hover:not(:disabled) {
+  background: var(--interactive);
+  color: var(--neutral-0);
+}
+.secondary:active:not(:disabled),
+.stop-button:active:not(:disabled) {
+  background: var(--interactive-active);
+  border-color: var(--interactive-active);
+  color: var(--neutral-0);
+}
+.secondary:disabled,
+.stop-button:disabled {
+  border-color: var(--interactive-disabled);
+  color: var(--text-disabled);
+  opacity: 1;
+}
+:is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):hover:not(:disabled) {
+  background: var(--background-hover);
+}
+:is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):active:not(:disabled) {
+  background: var(--background-active);
+}
+.text-button:disabled {
+  color: var(--text-disabled);
+  opacity: 1;
+}
+.text-button.danger:hover:not(:disabled),
+.text-button.danger:active:not(:disabled) {
+  background: var(--button-danger);
+  color: var(--neutral-0);
+}
+.chip:hover {
+  background: var(--layer-hover);
 }

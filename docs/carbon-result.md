@@ -28,6 +28,13 @@
 
 남긴 차이: 주 버튼 글자는 가운데 정렬(Carbon은 왼쪽), 선택 테두리는 브랜드색.
 
+## 상태 효과 (2026-12-23(수))
+
+- 기준: [Carbon 대조표](../../flashcards/docs/Carbon-checklist.md) 4장. 올림·누름·비활성·포커스를 `src/style.css` 맨 아래에 모았고 색은 `src/tokens.css`에 있다.
+- 토큰의 실제 색은 Carbon 단계에 맞춰 상담소 색으로 정한 것이다(Carbon 파란색 값을 옮기지 않았다).
+- 공통 [컬러 체계](../../.claude/references/color-system.md)는 hover에 색을 바꾸지 않고 누름을 brand-80으로 두지만, 대표님 지시로 Carbon을 따라 hover brand-80, 누름 brand-90이다.
+- 확인하지 않은 것: 관리자 화면, 휴대폰에서 실제로 누른 모습, 상단 메뉴 링크의 올림 효과.
+
 ## 맞는 것
 
 | 항목 | 현재 |
