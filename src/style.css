@@ -24,6 +24,7 @@
   /* 화면 제목 크기. Step1~3과 기타가 같이 쓴다. */
   --title-size: 28px;
   --subtitle-size: 16px;
+  --title-gap: 8px;
 }
 * {
   box-sizing: border-box;
@@ -180,7 +181,7 @@ header nav.header-menu {
 }
 .guide h1 {
   font-size: var(--title-size);
-  margin-bottom: 8px;
+  margin-bottom: var(--title-gap);
 }
 .guide-intro {
   font-size: var(--subtitle-size);
@@ -441,7 +442,7 @@ main {
 }
 .hero h1 {
   font-size: var(--title-size);
-  margin-bottom: 24px;
+  margin-bottom: var(--title-gap);
 }
 .intro {
   word-break: keep-all;

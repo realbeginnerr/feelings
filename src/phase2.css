@@ -115,9 +115,6 @@ html:lang(en) h1 {
   letter-spacing: -1px;
   line-height: 1.15;
 }
-html:lang(en) .hero h1 {
-  margin-bottom: 32px;
-}
 @media (max-width: 767px) {
   .language-switch {
     gap: 0;
