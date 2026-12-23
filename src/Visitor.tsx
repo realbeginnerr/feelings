@@ -637,9 +637,10 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         <main>
           <section className="hero">
             <h1>
-              {t("지금 어떤 감정을", "How are you")}
-              <br />
-              {t("느끼고 있나요?", "feeling right now?")}
+              {t(
+                "지금 어떤 감정을 느끼고 있나요?",
+                "How are you feeling right now?",
+              )}
             </h1>
             <p className="intro">
               {t("잠시 마음을 들여다봐요.", "Take a moment to look within.")}
