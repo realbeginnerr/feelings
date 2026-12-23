@@ -303,10 +303,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               ))}
               <div className="next-round">
                 <p className="muted">
-                  {t(
-                    "모든 문장을 만났어요. 새로운 순서로 이어서 읽을까요?",
-                    "You have read every quote. Continue in a fresh order?",
-                  )}
+                  {t("모든 문장을 다 읽었어요.", "You have read every quote.")}
                 </p>
                 <button
                   className="primary"
