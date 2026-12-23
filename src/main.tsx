@@ -209,7 +209,7 @@ export function App() {
                 className="primary"
                 onClick={() => navigate({ page: "home" })}
               >
-                {t("호흡하러 가기", "Go to breathing")}
+                {t("Step1로 가기", "Go to Step1")}
               </button>
             </main>
           )}

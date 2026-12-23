@@ -115,10 +115,10 @@ export function Senses({
       {done && (
         <div className="guide-next">
           <button className="text-button" onClick={() => onMenu("home")}>
-            {t("호흡으로 가기", "Go to breathing")}
+            {t("Step1로 가기", "Go to Step1")}
           </button>
           <button className="text-button" onClick={() => onMenu("sentences")}>
-            {t("문장 읽기", "Read quotes")}
+            {t("기타로 가기", "Go to More")}
           </button>
         </div>
       )}
