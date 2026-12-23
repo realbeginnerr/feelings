@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { useHideOnScroll } from "./useHideOnScroll";
+import { koTranslations } from "./translations";
 import { Dialog } from "./Dialog";
 import { SearchField } from "./SearchField";
 import { splitSource, withPeriod } from "./sources";
@@ -32,9 +33,27 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     [searchPosition, setSearchPosition] = useState({ query: "", page: 1 });
   const cards = useRef<HTMLElement | null>(null);
   const tracker=useRef<ReturnType<typeof createReadingTracker>|null>(null);
-  const publicQuotes = quotes.filter(
-    (q) => q.status === "published" && q.copyrightStatus === "approved",
-  );
+  const publicQuotes = quotes
+    .filter((q) => q.status === "published" && q.copyrightStatus === "approved")
+    .map((q) =>
+      q.translationKo || !koTranslations[q.id]
+        ? q
+        : { ...q, translationKo: koTranslations[q.id] },
+    );
+  // 한글 화면에서 한글이 없는 원문은 한국어 번역을 문장 자리에 대신 보여 준다.
+  function shown(q: Quote) {
+    const korean =
+      language === "ko" &&
+      !!q.translationKo &&
+      !/[가-힣]/.test(q.originalText);
+    return {
+      korean,
+      text: withPeriod(
+        korean ? q.translationKo : splitSource(q.originalText).text,
+      ),
+      lang: korean ? "ko" : q.originalLanguage || undefined,
+    };
+  }
   const active = tags
     .filter((t) => t.isActive)
     .sort((a, b) => (a.popularityRank??Number.MAX_SAFE_INTEGER)-(b.popularityRank??Number.MAX_SAFE_INTEGER)||tagName(a).localeCompare(tagName(b), language));
@@ -133,7 +152,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
       if (!navigator.clipboard?.writeText) throw Error("clipboard unavailable");
       // 링크만 보내면 무슨 문장인지 알 수 없어, 앞부분(공백 포함 최대 50자)을 함께 담는다.
       const chars = Array.from(
-        withPeriod(splitSource(q.originalText).text).replace(/\s+/g, " "),
+        shown(q).text.replace(/\s+/g, " "),
       );
       const excerpt =
         chars.length > 50
@@ -171,10 +190,10 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         .filter(Boolean)
         .join(" · "),
       url = q.sourceUrl || found.url,
-      text = withPeriod(found.text);
+      { korean, text, lang } = shown(q);
     return (
       <>
-        <p className="quote-text" lang={q.originalLanguage || undefined}>
+        <p className="quote-text" lang={lang}>
           {href ? (
             <a className="quote-link" href={href}>
               {text}
@@ -183,7 +202,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             text
           )}
         </p>
-        {translation && translation !== q.originalText && (
+        {!korean && translation && translation !== q.originalText && (
           <p className="translation" lang={language}>
             {translation}
           </p>
