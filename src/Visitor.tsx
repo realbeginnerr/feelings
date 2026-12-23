@@ -131,7 +131,15 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     const url = base.href;
     try {
       if (!navigator.clipboard?.writeText) throw Error("clipboard unavailable");
-      await navigator.clipboard.writeText(url);
+      // 링크만 보내면 무슨 문장인지 알 수 없어, 앞부분(공백 포함 최대 50자)을 함께 담는다.
+      const chars = Array.from(
+        withPeriod(splitSource(q.originalText).text).replace(/\s+/g, " "),
+      );
+      const excerpt =
+        chars.length > 50
+          ? chars.slice(0, 49).join("").trimEnd() + "…"
+          : chars.join("");
+      await navigator.clipboard.writeText(excerpt + "\n" + url);
       setToast(t("문장 링크를 복사했어요.", "Quote link copied."));
     } catch {
       setManualLink(url);

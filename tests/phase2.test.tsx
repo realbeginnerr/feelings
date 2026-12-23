@@ -111,7 +111,8 @@ it("copies a stable URL that opens the exact public quote on a fresh visit", asy
     screen.getAllByRole("button", { name: "이 문장의 링크 복사" })[0],
   );
   await waitFor(() => expect(writeText).toHaveBeenCalled());
-  const url = writeText.mock.calls[0][0] as string;
+  const [excerpt, url] = (writeText.mock.calls[0][0] as string).split("\n");
+  expect(excerpt).toBe("원문 " + id + ".");
   expect(new URL(url).hash).toBe("#/quotes/" + id);
   cleanup();
   window.history.replaceState(
