@@ -23,6 +23,7 @@
   --foreground: #122b22;
   /* 화면 제목 크기. Step1~3과 기타가 같이 쓴다. */
   --title-size: 28px;
+  --subtitle-size: 16px;
 }
 * {
   box-sizing: border-box;
@@ -182,6 +183,7 @@ header nav.header-menu {
   margin-bottom: 8px;
 }
 .guide-intro {
+  font-size: var(--subtitle-size);
   color: var(--body);
   /* 설명이 한 줄이든 두 줄이든 호흡·감각 화면의 버튼 위치를 같게 한다. */
   min-height: 3em;
@@ -442,7 +444,7 @@ main {
   margin-bottom: 24px;
 }
 .intro {
-  font-size: 18px;
+  font-size: var(--subtitle-size);
   line-height: 1.7;
   color: var(--body);
   margin: 0;
@@ -973,9 +975,6 @@ legend {
   }
   .hero {
     padding: 48px 16px 40px;
-  }
-  .intro {
-    font-size: 16px;
   }
   .selection {
     padding: 0 16px;
