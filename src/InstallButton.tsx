@@ -28,7 +28,7 @@ export function InstallButton() {
   }
   return (
     <>
-      <button className="stop-button" onClick={add}>
+      <button className="text-button" onClick={add}>
         {t("홈 화면에 추가", "Add to home screen")}
       </button>
       {help && (

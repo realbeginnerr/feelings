@@ -905,6 +905,8 @@ label > select {
   justify-content: center;
 }
 .modal {
+  /* 가운데 정렬 화면 안에서 열어도 팝업 글은 왼쪽 정렬이다. */
+  text-align: left;
   background: var(--soft);
   border: 1px solid var(--border-soft);
   padding: 0 var(--space-05) var(--space-05);
