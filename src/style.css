@@ -669,6 +669,8 @@ h1.list-heading {
   color: var(--body);
 }
 .reading-top {
+  /* 문장보다 바깥쪽, 카드 모서리에서 --card-gap 만큼 떨어뜨린다. */
+  margin-inline: calc(var(--card-gap) - var(--card-padding-x));
   display: flex;
   justify-content: space-between;
   gap: 24px;
