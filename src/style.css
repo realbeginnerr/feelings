@@ -514,7 +514,6 @@ main {
   border-color: var(--primary);
 }
 .selection-footer {
-  border-top: 1px solid var(--border-soft);
   margin-top: 32px;
   padding-top: 24px;
   display: flex;
