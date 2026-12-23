@@ -116,7 +116,28 @@ export function App() {
           칠은영쌤
         </a>
         <div className="header-end">
+          {(route.page === "sentences" || route.page === "search") && (
+            <SearchField
+              query={route.page === "search" ? route.id || "" : ""}
+              onSearch={(query) => navigate({ page: "search", id: query })}
+            />
+          )}
         <nav aria-label={t("주요 메뉴", "Main navigation")}>
+          <button
+            className="nav nav-admin"
+            aria-current={route.page === "admin" ? "page" : undefined}
+            onClick={() => navigate({ page: "admin" })}
+          >
+            {t("관리자", "Admin")}
+          </button>
+          {admin && (
+            <button
+              className="nav nav-admin"
+              onClick={() => void action(logout)}
+            >
+              {t("로그아웃", "Sign out")}
+            </button>
+          )}
           <div
             className="language-switch"
             role="group"
@@ -137,28 +158,7 @@ export function App() {
               EN
             </button>
           </div>
-          <button
-            className="nav nav-admin"
-            aria-current={route.page === "admin" ? "page" : undefined}
-            onClick={() => navigate({ page: "admin" })}
-          >
-            {t("관리자", "Admin")}
-          </button>
-          {admin && (
-            <button
-              className="nav nav-admin"
-              onClick={() => void action(logout)}
-            >
-              {t("로그아웃", "Sign out")}
-            </button>
-          )}
         </nav>
-          {(route.page === "sentences" || route.page === "search") && (
-            <SearchField
-              query={route.page === "search" ? route.id || "" : ""}
-              onSearch={(query) => navigate({ page: "search", id: query })}
-            />
-          )}
         </div>
         <MenuBar current={menu} onSelect={(page) => navigate({ page })} />
       </header>

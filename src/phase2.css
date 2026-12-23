@@ -1,6 +1,4 @@
 .language-switch {
-  position: absolute;
-  left: 32px;
   display: flex;
   gap: 2px;
   align-items: center;
@@ -122,7 +120,6 @@ html:lang(en) .hero h1 {
 }
 @media (max-width: 767px) {
   .language-switch {
-    left: 16px;
     gap: 0;
   }
   .language-button {
