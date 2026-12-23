@@ -710,16 +710,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               )}
             </div>
           </section>
-          <section className="closing">
-            <span>
-              {t("마음을 위한 작은 여백", "A little space for your mind")}
-            </span>
-            <p>
-              {t("정답을 찾기보다,", "Less about finding answers,")}
-              <br />
-              {t("내 마음을 알아가는 시간.", "more about finding yourself.")}
-            </p>
-          </section>
         </main>
       )}
       {editing && (

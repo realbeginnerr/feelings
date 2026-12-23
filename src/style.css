@@ -561,24 +561,6 @@ main {
   text-underline-offset: 4px;
   min-height: 40px;
 }
-.closing {
-  background: #dee3e1;
-  padding: 44px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-}
-.closing span {
-  font-size: 14px;
-  color: var(--body);
-}
-.closing p {
-  font-size: 28px;
-  line-height: 1.5;
-  font-weight: 400;
-  margin: 0;
-  min-width: 40%;
-}
 footer {
   padding: 32px;
   background: #0d1f19;
@@ -1012,14 +994,6 @@ legend {
     align-items: stretch;
     flex-direction: column;
     gap: 16px;
-  }
-  .closing {
-    padding: 32px 16px;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .closing p {
-    font-size: 26px;
   }
   .reading {
     padding: 0 20px;
