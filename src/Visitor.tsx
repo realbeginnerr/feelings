@@ -282,8 +282,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   id={"quote-" + q.id}
                   data-quote-id={q.id}
                 >
-                  <div className="quote-body">{quoteBody(q)}</div>
-                  <div className="reading-bottom">
+                  <div className="reading-top">
                     {emotionLabels(q)}
                     <button
                       className="text-button"
@@ -296,6 +295,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                       {t("링크 복사 ↗", "Copy link ↗")}
                     </button>
                   </div>
+                  <div className="quote-body">{quoteBody(q)}</div>
                 </article>
               ))}
               <div className="next-round">
@@ -433,14 +433,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
           {detailQuote ? (
             <main className="reading" ref={cards}>
               <article className="quote-page" data-quote-id={detailQuote.id}>
-                <div className="quote-number">
-                  {t(
-                    "당신의 마음에, 한 문장.",
-                    "A little space for your mind.",
-                  )}
-                </div>
-                <div className="quote-body">{quoteBody(detailQuote)}</div>
-                <div className="reading-bottom">
+                <div className="reading-top">
                   {emotionLabels(detailQuote)}
                   <button
                     className="text-button"
@@ -449,6 +442,13 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                     {t("링크 복사 ↗", "Copy link ↗")}
                   </button>
                 </div>
+                <div className="quote-number">
+                  {t(
+                    "당신의 마음에, 한 문장.",
+                    "A little space for your mind.",
+                  )}
+                </div>
+                <div className="quote-body">{quoteBody(detailQuote)}</div>
               </article>
             </main>
           ) : (

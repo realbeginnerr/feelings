@@ -613,13 +613,13 @@ h1.list-heading {
 }
 .quote-page {
   margin: 24px 0;
-  padding: var(--card-padding-y) var(--card-padding-x);
+  /* 위쪽의 태그·링크 줄은 카드 맨 위에 붙이고, 문장 위아래는 같은 여백을 둔다. */
+  padding: var(--card-gap) var(--card-padding-x) var(--card-padding-y);
   border: 1px solid var(--border);
   border-radius: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--card-gap);
+  gap: var(--card-padding-y);
 }
 /* 글자 위 기본 여백이 카드 위쪽 여백에 더해지지 않게 한다. */
 .quote-body > :first-child {
@@ -668,7 +668,7 @@ h1.list-heading {
   font-size: 14px;
   color: var(--body);
 }
-.reading-bottom {
+.reading-top {
   display: flex;
   justify-content: space-between;
   gap: 24px;
@@ -999,7 +999,7 @@ legend {
   .reading {
     padding: 0 20px;
   }
-  .reading-bottom {
+  .reading-top {
     align-items: start;
     flex-direction: column;
   }
