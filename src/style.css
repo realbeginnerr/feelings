@@ -486,6 +486,23 @@ main {
   align-items: center;
   gap: 12px;
 }
+/* 감정 묶음은 폭이 같은 카드로 보여 준다. 글자 모양은 chip 그대로다. */
+.selection .tag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.selection .chip {
+  justify-content: center;
+  min-height: 96px;
+  padding: 16px;
+  word-break: keep-all;
+}
+@media (min-width: 1024px) {
+  .selection .tag-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .chip:hover {
   background: var(--soft);
   border-color: var(--primary);
