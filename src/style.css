@@ -656,9 +656,21 @@ footer span + span {
 h1.list-heading {
   font-size: var(--title-size);
 }
+/* 네비게이션 바 아래에 붙고, 내려 읽는 동안에는 위로 숨었다가 올리면 다시 나온다. */
 .viewer-toolbar {
+  position: sticky;
+  top: calc(var(--header-height) + 1px);
+  z-index: 80;
+  background: var(--neutral-0);
   border-bottom: 1px solid var(--border-soft);
   font-size: 14px;
+  transition:
+    transform 0.2s,
+    visibility 0.2s;
+}
+.viewer-toolbar.hidden {
+  transform: translateY(-100%);
+  visibility: hidden;
 }
 .viewer-toolbar-inner {
   max-width: 920px;
@@ -1046,6 +1058,10 @@ legend {
   header {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto;
+  }
+  /* 모바일 네비게이션 바는 48px라 상단바도 그 바로 아래에 붙인다. */
+  .viewer-toolbar {
+    top: calc(var(--control-height-lg) + 1px);
   }
   header nav.header-menu {
     grid-column: 1;

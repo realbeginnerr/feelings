@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
+import { useHideOnScroll } from "./useHideOnScroll";
 import { Dialog } from "./Dialog";
 import { SearchField } from "./SearchField";
 import { splitSource, withPeriod } from "./sources";
@@ -60,6 +61,9 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
   useEffect(()=>{if(detail&&!tracker.current)tracker.current=createReadingTracker()},[detail]);
   useEffect(()=>()=>tracker.current?.dispose(),[]);
   useQuoteExposure(cards,route.page+':'+(session?.ids.join(',')||route.id||''),id=>{if(!tracker.current)tracker.current=createReadingTracker();tracker.current.view(id)});
+  const toolbarClass = useHideOnScroll()
+    ? "viewer-toolbar hidden"
+    : "viewer-toolbar";
   const searchField = (
     <SearchField
       query={query}
@@ -237,7 +241,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
       )}
       {viewing ? (
         <>
-          <div className="viewer-toolbar">
+          <div className={toolbarClass}>
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
@@ -344,7 +348,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         </>
       ) : searching ? (
         <>
-          <div className="viewer-toolbar">
+          <div className={toolbarClass}>
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
@@ -435,7 +439,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         </>
       ) : detail ? (
         <>
-          <div className="viewer-toolbar">
+          <div className={toolbarClass}>
             <div className="viewer-toolbar-inner">
               <button
                 className="text-button"
