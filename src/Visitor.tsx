@@ -28,7 +28,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     [draft, setDraft] = useState<string[]>([]),
     [manualLink, setManualLink] = useState(""),
     [toast, setToast] = useState(""),
-    [index, setIndex] = useState(0),
     [searchPosition, setSearchPosition] = useState({ query: "", page: 1 });
   const cards = useRef<HTMLElement | null>(null);
   const tracker=useRef<ReturnType<typeof createReadingTracker>|null>(null);
@@ -89,7 +88,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         fallback: result.fallback,
         round: repeat ? (session?.round || 1) + 1 : 1,
       });
-      setIndex(0);
       setEditing(false);
     });
     if (repeat)
@@ -105,34 +103,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     const timer = setTimeout(() => setToast(""), 4000);
     return () => clearTimeout(timer);
   }, [toast]);
-  useEffect(() => {
-    if (
-      !viewing ||
-      !cards.current ||
-      typeof IntersectionObserver === "undefined"
-    )
-      return;
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          visible.set(
-            (entry.target as HTMLElement).dataset.quoteId || "",
-            entry.isIntersecting ? entry.intersectionRatio : 0,
-          );
-        const best = [...visible].sort((a, b) => b[1] - a[1])[0];
-        if (best?.[1] > 0) {
-          const position = ordered.findIndex((q) => q.id === best[0]);
-          if (position >= 0) setIndex(position);
-        }
-      },
-      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
-    );
-    cards.current
-      .querySelectorAll("[data-quote-id]")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [viewing, session?.ids, quotes]);
   useEffect(() => {
     if (!detail) return;
     const previous = document.title;
@@ -248,9 +218,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 >
                   {t("감정 변경", "Change emotions")}
                 </button>
-                <span aria-live="polite">
-                  {`${ordered.length ? Math.min(index + 1, ordered.length) : 0} / ${ordered.length}`}
-                </span>
               </div>
             </div>
           </div>
