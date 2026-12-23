@@ -99,28 +99,10 @@ it("supports random exploration without a selected emotion and excludes private 
   expect(screen.queryByText("원문 private")).toBeNull();
   expect(screen.getByText("랜덤 탐색")).toBeTruthy();
 });
-it("preserves recommendation order when switching between list and viewer", async () => {
+it("shows recommendations as cards only, without a list view", async () => {
   await start();
-  const before = order();
-  fireEvent.click(screen.getByRole("button", { name: "전체 목록" }));
-  expect(location.hash).toBe("#/list");
-  const listed = Array.from(
-    document.querySelectorAll(".result-item .quote-text"),
-  ).map((el) => el.textContent);
-  expect(listed).toEqual(before.map((id) => "원문 " + id));
-  fireEvent.click(screen.getByRole("button", { name: "문장 뷰어로 돌아가기" }));
-  expect(order()).toEqual(before);
-});
-it("restores the exact reader scroll position when returning from the list", async () => {
-  await start();
-  vi.spyOn(window, "scrollY", "get").mockReturnValue(1250);
-  fireEvent.click(screen.getByRole("button", { name: "전체 목록" }));
-  fireEvent.click(screen.getByRole("button", { name: "문장 뷰어로 돌아가기" }));
-  expect(window.scrollTo).toHaveBeenLastCalledWith({
-    top: 1250,
-    left: 0,
-    behavior: "instant",
-  });
+  expect(document.querySelectorAll(".quote-page").length).toBeGreaterThan(0);
+  expect(screen.queryByRole("button", { name: "전체 목록" })).toBeNull();
 });
 it("cancels emotion changes without changing order or scrolling", async () => {
   await start();
@@ -211,26 +193,6 @@ it("uses the Korean tag name when no English name is registered", async () => {
   fireEvent.click(screen.getByRole("button", { name: "EN" }));
   expect(await screen.findByRole("button", { name: "Anxiety" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "조급함" })).toBeTruthy();
-});
-it("paginates the recommendation list without changing priority or losing quotes", async () => {
-  service.loadData.mockResolvedValue({
-    quotes: Array.from({ length: 45 }, (_, i) => quote("item" + i)),
-    tags,
-  });
-  await start();
-  const before = order();
-  fireEvent.click(screen.getByRole("button", { name: "전체 목록" }));
-  expect(document.querySelectorAll(".result-item")).toHaveLength(20);
-  fireEvent.click(screen.getByRole("button", { name: "다음" }));
-  expect(document.querySelector(".result-item .quote-text")?.textContent).toBe(
-    "원문 " + before[20],
-  );
-  fireEvent.click(screen.getByRole("button", { name: "다음" }));
-  expect(document.querySelectorAll(".result-item")).toHaveLength(5);
-  expect(
-    (screen.getByRole("button", { name: "다음" }) as HTMLButtonElement)
-      .disabled,
-  ).toBe(true);
 });
 it("starts a new round, keeping score priority and avoiding adjacent duplicate when possible", () => {
   for (let run = 0; run < 20; run++) {

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
@@ -29,12 +29,8 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     [manualLink, setManualLink] = useState(""),
     [toast, setToast] = useState(""),
     [index, setIndex] = useState(0),
-    [listPage, setListPage] = useState(1),
     [searchPosition, setSearchPosition] = useState({ query: "", page: 1 });
-  const restore = useRef<{ id?: string; y?: number } | null>(null),
-    viewerY = useRef(0),
-    previousPage = useRef(route.page),
-    cards = useRef<HTMLElement | null>(null);
+  const cards = useRef<HTMLElement | null>(null);
   const tracker=useRef<ReturnType<typeof createReadingTracker>|null>(null);
   const publicQuotes = quotes.filter(
     (q) => q.status === "published" && q.copyrightStatus === "approved",
@@ -46,7 +42,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     .map((id) => publicQuotes.find((q) => q.id === id))
     .filter((q): q is Quote => !!q);
   const viewing = route.page === "viewer",
-    listing = route.page === "list",
     detail = route.page === "detail",
     searching = route.page === "search";
   const query = searching ? (route.id || "").trim() : "";
@@ -95,9 +90,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         round: repeat ? (session?.round || 1) + 1 : 1,
       });
       setIndex(0);
-      setListPage(1);
       setEditing(false);
-      restore.current = null;
     });
     if (repeat)
       setToast(
@@ -107,29 +100,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         ),
       );
   }
-  function openList() {
-    viewerY.current = window.scrollY;
-    setListPage(Math.floor(index / pageSize) + 1);
-    navigate({ page: "list" });
-  }
-  function resume(id?: string) {
-    restore.current = id ? { id } : { y: viewerY.current };
-    navigate({ page: "viewer" });
-  }
-  useLayoutEffect(() => {
-    const previous = previousPage.current;
-    previousPage.current = route.page;
-    if (!viewing) return;
-    const target =
-      restore.current || (previous === "list" ? { y: viewerY.current } : null);
-    if (!target) return;
-    restore.current = null;
-    if (target.id)
-      document
-        .getElementById("quote-" + target.id)
-        ?.scrollIntoView?.({ block: "start", behavior: "instant" });
-    else window.scrollTo({ top: target.y || 0, left: 0, behavior: "instant" });
-  }, [route.page]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 4000);
@@ -258,7 +228,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
           {toast}
         </div>
       )}
-      {viewing || listing ? (
+      {viewing ? (
         <>
           <div className="viewer-toolbar">
             <div className="viewer-toolbar-inner">
@@ -278,20 +248,8 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 >
                   {t("감정 변경", "Change emotions")}
                 </button>
-                {ordered.length > 0 && (
-                  <button
-                    className="text-button"
-                    onClick={() => (listing ? resume() : openList())}
-                  >
-                    {listing
-                      ? t("문장 뷰어로 돌아가기", "Back to reading")
-                      : t("전체 목록", "All results")}
-                  </button>
-                )}
                 <span aria-live="polite">
-                  {listing
-                    ? `${ordered.length}${t("개의 문장", " quotes")}`
-                    : `${ordered.length ? Math.min(index + 1, ordered.length) : 0} / ${ordered.length}`}
+                  {`${ordered.length ? Math.min(index + 1, ordered.length) : 0} / ${ordered.length}`}
                 </span>
               </div>
             </div>
@@ -364,72 +322,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   {t("랜덤 문장 보기", "Explore at random")}
                 </button>
               </div>
-            </main>
-          ) : listing ? (
-            <main className="result-list">
-              <h1 className="list-heading">
-                {t("지금 마음에 닿는 문장들", "Words for this moment")}
-              </h1>
-              {ordered
-                .slice((listPage - 1) * pageSize, listPage * pageSize)
-                .map((q, i) => (
-                  <article className="result-item" key={q.id}>
-                    <span className="quote-number">
-                      {String((listPage - 1) * pageSize + i + 1).padStart(
-                        2,
-                        "0",
-                      )}
-                    </span>
-                    <div>
-                      {quoteBody(q)}
-                      {emotionLabels(q)}
-                      <div className="result-actions">
-                        <button
-                          className="text-button"
-                          onClick={() => resume(q.id)}
-                        >
-                          {t("이 문장 읽기", "Read this quote")}
-                        </button>
-                        <button
-                          className="text-button"
-                          onClick={() => void share(q)}
-                        >
-                          {t("링크 복사", "Copy link")}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              {ordered.length > pageSize && (
-                <nav
-                  className="pagination"
-                  aria-label={t("문장 목록 페이지", "Quote list pages")}
-                >
-                  <button
-                    className="secondary"
-                    disabled={listPage === 1}
-                    onClick={() => {
-                      setListPage((p) => p - 1);
-                      window.scrollTo({ top: 0, behavior: "instant" });
-                    }}
-                  >
-                    {t("이전", "Previous")}
-                  </button>
-                  <span>
-                    {listPage} / {Math.ceil(ordered.length / pageSize)}
-                  </span>
-                  <button
-                    className="secondary"
-                    disabled={listPage >= Math.ceil(ordered.length / pageSize)}
-                    onClick={() => {
-                      setListPage((p) => p + 1);
-                      window.scrollTo({ top: 0, behavior: "instant" });
-                    }}
-                  >
-                    {t("다음", "Next")}
-                  </button>
-                </nav>
-              )}
             </main>
           ) : (
             <main className="reading" ref={cards}>
