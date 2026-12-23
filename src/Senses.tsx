@@ -37,7 +37,7 @@ export function Senses({ language }: { language: Language }) {
       language={language}
       title={t("감각에 집중하기", "Focus on your senses")}
       intro={t(
-        "소리 내어 말해도 괜찮고, 속으로 말해도 괜찮아요.",
+        "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
         "You may say it aloud or in your head.",
       )}
       total={t("5단계", "5 steps")}
