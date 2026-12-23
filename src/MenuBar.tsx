@@ -5,7 +5,7 @@ export const menus: { page: Menu; ko: string; en: string }[] = [
   { page: "home", ko: "Step1", en: "Step1" },
   { page: "senses", ko: "Step2", en: "Step2" },
   { page: "cbt", ko: "Step3", en: "Step3" },
-  { page: "sentences", ko: "기타", en: "More" },
+  { page: "sentences", ko: "평상시", en: "Everyday" },
 ];
 
 export function MenuBar({

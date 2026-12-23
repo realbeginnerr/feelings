@@ -220,7 +220,7 @@ describe("breathing home", () => {
     for (const [name, hash] of [
       ["Step2", "#/senses"],
       ["Step3", "#/cbt"],
-      ["기타", "#/sentences"],
+      ["평상시", "#/sentences"],
       ["Step1", ""],
     ]) {
       fireEvent.click(screen.getByRole("link", { name }));
