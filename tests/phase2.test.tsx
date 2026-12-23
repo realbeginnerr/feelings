@@ -96,7 +96,7 @@ it("supports random exploration without a selected emotion and excludes private 
     await screen.findByRole("button", { name: /랜덤 문장 보기/ }),
   );
   expect(document.querySelectorAll("[data-quote-id]")).toHaveLength(3);
-  expect(screen.queryByText("원문 private")).toBeNull();
+  expect(screen.queryByText(/원문 private/)).toBeNull();
   expect(screen.getByText("랜덤 탐색")).toBeTruthy();
 });
 it("shows recommendations as cards only, without a list view", async () => {
@@ -120,7 +120,7 @@ it("copies a stable URL that opens the exact public quote on a fresh visit", asy
     new URL(url).pathname + new URL(url).hash,
   );
   render(<App />);
-  expect(await screen.findByText("원문 " + id)).toBeTruthy();
+  expect(await screen.findByText("원문 " + id + ".")).toBeTruthy();
   expect(document.querySelectorAll("article")).toHaveLength(1);
 });
 it("provides a manual link when clipboard access fails", async () => {
@@ -142,7 +142,7 @@ it.each(["private", "missing"])(
     location.hash = "#/quotes/" + id;
     render(<App />);
     expect(await screen.findByText("문장을 찾을 수 없어요.")).toBeTruthy();
-    expect(screen.queryByText("원문 private")).toBeNull();
+    expect(screen.queryByText(/원문 private/)).toBeNull();
   },
 );
 it("switches language without changing the reading order, and keeps originals with registered translations", async () => {
@@ -151,7 +151,7 @@ it("switches language without changing the reading order, and keeps originals wi
   fireEvent.click(screen.getByRole("button", { name: "EN" }));
   expect(order()).toEqual(before);
   expect(screen.getByText("Translation first")).toBeTruthy();
-  expect(screen.getByText("원문 first")).toBeTruthy();
+  expect(screen.getByText("원문 first.")).toBeTruthy();
   expect(document.documentElement.lang).toBe("en");
   expect(localStorage.getItem("counsel.language")).toBe("en");
   cleanup();

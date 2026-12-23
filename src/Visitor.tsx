@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
-import { splitSource } from "./sources";
+import { splitSource, withPeriod } from "./sources";
 import { routeHash, type Route } from "./navigation";
 import {createReadingTracker} from './statistics';
 import {useQuoteExposure} from './useQuoteExposure';
@@ -151,16 +151,17 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
       source = [...new Set([q.author, q.sourceTitle, found.source])]
         .filter(Boolean)
         .join(" · "),
-      url = q.sourceUrl || found.url;
+      url = q.sourceUrl || found.url,
+      text = withPeriod(found.text);
     return (
       <>
         <p className="quote-text" lang={q.originalLanguage || undefined}>
           {href ? (
             <a className="quote-link" href={href}>
-              {found.text}
+              {text}
             </a>
           ) : (
-            found.text
+            text
           )}
         </p>
         {translation && translation !== q.originalText && (

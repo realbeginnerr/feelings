@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { splitSource } from "../src/sources";
+import { splitSource, withPeriod } from "../src/sources";
+
+describe("closing period", () => {
+  it.each([
+    ["덜 불안해하는 능력이다", "덜 불안해하는 능력이다."],
+    ["답장이 늦다 뿐이다')", "답장이 늦다 뿐이다')."],
+    ["행복을 더 크게 만든다.\uFFFC", "행복을 더 크게 만든다."],
+    ["좋은 지방으로 뚱뚱해.)", "좋은 지방으로 뚱뚱해.)"],
+    ["계속 나아가라!", "계속 나아가라!"],
+  ])("closes %s", (original, shown) => {
+    expect(withPeriod(original)).toBe(shown);
+  });
+});
 
 describe("quote sources", () => {
   it.each([

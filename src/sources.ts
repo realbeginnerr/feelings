@@ -23,6 +23,13 @@ const trailingName = new RegExp(`(?<=[.!?])\\s+(${any})\\s*$`);
 // 끝에 ' - 이름'으로 적은 출처는 이름을 정해 두지 않아도 알아본다.
 const trailingDash = /\s+[-–—]\s*([^-–—.!?\n]{2,20}?)\s*$/;
 
+// 문장 끝에 마침표가 빠졌으면 화면에서만 붙인다. '…다.)'처럼 따옴표·괄호 안에서 끝난 문장은 그대로 둔다.
+export function withPeriod(value: string) {
+  // \uFFFC는 다른 앱에서 붙여 넣을 때 따라오는 보이지 않는 글자다.
+  const text = value.replace(/[\s\uFFFC]+$/, "");
+  return !text || /[.!?…。]["'”’)\]」』]*$/.test(text) ? text : `${text}.`;
+}
+
 export function splitSource(original: string) {
   let text = original,
     url = "",
