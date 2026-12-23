@@ -1157,6 +1157,14 @@ legend {
   .reading {
     padding: 0 var(--space-05);
   }
+  /* 작은 화면에서는 문장 카드의 안쪽 여백을 PC의 절반 정도로 줄인다. */
+  .quote-page {
+    --card-padding-top: var(--space-03);
+    --card-padding-bottom: var(--space-10);
+    --card-padding-x: var(--space-07);
+    --card-padding-y: var(--space-10);
+    --card-gap: var(--space-03);
+  }
   .reading-top {
     align-items: start;
     flex-direction: column;
