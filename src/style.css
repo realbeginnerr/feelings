@@ -26,6 +26,7 @@
   --subtitle-size: 16px;
   --title-gap: 8px;
   --card-padding-y: 120px;
+  --card-padding-bottom: 128px;
   --card-padding-x: 60px;
   --card-gap: 20px;
   --card-padding-top: 16px;
@@ -615,7 +616,8 @@ h1.list-heading {
 .quote-page {
   margin: 24px 0;
   /* 위쪽의 태그·링크 줄은 카드 맨 위에 붙이고, 문장 위아래는 같은 여백을 둔다. */
-  padding: var(--card-padding-top) var(--card-padding-x) var(--card-padding-y);
+  padding: var(--card-padding-top) var(--card-padding-x)
+    var(--card-padding-bottom);
   border: 1px solid var(--border);
   border-radius: 20px;
   display: flex;
