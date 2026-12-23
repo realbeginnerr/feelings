@@ -25,6 +25,7 @@
   --title-size: 28px;
   --subtitle-size: 16px;
   --title-gap: 8px;
+  --card-padding-y: 20px;
 }
 * {
   box-sizing: border-box;
@@ -609,10 +610,8 @@ h1.list-heading {
   padding: 0 32px;
 }
 .quote-page {
-  height: 600px;
-  min-height: min-content;
   margin: 24px 0;
-  padding: 48px 32px 36px;
+  padding: var(--card-padding-y) 32px;
   border: 1px solid var(--border);
   border-radius: 20px;
   display: flex;
@@ -620,9 +619,12 @@ h1.list-heading {
   justify-content: space-between;
   gap: 48px;
 }
-/* 번호가 없는 카드에서도 문장이 가운데에 놓이게 한다. */
-.quote-body {
-  margin-block: auto;
+/* 글자 위 기본 여백이 카드 위쪽 여백에 더해지지 않게 한다. */
+.quote-body > :first-child {
+  margin-top: 0;
+}
+.quote-body > :last-child {
+  margin-bottom: 0;
 }
 .quote-number {
   font:
@@ -993,7 +995,7 @@ legend {
     flex-direction: column;
   }
   .quote-page {
-    padding: 32px 20px;
+    padding: var(--card-padding-y) 20px;
     gap: 36px;
   }
   .viewer-toolbar-inner {
