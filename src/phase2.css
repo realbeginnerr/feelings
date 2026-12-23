@@ -50,9 +50,6 @@
   margin-bottom: 32px;
 }
 .result-item {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 20px;
   border-top: 1px solid var(--border);
   padding: 28px 0;
 }
@@ -122,10 +119,6 @@ html:lang(en) h1 {
   }
   .result-list {
     padding: 24px 20px;
-  }
-  .result-item {
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 12px;
   }
   .result-item .quote-text {
     font-size: 18px;

@@ -344,14 +344,8 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               </h1>
               {found
                 .slice((searchPage - 1) * pageSize, searchPage * pageSize)
-                .map((q, i) => (
+                .map((q) => (
                   <article className="result-item" key={q.id}>
-                    <span className="quote-number">
-                      {String((searchPage - 1) * pageSize + i + 1).padStart(
-                        2,
-                        "0",
-                      )}
-                    </span>
                     <div
                       className="result-open"
                       onClick={(e) => {
