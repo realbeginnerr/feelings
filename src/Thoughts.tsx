@@ -59,7 +59,7 @@ export function Thoughts({ language }: { language: Language }) {
   return (
     <TapGuide
       language={language}
-      title={t("생각 살펴보기", "Look at your thoughts")}
+      title={t("사실 vs. 상상 구분하기", "Fact vs. imagination")}
       intro={t("대답은 속으로 해도 괜찮아요.", "You can answer in your head.")}
       total={t("질문 5개", "5 questions")}
       steps={thoughtSteps.map((item, i) => {
