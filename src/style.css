@@ -28,6 +28,16 @@
 body {
   margin: 0;
 }
+/* 내용이 짧아도 화면 높이를 채워 하단 영역이 바닥에 붙는다. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.page-viewport {
+  flex: 1 0 auto;
+}
 button,
 input,
 textarea,
