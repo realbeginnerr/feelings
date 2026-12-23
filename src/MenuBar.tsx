@@ -2,10 +2,10 @@ import { useText } from "./language";
 import { routeHash, type Menu } from "./navigation";
 
 export const menus: { page: Menu; ko: string; en: string }[] = [
-  { page: "home", ko: "호흡", en: "Breathe" },
-  { page: "senses", ko: "감각", en: "Senses" },
-  { page: "cbt", ko: "CBT", en: "CBT" },
-  { page: "sentences", ko: "문장", en: "Quotes" },
+  { page: "home", ko: "Step1", en: "Step1" },
+  { page: "senses", ko: "Step2", en: "Step2" },
+  { page: "cbt", ko: "Step3", en: "Step3" },
+  { page: "sentences", ko: "기타", en: "More" },
 ];
 
 export function MenuBar({

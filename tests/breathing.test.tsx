@@ -61,7 +61,7 @@ describe("senses guide", () => {
   it("reads each of the five steps and stops", () => {
     location.hash = "#/senses";
     render(<App />);
-    expect(document.title).toBe("감각");
+    expect(document.title).toBe("Step2");
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     for (let i = 0; i < 5; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
@@ -91,7 +91,7 @@ describe("senses guide", () => {
 describe("breathing home", () => {
   it("guides 4 seconds in and 6 seconds out by voice without quote data", async () => {
     render(<App />);
-    expect(document.title).toBe("호흡");
+    expect(document.title).toBe("Step1");
     expect(spoken()).toEqual([]);
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     expect(spoken()).toEqual(["들이쉬세요"]);
@@ -140,10 +140,10 @@ describe("breathing home", () => {
   it("moves between the four menus and keeps tab titles equal to them", async () => {
     render(<App />);
     for (const [name, hash] of [
-      ["감각", "#/senses"],
-      ["CBT", "#/cbt"],
-      ["문장", "#/sentences"],
-      ["호흡", ""],
+      ["Step2", "#/senses"],
+      ["Step3", "#/cbt"],
+      ["기타", "#/sentences"],
+      ["Step1", ""],
     ]) {
       fireEvent.click(screen.getByRole("link", { name }));
       expect(location.hash).toBe(hash);
