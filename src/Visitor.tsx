@@ -24,8 +24,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
   const t = useText(),
     [selected, setSelected] = useState<string[]>([]),
     [session, setSession] = useState<Session | null>(null),
-    [editing, setEditing] = useState(false),
-    [draft, setDraft] = useState<string[]>([]),
     [manualLink, setManualLink] = useState(""),
     [toast, setToast] = useState(""),
     [searchPosition, setSearchPosition] = useState({ query: "", page: 1 });
@@ -88,7 +86,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         fallback: result.fallback,
         round: repeat ? (session?.round || 1) + 1 : 1,
       });
-      setEditing(false);
     });
     if (repeat)
       setToast(
@@ -208,17 +205,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               >
                 {t("← 감정 다시 선택", "← Back to emotions")}
               </button>
-              <div className="toolbar-actions">
-                <button
-                  className="text-button"
-                  onClick={() => {
-                    setDraft(session?.selected || selected);
-                    setEditing(true);
-                  }}
-                >
-                  {t("감정 변경", "Change emotions")}
-                </button>
-              </div>
             </div>
           </div>
           <div className="session-summary">
@@ -274,10 +260,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               <div className="empty-actions">
                 <button
                   className="primary"
-                  onClick={() => {
-                    setDraft(selected);
-                    setEditing(true);
-                  }}
+                  onClick={() => navigate({ page: "sentences" })}
                 >
                   {t("다른 감정 선택", "Choose other emotions")}
                 </button>
@@ -548,32 +531,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             </div>
           </section>
         </main>
-      )}
-      {editing && (
-        <Dialog
-          title={t("지금의 감정 바꾸기", "Change how you feel")}
-          onClose={() => setEditing(false)}
-        >
-          <p className="muted">
-            {t(
-              "적용하기 전까지 읽던 문장과 위치는 유지돼요.",
-              "Your current reading position stays until you apply changes.",
-            )}
-          </p>
-          {chips(draft, setDraft)}
-          <div className="modal-actions">
-            <button className="secondary" onClick={() => setEditing(false)}>
-              {t("취소", "Cancel")}
-            </button>
-            <button
-              className="primary"
-              disabled={!draft.some((id) => active.some((t) => t.id === id))}
-              onClick={() => begin(draft)}
-            >
-              {t("적용", "Apply")}
-            </button>
-          </div>
-        </Dialog>
       )}
       {manualLink && (
         <Dialog

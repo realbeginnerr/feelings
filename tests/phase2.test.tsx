@@ -104,32 +104,6 @@ it("shows recommendations as cards only, without a list view", async () => {
   expect(document.querySelectorAll(".quote-page").length).toBeGreaterThan(0);
   expect(screen.queryByRole("button", { name: "전체 목록" })).toBeNull();
 });
-it("cancels emotion changes without changing order or scrolling", async () => {
-  await start();
-  const before = order();
-  vi.mocked(window.scrollTo).mockClear();
-  fireEvent.click(screen.getByRole("button", { name: "감정 변경" }));
-  const dialog = screen.getByRole("dialog");
-  fireEvent.click(within(dialog).getByRole("button", { name: "조급함" }));
-  fireEvent.click(within(dialog).getByRole("button", { name: "취소" }));
-  expect(order()).toEqual(before);
-  expect(window.scrollTo).not.toHaveBeenCalled();
-});
-it("requires at least one emotion and applies new choices at the start", async () => {
-  await start();
-  fireEvent.click(screen.getByRole("button", { name: "감정 변경" }));
-  const dialog = screen.getByRole("dialog");
-  fireEvent.click(within(dialog).getByRole("button", { name: /불안/ }));
-  expect(
-    (within(dialog).getByRole("button", { name: "적용" }) as HTMLButtonElement)
-      .disabled,
-  ).toBe(true);
-  fireEvent.click(within(dialog).getByRole("button", { name: "조급함" }));
-  fireEvent.click(within(dialog).getByRole("button", { name: "적용" }));
-  expect(order()).toContain("third");
-  expect(order()).not.toContain("second");
-  expect(screen.queryByRole("dialog")).toBeNull();
-});
 it("copies a stable URL that opens the exact public quote on a fresh visit", async () => {
   await start();
   const id = order()[0];

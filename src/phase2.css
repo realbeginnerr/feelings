@@ -18,14 +18,6 @@
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.toolbar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px 20px;
-  font-size: 14px;
-}
 .viewer-toolbar-inner {
   flex-wrap: wrap;
 }
@@ -100,9 +92,6 @@
   font-size: 14px;
   border-radius: 6px;
 }
-.emotion-dialog {
-  max-width: 700px;
-}
 .quote-page {
   scroll-margin-top: 24px;
 }
@@ -122,9 +111,6 @@ html:lang(en) h1 {
   .language-button {
     padding: 8px 5px;
   }
-  .toolbar-actions {
-    gap: 4px 16px;
-  }
   .viewer-toolbar-inner {
     gap: 4px 16px;
   }
@@ -141,15 +127,5 @@ html:lang(en) h1 {
   }
   .result-item .quote-text {
     font-size: 18px;
-  }
-  .modal-backdrop:has(.emotion-dialog) {
-    align-items: flex-end;
-    padding: 0;
-  }
-  .emotion-dialog {
-    border-radius: 20px 20px 0 0;
-    max-height: 85svh;
-    padding: 24px 20px max(24px, env(safe-area-inset-bottom));
-    width: 100%;
   }
 }
