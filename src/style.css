@@ -337,14 +337,14 @@ header nav.header-menu {
   text-align: center;
 }
 /* 뒤로·앞으로는 남는 폭을 똑같이 나눠 가진다(fill). */
-.guide-actions .stop-button,
-.guide-actions .stop-button + .primary {
+.guide-actions :is(.stop-button, .ghost),
+.guide-actions :is(.stop-button, .ghost) + .primary {
   flex: 1 1 0;
   justify-content: center;
   /* 좌우 여백이 다르면 폭이 어긋난다. */
   padding-inline: 12px;
 }
-.guide-actions .stop-button + .primary {
+.guide-actions :is(.stop-button, .ghost) + .primary {
   flex: 1;
   width: auto;
 }
@@ -545,6 +545,22 @@ main {
   border-radius: 0;
   background: transparent;
   color: var(--primary);
+}
+/* Carbon ghost 버튼: 면과 테두리 없이, 올리거나 누를 때만 배경이 생긴다. */
+.ghost {
+  min-height: var(--control-height-lg);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  padding: var(--space-03) var(--space-05);
+  white-space: nowrap;
+}
+.ghost:hover {
+  background: var(--background-hover);
+}
+.ghost:active {
+  background: var(--background-active);
 }
 .text-button {
   border: 0;
@@ -1228,7 +1244,7 @@ html[data-page-direction="back"]::view-transition-new(root) {
   min-width: min(var(--button-min-width), 100%);
 }
 /* 뒤로·다음처럼 짝인 버튼은 한 줄을 나눠 가진다. */
-.guide-actions .stop-button + .primary {
+.guide-actions :is(.stop-button, .ghost) + .primary {
   min-width: 0;
 }
 @media (max-width: 767px) {
@@ -1236,7 +1252,7 @@ html[data-page-direction="back"]::view-transition-new(root) {
   .selection-footer .primary {
     width: 100%;
   }
-  .guide-actions .stop-button + .primary {
+  .guide-actions :is(.stop-button, .ghost) + .primary {
     width: auto;
   }
 }

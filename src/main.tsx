@@ -245,7 +245,10 @@ export function App() {
           onAnimationEnd={clearMotion}
         >
           {menu === "home" && (
-            <Breathing language={language} />
+            <Breathing
+              language={language}
+              onNext={() => navigate({ page: "senses" })}
+            />
           )}
           {menu === "senses" && (
             <Senses language={language} />

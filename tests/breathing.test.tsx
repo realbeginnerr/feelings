@@ -201,6 +201,8 @@ describe("breathing home", () => {
     screen.getByRole("button", { name: "한 번 더" });
     expect(spoken().filter((text) => text === "내쉬고")).toHaveLength(12);
     expect(spoken().at(-1)).toBe("잘하셨어요. 천천히 눈을 뜨세요.");
+    fireEvent.click(screen.getByRole("button", { name: "Step2" }));
+    expect(location.hash).toBe("#/senses");
   });
   it("pauses, mutes and stops", async () => {
     render(<App />);

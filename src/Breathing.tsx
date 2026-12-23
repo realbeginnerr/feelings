@@ -11,7 +11,13 @@ const CYCLE = INHALE + EXHALE;
 export const INTRO_LIMIT = 12;
 const numbers = ["하나", "둘", "셋", "넷", "다섯", "여섯"];
 
-export function Breathing({ language }: { language: Language }) {
+export function Breathing({
+  language,
+  onNext,
+}: {
+  language: Language;
+  onNext: () => void;
+}) {
   const t = useText(),
     [status, setStatus] = useState<
       "idle" | "intro" | "introPaused" | "running" | "paused" | "done"
@@ -157,12 +163,20 @@ export function Breathing({ language }: { language: Language }) {
           : t("약 2분", "About 2 minutes")}
       </p>
       <div className="guide-actions">
-        {!busy && (
+        {status === "idle" && (
           <button className="primary" onClick={start}>
-            {status === "done"
-              ? t("한 번 더", "Once more")
-              : t("시작", "Start")}
+            {t("시작", "Start")}
           </button>
+        )}
+        {status === "done" && (
+          <>
+            <button className="ghost" onClick={start}>
+              {t("한 번 더", "Once more")}
+            </button>
+            <button className="primary" onClick={onNext}>
+              Step2
+            </button>
+          </>
         )}
         {(status === "running" || status === "intro") && (
           <button className="primary" onClick={pause}>
