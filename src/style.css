@@ -306,6 +306,24 @@ header nav.header-menu {
   font-size: 24px;
   margin-bottom: 4px;
 }
+/* 휴대폰에서는 감각 질문이 한 줄이나 두 줄이라, 두 줄 자리를 잡아 버튼이 움직이지 않게 한다. */
+@media (max-width: 767px) {
+  .guide-phase:has(+ .guide-note) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 2lh;
+    word-break: keep-all;
+  }
+}
+.guide-note {
+  min-height: 3.2em;
+  margin: 0 0 var(--space-02);
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
 .guide-count {
   color: var(--body);
   font-variant-numeric: tabular-nums;

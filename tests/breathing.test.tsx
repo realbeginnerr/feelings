@@ -88,12 +88,12 @@ describe("senses guide", () => {
     for (let i = 0; i < 5; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()).toEqual([
-      "보이는 것 3개를 말해 보세요.",
-      "들리는 것 3개를 말해 보세요.",
-      "몸에 닿는 것 3개를 말해 보세요.",
-      "맡아지는 냄새 1개를 말해 보세요.",
-      "느껴지는 맛 1개를 말해 보세요.",
-      "잘하셨어요. 지금 여기에 있어요.",
+      "지금 눈에 보이는 것 3개를 말해 보세요.",
+      "지금 들리는 소리 3개를 말해 보세요. 들리는 소리가 없다면 예전에 들었던 소리를 떠올려 말해 보세요.",
+      "지금 몸에 닿아 있는 감촉 3개를 말해 보세요.",
+      "지금 맡을 수 있는 냄새나 향 1개를 말해 보세요. 만약 아무런 냄새가 없다면 예전에 맡았던 냄새나 향을 떠올려 말해 보세요.",
+      "지금 맛을 느낄 수 있는 것 1개를 말해 보세요. 만약 맛볼 것이 없다면 예전에 맛봤던 맛을 떠올려 말해 보세요.",
+      "잘하셨어요.",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
     fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
@@ -113,7 +113,7 @@ describe("senses guide", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "스크립트 보기" }));
     screen.getByRole("dialog", { name: "스크립트" });
-    screen.getByText("느껴지는 맛 1개를 말해 보세요.");
+    screen.getByText(/지금 맛을 느낄 수 있는 것 1개를 말해 보세요/);
     fireEvent.click(screen.getByRole("button", { name: "닫기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(spoken()).toEqual([]);
@@ -127,7 +127,7 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     fireEvent.click(back());
     screen.getByText("첫 번째 감각");
-    expect(spoken().at(-1)).toBe("보이는 것 3개를 말해 보세요.");
+    expect(spoken().at(-1)).toBe("지금 눈에 보이는 것 3개를 말해 보세요.");
   });
 });
 

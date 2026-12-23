@@ -9,6 +9,8 @@ export type Step = {
   circle?: string;
   count: string;
   label: string;
+  /* 화면에서 작은 글씨로 덧붙이는 말. speech에는 함께 넣는다. */
+  note?: string;
   speech: string;
 };
 
@@ -107,6 +109,10 @@ export function TapGuide({
           ? t("잘하셨어요", "Well done")
           : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
+      {/* 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다. */}
+      {steps.some((item) => item.note) && (
+        <p className="guide-note">{step?.note}</p>
+      )}
       <p className="guide-count">{step?.count ?? total}</p>
       <div className="guide-actions">
         {active ? (
