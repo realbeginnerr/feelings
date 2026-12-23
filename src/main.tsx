@@ -265,9 +265,7 @@ export function App() {
       </div>
       <footer>
         <span>칠은영쌤이필요해</span>
-        <span>
-          {t("당신의 마음에, 한 문장.", "A few words for your heart.")}
-        </span>
+        <span>© {new Date().getFullYear()} All rights reserved.</span>
       </footer>
     </LanguageContext.Provider>
   );
