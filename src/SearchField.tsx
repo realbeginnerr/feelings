@@ -27,7 +27,7 @@ export function SearchField({
         maxLength={100}
         enterKeyHint="search"
         aria-label={t("문장 검색", "Search quotes")}
-        placeholder={t("문장·감정·저자 검색", "Search quotes")}
+        placeholder={t("검색어를 입력해 주세요.", "Enter a search term.")}
         onChange={(e) => setValue(e.target.value)}
       />
       <button type="submit" aria-label={t("검색", "Search")}>
