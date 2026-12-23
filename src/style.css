@@ -30,7 +30,6 @@
   /* 네비게이션 바와 그 아래 상단바가 같이 쓰는 높이. */
   --header-height: 64px;
   --card-padding-y: 120px;
-  --card-padding-bottom: 136px;
   --card-padding-x: 60px;
   --card-gap: 20px;
   --card-padding-top: 16px;
@@ -678,9 +677,8 @@ h1.list-heading {
 }
 .quote-page {
   margin: 24px 0;
-  /* 위쪽의 태그·링크 줄은 카드 맨 위에 붙이고, 문장 위아래는 같은 여백을 둔다. */
-  padding: var(--card-padding-top) var(--card-padding-x)
-    var(--card-padding-bottom);
+  /* 위의 공유 아이콘과 아래의 태그는 카드 가장자리에 붙이고, 위아래 여백은 같게 둔다. */
+  padding: var(--card-padding-top) var(--card-padding-x);
   background: var(--soft);
   display: flex;
   flex-direction: column;
@@ -731,17 +729,28 @@ h1.list-heading {
 .quote-page .quote-text:has(+ .source) {
   margin-bottom: 16px;
 }
-.reading-top {
+.reading-top,
+.reading-bottom {
   /* 문장보다 바깥쪽, 카드 모서리에서 --card-gap 만큼 떨어뜨린다. */
   margin-inline: calc(var(--card-gap) - var(--card-padding-x));
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: center;
 }
-/* 링크 버튼의 누르는 영역은 두되, 줄 높이를 키워 위쪽 여백이 늘지 않게 한다. */
-.reading-top > .text-button {
-  margin-block: -8px;
+.reading-top {
+  justify-content: flex-end;
+}
+/* Carbon ghost 아이콘 버튼(32px, 아이콘 16). */
+.share-button {
+  display: grid;
+  place-items: center;
+  width: var(--space-07);
+  height: var(--space-07);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+}
+.share-button:hover {
+  background: var(--layer-hover);
 }
 .small-tags {
   display: flex;
@@ -1160,14 +1169,9 @@ legend {
   /* 작은 화면에서는 문장 카드의 안쪽 여백을 PC의 절반 정도로 줄인다. */
   .quote-page {
     --card-padding-top: var(--space-03);
-    --card-padding-bottom: var(--space-10);
     --card-padding-x: var(--space-07);
     --card-padding-y: var(--space-10);
     --card-gap: var(--space-03);
-  }
-  .reading-top {
-    align-items: start;
-    flex-direction: column;
   }
   .viewer-toolbar-inner {
     padding: 0 var(--space-05);

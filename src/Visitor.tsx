@@ -190,6 +190,29 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
       </>
     );
   }
+  // 글자 대신 공유(종이비행기) 아이콘만 보인다. 누르면 문장 링크를 복사한다.
+  function shareButton(q: Quote) {
+    const label = t("이 문장의 링크 복사", "Copy a link to this quote");
+    return (
+      <button
+        type="button"
+        className="share-button"
+        aria-label={label}
+        title={label}
+        onClick={() => void share(q)}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M14.5 1.5L1.5 6.5l5 3 3 5 5-13zM6.5 9.5l8-8"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    );
+  }
   function emotionLabels(q: Quote) {
     return (
       <div className="small-tags">
@@ -299,20 +322,9 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   id={"quote-" + q.id}
                   data-quote-id={q.id}
                 >
-                  <div className="reading-top">
-                    {emotionLabels(q)}
-                    <button
-                      className="text-button"
-                      onClick={() => void share(q)}
-                      aria-label={t(
-                        "이 문장의 링크 복사",
-                        "Copy a link to this quote",
-                      )}
-                    >
-                      {t("링크 복사 ↗", "Copy link ↗")}
-                    </button>
-                  </div>
+                  <div className="reading-top">{shareButton(q)}</div>
                   <div className="quote-body">{quoteBody(q)}</div>
+                  <div className="reading-bottom">{emotionLabels(q)}</div>
                 </article>
               ))}
               <div className="next-round">
@@ -436,16 +448,11 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
           {detailQuote ? (
             <main className="reading" ref={cards}>
               <article className="quote-page" data-quote-id={detailQuote.id}>
-                <div className="reading-top">
-                  {emotionLabels(detailQuote)}
-                  <button
-                    className="text-button"
-                    onClick={() => void share(detailQuote)}
-                  >
-                    {t("링크 복사 ↗", "Copy link ↗")}
-                  </button>
-                </div>
+                <div className="reading-top">{shareButton(detailQuote)}</div>
                 <div className="quote-body">{quoteBody(detailQuote)}</div>
+                <div className="reading-bottom">
+                  {emotionLabels(detailQuote)}
+                </div>
               </article>
             </main>
           ) : (
