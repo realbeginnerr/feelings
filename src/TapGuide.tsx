@@ -47,6 +47,25 @@ export function TapGuide({
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
   useEffect(() => stopSpeaking, []);
+  // 첫 단계에서도 자리를 지켜, 버튼 위치가 단계마다 바뀌지 않게 한다.
+  const back = (
+    <button
+      className="stop-button"
+      disabled={index === 0}
+      onClick={() => go(index - 1)}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M19 5v14L9 12zM5 5h3v14H5z" />
+      </svg>
+      {t("뒤로", "Back")}
+    </button>
+  );
   return (
     <main className="guide">
       <h1>{title}</h1>
@@ -76,6 +95,7 @@ export function TapGuide({
             <button className="stop-button" onClick={stop}>
               {t("그만하기", "Stop")}
             </button>
+            {back}
             <button className="primary" onClick={() => go(index + 1)}>
               <svg
                 width="20"
@@ -86,13 +106,16 @@ export function TapGuide({
               >
                 <path d="M5 5v14l10-7zM16 5h3v14h-3z" />
               </svg>
-              {t("다음", "Next")}
+              {t("앞으로", "Forward")}
             </button>
           </>
         ) : (
-          <button className="primary" onClick={() => go(0)}>
-            {finished ? t("한 번 더", "Once more") : t("시작", "Start")}
-          </button>
+          <>
+            {finished && back}
+            <button className="primary" onClick={() => go(0)}>
+              {finished ? t("한 번 더", "Once more") : t("시작", "Start")}
+            </button>
+          </>
         )}
       </div>
       {/* 평소에는 한 줄 안내만 두어 호흡 화면과 높이를 맞추고, 소리를 끄면 읽을 문장을 보여 준다. */}

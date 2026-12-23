@@ -255,6 +255,14 @@ header nav.header-menu {
   background: transparent;
   color: var(--primary);
 }
+.stop-button:has(svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.stop-button:disabled {
+  opacity: 0.4;
+}
 .guide-actions .stop-button + .primary {
   flex: 1;
   width: auto;

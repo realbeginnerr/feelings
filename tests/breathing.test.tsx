@@ -66,7 +66,7 @@ describe("thought guide", () => {
     await tick(120);
     expect(spoken()).toHaveLength(1);
     for (let i = 0; i < 6; i++)
-      fireEvent.click(screen.getByRole("button", { name: "다음" }));
+      fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
     expect(spoken()).toHaveLength(7);
     expect(spoken()[1]).toContain("그 감정을 알아차리기만 하면 돼요");
     screen.getByRole("button", { name: "한 번 더" });
@@ -80,7 +80,7 @@ describe("senses guide", () => {
     expect(document.title).toBe("Step2");
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     for (let i = 0; i < 5; i++)
-      fireEvent.click(screen.getByRole("button", { name: "다음" }));
+      fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
     expect(spoken()).toEqual([
       "보이는 것 3개를 말해 보세요.",
       "들리는 것 3개를 말해 보세요.",
@@ -98,9 +98,20 @@ describe("senses guide", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "소리 끄기" }));
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
-    fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
     screen.getByText("2/5번째");
     expect(spoken()).toEqual([]);
+  });
+  it("goes back one step, but not before the first", () => {
+    location.hash = "#/senses";
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    const back = () => screen.getByRole("button", { name: "뒤로" });
+    expect((back() as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+    fireEvent.click(back());
+    screen.getByText("1/5번째");
+    expect(spoken().at(-1)).toBe("보이는 것 3개를 말해 보세요.");
   });
 });
 
