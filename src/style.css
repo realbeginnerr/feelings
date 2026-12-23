@@ -143,10 +143,38 @@ header nav.header-menu {
 .guide-intro {
   color: var(--body);
 }
+.breathing-stage {
+  position: relative;
+  margin: 24px 0;
+}
+.sound-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+}
+.breathing-number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
 .breathing-circle {
   width: 200px;
   height: 200px;
-  margin: 24px auto;
+  margin: 0 auto;
   border-radius: 50%;
   background: #e8f0ea;
   border: 2px solid var(--primary);

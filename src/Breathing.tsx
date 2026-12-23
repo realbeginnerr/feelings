@@ -21,13 +21,16 @@ export function Breathing({
     [second, setSecond] = useState(0),
     [muted, setMuted] = useState(false);
   const inhaling = second % CYCLE < INHALE,
-    remaining = inhaling
-      ? INHALE - (second % CYCLE)
-      : CYCLE - (second % CYCLE),
+    // 들이쉬기와 내쉬기마다 1초부터 올라간다.
+    count = (second % CYCLE) - (inhaling ? 0 : INHALE) + 1,
     round = Math.min(ROUNDS, Math.floor(second / CYCLE) + 1),
     active = status === "running" || status === "paused";
   const inhaleText = t("들이쉬세요", "Breathe in"),
     exhaleText = t("내쉬세요", "Breathe out");
+  // 아이콘은 지금 상태를, 이름은 누르면 할 일을 알려 준다.
+  const soundLabel = muted
+    ? t("소리 켜기", "Sound on")
+    : t("소리 끄기", "Sound off");
   function say(text: string, silent = muted) {
     if (!silent) speak(text, language);
   }
@@ -68,12 +71,50 @@ export function Breathing({
           "Breathe in for 4 seconds and out for 6. No breath holding.",
         )}
       </p>
-      <div
-        className="breathing-circle"
-        data-phase={active && inhaling ? "in" : "out"}
-        style={{ transitionDuration: `${inhaling ? INHALE : EXHALE}s` }}
-        aria-hidden="true"
-      />
+      <div className="breathing-stage">
+        <div
+          className="breathing-circle"
+          data-phase={active && inhaling ? "in" : "out"}
+          style={{ transitionDuration: `${inhaling ? INHALE : EXHALE}s` }}
+          aria-hidden="true"
+        />
+        {/* 원이 커지고 작아져도 숫자 크기는 그대로다. */}
+        {active && (
+          <span className="breathing-number">
+            {t(`${count}초`, `${count}s`)}
+          </span>
+        )}
+        <button
+          className="sound-toggle"
+          aria-label={soundLabel}
+          title={soundLabel}
+          onClick={() => {
+            if (!muted) stopSpeaking();
+            setMuted(!muted);
+          }}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 5 6 9H3v6h3l5 4z" />
+            <path
+              d={
+                muted
+                  ? "m16 9 6 6m0-6-6 6"
+                  : "M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
+              }
+            />
+          </svg>
+        </button>
+      </div>
       <p className="guide-phase" role="status">
         {status === "done"
           ? t("잘하셨어요", "Well done")
@@ -87,10 +128,7 @@ export function Breathing({
       </p>
       <p className="guide-count">
         {active
-          ? t(
-              `${remaining}초 · ${round}/${ROUNDS}번째`,
-              `${remaining}s · breath ${round} of ${ROUNDS}`,
-            )
+          ? t(`${round}/${ROUNDS}번째`, `Breath ${round} of ${ROUNDS}`)
           : t("약 2분", "About 2 minutes")}
       </p>
       <div className="guide-actions">
@@ -128,15 +166,6 @@ export function Breathing({
             {t("그만하기", "Stop")}
           </button>
         )}
-        <button
-          className="secondary"
-          onClick={() => {
-            if (!muted) stopSpeaking();
-            setMuted(!muted);
-          }}
-        >
-          {muted ? t("소리 켜기", "Sound on") : t("소리 끄기", "Sound off")}
-        </button>
       </div>
       {status === "done" && (
         <div className="guide-next">
