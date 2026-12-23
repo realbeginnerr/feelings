@@ -165,21 +165,8 @@ export function Breathing({
       <div className="guide-actions">
         {busy && (
           // 주 버튼에 시선이 가도록 작은 고스트 버튼으로 둔다.
-          <button
-            className="stop-button"
-            aria-label={t("그만하기", "Stop")}
-            title={t("그만하기", "Stop")}
-            onClick={stop}
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6 6h12v12H6z" />
-            </svg>
+          <button className="stop-button" onClick={stop}>
+            {t("그만하기", "Stop")}
           </button>
         )}
         {!busy && (
