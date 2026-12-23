@@ -2,9 +2,9 @@ import { useText, type Language } from "./language";
 import { TapGuide } from "./TapGuide";
 
 // Step3(CBT) 대본. 검토 기록과 말하기 원칙은 docs/step3-script.md에 있다.
+// 시작 안내는 따로 넘기지 않고 1번 질문과 이어서 읽는다.
 export const thoughtIntro = {
-  label: ["눈을 감아도 괜찮아요", "You may close your eyes"],
-  ko: "눈을 감아도 괜찮아요. 다섯 가지를 천천히 물어볼게요. 대답은 속으로 해도 돼요. 떠오르지 않으면 그대로 두세요.",
+  ko:"눈을 감아도 괜찮아요. 다섯 가지를 천천히 물어볼게요. 대답은 속으로 해도 돼요. 떠오르지 않으면 그대로 두세요.",
   en: "You may close your eyes. I will ask five things, slowly. Answer in your head. If nothing comes to mind, that is fine.",
 };
 export const thoughtSteps = [
@@ -42,34 +42,24 @@ export const thoughtDone = {
 export function Thoughts({ language }: { language: Language }) {
   const t = useText(),
     length = thoughtSteps.length,
-    step = (
-      item: typeof thoughtIntro,
-      count: string,
-      circle?: string,
-    ) => ({
-      circle,
-      count,
-      label: t(item.label[0], item.label[1]),
-      speech: t(item.ko, item.en),
-      caption: t(item.ko, item.en),
-    });
-  const done = t(thoughtDone.ko, thoughtDone.en);
+    done = t(thoughtDone.ko, thoughtDone.en);
   return (
     <TapGuide
       language={language}
       title={t("생각 살펴보기", "Look at your thoughts")}
       intro={t("대답은 속으로 해도 괜찮아요.", "You can answer in your head.")}
       total={t("질문 5개", "5 questions")}
-      steps={[
-        step(thoughtIntro, t("시작 안내", "Introduction")),
-        ...thoughtSteps.map((item, i) =>
-          step(
-            item,
-            t(`${i + 1}/${length}번째`, `Question ${i + 1} of ${length}`),
-            String(i + 1),
-          ),
-        ),
-      ]}
+      steps={thoughtSteps.map((item, i) => {
+        const text = t(item.ko, item.en),
+          speech = i ? text : `${t(thoughtIntro.ko, thoughtIntro.en)} ${text}`;
+        return {
+          circle: String(i + 1),
+          count: t(`${i + 1}/${length}번째`, `Question ${i + 1} of ${length}`),
+          label: t(item.label[0], item.label[1]),
+          speech,
+          caption: speech,
+        };
+      })}
       done={{ speech: done, caption: done }}
       note={t(
         "시간 제한은 없어요. 준비되면 넘어가세요.",
