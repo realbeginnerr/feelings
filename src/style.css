@@ -620,6 +620,10 @@ h1.list-heading {
   justify-content: space-between;
   gap: 48px;
 }
+/* 번호가 없는 카드에서도 문장이 가운데에 놓이게 한다. */
+.quote-body {
+  margin-block: auto;
+}
 .quote-number {
   font:
     500 14px Inter,

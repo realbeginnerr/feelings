@@ -282,11 +282,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   id={"quote-" + q.id}
                   data-quote-id={q.id}
                 >
-                  <div className="quote-number">
-                    {String(i + 1).padStart(2, "0")}{" "}
-                    <span>/ {String(ordered.length).padStart(2, "0")}</span>
-                  </div>
-                  <div>{quoteBody(q)}</div>
+                  <div className="quote-body">{quoteBody(q)}</div>
                   <div className="reading-bottom">
                     {emotionLabels(q)}
                     <button
