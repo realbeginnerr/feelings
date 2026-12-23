@@ -34,6 +34,8 @@
   --space-11: 80px;
   --space-12: 96px;
   --control-height-lg: 48px;
+  /* 주 버튼 최소 너비 */
+  --button-min-width: 256px;
   --duration-slow: 0.24s;
 
   --interactive: var(--brand-70);
