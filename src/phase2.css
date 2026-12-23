@@ -63,13 +63,10 @@
 .result-open {
   cursor: pointer;
 }
-.quote-link {
+.quote-link,
+.quote-link:hover {
   color: inherit;
   text-decoration: none;
-}
-.result-open:hover .quote-link {
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 .pagination {
   display: flex;
