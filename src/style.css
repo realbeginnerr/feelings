@@ -26,6 +26,7 @@
   --subtitle-size: 16px;
   --title-gap: 8px;
   --card-padding-y: 80px;
+  --card-padding-x: 40px;
 }
 * {
   box-sizing: border-box;
@@ -611,7 +612,7 @@ h1.list-heading {
 }
 .quote-page {
   margin: 24px 0;
-  padding: var(--card-padding-y) 32px;
+  padding: var(--card-padding-y) var(--card-padding-x);
   border: 1px solid var(--border);
   border-radius: 20px;
   display: flex;
@@ -995,7 +996,6 @@ legend {
     flex-direction: column;
   }
   .quote-page {
-    padding: var(--card-padding-y) 20px;
     gap: 36px;
   }
   .viewer-toolbar-inner {
