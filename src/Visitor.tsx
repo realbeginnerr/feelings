@@ -435,12 +435,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                     {t("링크 복사 ↗", "Copy link ↗")}
                   </button>
                 </div>
-                <div className="quote-number">
-                  {t(
-                    "당신의 마음에, 한 문장.",
-                    "A little space for your mind.",
-                  )}
-                </div>
                 <div className="quote-body">{quoteBody(detailQuote)}</div>
               </article>
             </main>

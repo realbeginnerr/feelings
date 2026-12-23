@@ -638,15 +638,6 @@ h1.list-heading {
 .quote-body > :last-child {
   margin-bottom: 0;
 }
-.quote-number {
-  font:
-    500 14px Inter,
-    sans-serif;
-  letter-spacing: 0;
-}
-.quote-number span {
-  color: var(--body);
-}
 .quote-text {
   font-size: clamp(1.5rem, 3.2vw, 2.25rem);
   line-height: 1.7;
