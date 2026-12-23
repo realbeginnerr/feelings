@@ -675,7 +675,7 @@ export const preview = {
     {
       id: "preview-27",
       originalText:
-        "돈을 생존의 절대적 도구로 규정하는 태도와, 타인과 깊이 연결되는 것에 대한 높은 기준 및 조기 단절 패턴. \u0027나와 완벽히 통하는 사람이 없다\u0027고 말하지만, 사실은 상대가 내 깊은 세계를 이해 못하는 순간 마음의 문을 닫아버리는 all-or-nothing 패턴을 반복하는 것일 수 있다.",
+        "\u0027나와 완벽히 통하는 사람이 없다\u0027고 느끼는 것은, 상대가 내 깊은 세계를 이해 못한다고 느끼는 순간이 한번이라도 있으면 그 즉시 마음의 문을 닫아버리는 all-or-nothing 패턴을 반복하는 것일 수 있다.",
       originalLanguage: "",
       translationKo: "",
       translationEn: "",
@@ -692,7 +692,7 @@ export const preview = {
     {
       id: "preview-28",
       originalText:
-        "돌발성난청으로 힘들어할 때 의사쌤이 해준 말: 너무 열심히 살려고 하지마세요. 그냥 살아요. 너무 잘하려고 하니까 예민해지고 힘든거예요. 설렁설렁 해요.",
+        "어느 정신과 의사쌤의 말:너무 열심히 살려고 하지마세요. 그냥 살아요. 너무 잘하려고 하니까 예민해지고 힘든거예요. 설렁설렁 해요.",
       originalLanguage: "",
       translationKo: "",
       translationEn: "",
@@ -1029,7 +1029,7 @@ export const preview = {
     {
       id: "preview-52",
       originalText:
-        "아빠(1950년대생): 결혼은 선택이다. 스스로 우뚝 서야 삶에서 중심 잡고 살 수 있다. 혹시 남편이 이상하거든 참지 말고 돌아와라. 너에게는 보호처가 항상 있다.",
+        "인스타그램에서 어느 1950년대생 아빠가 한 말:결혼은 선택이다. 스스로 우뚝 서야 삶에서 중심 잡고 살 수 있다. 혹시 남편이 이상하거든 참지 말고 돌아와라. 너에게는 보호처가 항상 있다.",
       originalLanguage: "",
       translationKo: "",
       translationEn: "",
