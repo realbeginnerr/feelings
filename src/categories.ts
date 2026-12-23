@@ -21,8 +21,8 @@ export const categories = [
   },
   {
     id: "category-sadness",
-    nameKo: "슬픔과 상실",
-    nameEn: "Sadness and loss",
+    nameKo: "슬픔과 상실, 우울",
+    nameEn: "Sadness, loss and depression",
     keywords: ["우울", "외로움", "고립", "절망", "상처", "결핍", "무기력", "무덤덤"],
   },
   {
