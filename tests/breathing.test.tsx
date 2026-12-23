@@ -70,9 +70,10 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
     expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
     screen.getByText("1/5번째");
-    for (let i = 0; i < 6; i++)
+    for (let i = 0; i < 5; i++)
       fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
-    expect(spoken()).toHaveLength(8);
+    expect(spoken()).toHaveLength(7);
+    expect(spoken()[2]).toContain("알아차리기만 하면 돼요. 지금 가장 두려운 것은");
     screen.getByRole("button", { name: "한 번 더" });
   });
 });
