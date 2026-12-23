@@ -57,7 +57,7 @@ export function Senses({ language }: { language: Language }) {
   // 화면 구조와 버튼 위치는 호흡 화면(Breathing)과 똑같이 둔다.
   return (
     <main className="guide">
-      <h1>{t("오감 느끼기", "Five senses")}</h1>
+      <h1>{t("감각에 집중하기", "Focus on your senses")}</h1>
       <p className="guide-intro">
         {t(
           "감각에 하나씩 집중합니다. 소리 내어 말해도 괜찮고, 속으로 말해도 괜찮아요.",
