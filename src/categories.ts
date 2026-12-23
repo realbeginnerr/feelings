@@ -1,4 +1,5 @@
 import type { Quote, Tag } from "./domain";
+import { withoutDuplicates } from "./duplicates";
 
 // 방문자에게는 세부 감정 키워드 대신 8개 묶음을 보여 준다.
 // 저장된 데이터는 그대로 두고 화면에서만 바꾼다. 한 키워드가 여러 묶음에 속할 수 있다.
@@ -90,7 +91,7 @@ export function categorize({
         return [tag.id, ids.length ? ids : [tag.id]] as const;
       }),
     ),
-    mapped = quotes.map((quote) => ({
+    mapped = withoutDuplicates(quotes).map((quote) => ({
       ...quote,
       emotionTagIds: [
         ...new Set(quote.emotionTagIds.flatMap((id) => moved.get(id) ?? [])),

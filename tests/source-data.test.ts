@@ -8,10 +8,10 @@ it.skipIf(!existsSync(new URL("../01.csv", import.meta.url)))("preserves real CS
     [],
     [],
   );
-  expect(rows).toHaveLength(78);
+  expect(rows).toHaveLength(75);
   expect(rows.filter((r) => !r.names.length)).toHaveLength(9);
   expect(rows.filter((r) => r.issues.length)).toHaveLength(0);
-  expect(preview.quotes).toHaveLength(69);
+  expect(preview.quotes).toHaveLength(66);
   expect(preview.tags).toHaveLength(31);
   expect(preview.tags.every((t) => t.big3Ids.length === 0)).toBe(true);
   for (const q of preview.quotes) {
