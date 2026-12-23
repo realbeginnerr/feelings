@@ -194,6 +194,8 @@ export function createRound(
 export type ImportRow = {
   line: number;
   text: string;
+  source: string;
+  sourceUrl: string;
   names: string[];
   big3: Big3[];
   issues: string[];
@@ -260,6 +262,9 @@ export function parseCsv(
     return {
       line: i + 2,
       text: original,
+      // 출처는 본문에 섞지 않고 따로 받는다. 두 열 모두 없어도 가져올 수 있다.
+      source: (r["출처"] || "").trim(),
+      sourceUrl: (r["출처 URL"] || "").trim(),
       names,
       big3,
       issues,

@@ -230,6 +230,8 @@ export async function importRows(
     const q = {
       ...emptyQuote(),
       originalText: row.text,
+      sourceTitle: row.source,
+      sourceUrl: row.sourceUrl,
       originalLanguage: languages[row.line] || "",
       emotionTagIds: ids,
       importedBig3Ids: row.big3,

@@ -73,6 +73,11 @@ const en: Record<string, string> = {
   "저자 / 발언자": "Author / speaker",
   출처명: "Source title",
   "출처 URL": "Source URL",
+  출처: "Source",
+  "사람·책·방송 이름은 원문 대신 여기에":
+    "Put names of people, books or shows here, not in the text",
+  "본문은 ‘문장’ 열, 출처는 ‘출처’ 열에 따로 적어 주세요. (선택: ‘출처 URL’ 열)":
+    "Put the text in the 문장 column and its source in the 출처 column. (Optional: 출처 URL)",
   " (비활성)": " (inactive)",
   없음: "None",
   "공개 허용": "Publication approved",

@@ -582,6 +582,11 @@ export function Admin({
               "문장과 감정 키워드를 그대로 가져와요. 감정이 있으면 바로 공개하고, 감정이 없으면 비공개 초안으로 저장해요.",
             )}
           </p>
+          <p className="muted">
+            {tr(
+              "본문은 ‘문장’ 열, 출처는 ‘출처’ 열에 따로 적어 주세요. (선택: ‘출처 URL’ 열)",
+            )}
+          </p>
           <label className="file-box">
             {tr("CSV 파일 선택")}
             <input
@@ -647,6 +652,12 @@ export function Admin({
                     </label>
                     <div>
                       <p className="record-text">{r.text}</p>
+                      {(r.source || r.sourceUrl) && (
+                        <p className="muted">
+                          {tr("출처")}:{" "}
+                          {[r.source, r.sourceUrl].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
                       <p className="muted">
                         {r.names.join(" · ") || tr("감정 없음")}
                       </p>
@@ -755,6 +766,18 @@ export function Admin({
                   }
                 />
               </label>
+              {/* 본문과 출처는 따로 저장한다. 출처 칸을 원문 바로 아래에 둔다. */}
+              <label>
+                {tr("출처명")}
+                <input
+                  type="text"
+                  placeholder={tr("사람·책·방송 이름은 원문 대신 여기에")}
+                  value={edit.sourceTitle}
+                  onChange={(e) =>
+                    setEdit({ ...edit, sourceTitle: e.target.value })
+                  }
+                />
+              </label>
               <label>
                 {tr("원문 언어")}
                 <select
@@ -774,7 +797,6 @@ export function Admin({
                   "translationKo",
                   "translationEn",
                   "author",
-                  "sourceTitle",
                   "sourceUrl",
                 ] as const
               ).map((key, i) => (
@@ -784,7 +806,6 @@ export function Admin({
                       tr("한국어 번역"),
                       tr("영어 번역"),
                       tr("저자 / 발언자"),
-                      tr("출처명"),
                       tr("출처 URL"),
                     ][i]
                   }
