@@ -190,10 +190,7 @@ export function App() {
           onAnimationEnd={clearMotion}
         >
           {menu === "home" && (
-            <Breathing
-              language={language}
-              onMenu={(page) => navigate({ page })}
-            />
+            <Breathing language={language} />
           )}
           {menu === "senses" && (
             <Senses language={language} />
