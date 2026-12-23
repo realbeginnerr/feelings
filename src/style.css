@@ -427,6 +427,9 @@ header nav {
   height: 2px;
   background: var(--primary);
 }
+.menu-toggle {
+  display: none;
+}
 .nav-admin {
   color: var(--body);
   font-weight: 400;
@@ -953,20 +956,58 @@ legend {
   .header-end {
     display: contents;
   }
+  /* 모바일 상단에는 Step만 두고 나머지는 햄버거 버튼 안에 넣는다. */
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+  }
+  header:not(.open) :is(.brand, .site-search, .header-end nav) {
+    display: none;
+  }
   header nav {
-    grid-row: 1;
-    grid-column: 3;
+    grid-row: 4;
+    grid-column: 1 / -1;
     justify-self: end;
-    flex-shrink: 1;
-    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0 12px;
   }
   header nav.header-menu {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 1;
     justify-self: stretch;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .header-menu a:nth-child(4) {
+    display: none;
+  }
+  header.open .header-menu a:nth-child(4) {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  header.open .brand {
+    grid-row: 4;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-self: center;
+  }
+  .menu-toggle {
+    display: grid;
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    place-items: center;
+    width: var(--control-height-lg);
+    height: var(--control-height-lg);
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--body);
+  }
+  .menu-toggle.current {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
   }
   .site-search {
     grid-row: 3;

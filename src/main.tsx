@@ -45,6 +45,7 @@ export function App() {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const admin = !!user && user.email === ADMIN_EMAIL && user.emailVerified;
   const menu = menuOf(route),
     // 호흡·감각·CBT는 문장 데이터를 기다리지 않고 바로 연다.
@@ -55,6 +56,8 @@ export function App() {
     // 문장 상세는 Visitor가 문장으로 제목을 정한다.
     if (route.page !== "detail") document.title = title;
   }, [title, route.page]);
+  // 다른 화면으로 옮기면 모바일 메뉴를 닫는다.
+  useEffect(() => setMenuOpen(false), [route]);
   // 마지막에 요청한 데이터만 쓴다. 로그인 직후 늦게 온 방문자용 데이터가 관리자용을 덮으면 저장이 실패한다.
   const latest = useRef(0);
   async function refresh() {
@@ -111,7 +114,7 @@ export function App() {
   }
   return (
     <LanguageContext.Provider value={language}>
-      <header>
+      <header className={menuOpen ? "open" : undefined}>
         <a
           className="brand"
           href="#"
@@ -168,6 +171,23 @@ export function App() {
         </nav>
         </div>
         <MenuBar current={menu} onSelect={(page) => navigate({ page })} />
+        {/* 모바일에서만 보인다. Step 밖의 메뉴를 여닫는다. */}
+        <button
+          type="button"
+          className={"menu-toggle" + (menu === "sentences" ? " current" : "")}
+          aria-expanded={menuOpen}
+          aria-label={t("전체 메뉴", "Menu")}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d={menuOpen ? "M4 4l12 12M16 4L4 16" : "M2 5h16M2 10h16M2 15h16"}
+              stroke="currentColor"
+              strokeWidth="1.5"
+              fill="none"
+            />
+          </svg>
+        </button>
       </header>
       {!configured && needsData && (
         <div className="preview-note">
