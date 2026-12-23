@@ -137,6 +137,12 @@ export function Breathing({ language }: { language: Language }) {
             setMuted(!muted);
           }}
         />
+        {busy && (
+          // 주 버튼에 시선이 가도록 원 오른쪽 위의 작은 고스트 버튼으로 둔다.
+          <button className="stop-button stage-stop" onClick={stop}>
+            {t("그만하기", "Stop")}
+          </button>
+        )}
       </div>
       <p className="guide-phase" role="status">
         {status === "done"
@@ -157,12 +163,6 @@ export function Breathing({ language }: { language: Language }) {
           : t("약 2분", "About 2 minutes")}
       </p>
       <div className="guide-actions">
-        {busy && (
-          // 주 버튼에 시선이 가도록 작은 고스트 버튼으로 둔다.
-          <button className="stop-button" onClick={stop}>
-            {t("그만하기", "Stop")}
-          </button>
-        )}
         {!busy && (
           <button className="primary" onClick={start}>
             {status === "done"

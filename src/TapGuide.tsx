@@ -101,6 +101,11 @@ export function TapGuide({
             { heading: t("마침", "End"), text: done.speech },
           ]}
         />
+        {active && (
+          <button className="stop-button stage-stop" onClick={stop}>
+            {t("그만하기", "Stop")}
+          </button>
+        )}
       </div>
       <p className="guide-phase" role="status">
         {finished
@@ -111,9 +116,6 @@ export function TapGuide({
       <div className="guide-actions">
         {active ? (
           <>
-            <button className="stop-button" onClick={stop}>
-              {t("그만하기", "Stop")}
-            </button>
             {back}
             <button className="primary" onClick={() => go(index + 1)}>
               {t("앞으로", "Forward")}

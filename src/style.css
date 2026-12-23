@@ -307,6 +307,14 @@ header nav.header-menu {
 .stop-button:disabled {
   opacity: 0.4;
 }
+/* 그만하기는 소리 아이콘과 같은 줄, 같은 높이(44px)의 오른쪽 끝에 둔다. */
+.stage-stop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 44px;
+  min-height: 44px;
+}
 .guide-actions .stop-button + .primary {
   flex: 1;
   width: auto;
