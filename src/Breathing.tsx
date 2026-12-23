@@ -20,7 +20,7 @@ export function Breathing({
 }) {
   const t = useText(),
     [status, setStatus] = useState<
-      "idle" | "intro" | "running" | "paused" | "done"
+      "idle" | "intro" | "introPaused" | "running" | "paused" | "done"
     >("idle"),
     [second, setSecond] = useState(0),
     [muted, setMuted] = useState(false),
@@ -31,7 +31,8 @@ export function Breathing({
     count = (second % CYCLE) - (inhaling ? 0 : INHALE) + 1,
     round = Math.min(ROUNDS, Math.floor(second / CYCLE) + 1),
     active = status === "running" || status === "paused",
-    busy = active || status === "intro";
+    paused = status === "paused" || status === "introPaused",
+    busy = active || status === "intro" || status === "introPaused";
   const inhaleText = t("들이쉬세요", "Breathe in"),
     exhaleText = t("내쉬세요", "Breathe out");
   function say(text: string) {
@@ -101,6 +102,12 @@ export function Breathing({
       );
     setStatus(reading ? "intro" : "running");
   }
+  function pause() {
+    // 안내를 끊을 때 오는 끝 신호로 세기가 시작되지 않게 한다.
+    introId.current++;
+    stopSpeaking();
+    setStatus(status === "intro" ? "introPaused" : "paused");
+  }
   function stop() {
     introId.current++;
     stopSpeaking();
@@ -140,7 +147,7 @@ export function Breathing({
       <p className="guide-phase" role="status">
         {status === "done"
           ? t("잘하셨어요", "Well done")
-          : status === "paused"
+          : paused
             ? t("잠시 멈췄어요", "Paused")
             : status === "intro"
               ? t("눈을 감아 주세요", "Close your eyes")
@@ -163,21 +170,18 @@ export function Breathing({
               : t("시작", "Start")}
           </button>
         )}
-        {status === "running" && (
-          <button
-            className="primary"
-            onClick={() => {
-              stopSpeaking();
-              setStatus("paused");
-            }}
-          >
+        {(status === "running" || status === "intro") && (
+          <button className="primary" onClick={pause}>
             {t("일시정지", "Pause")}
           </button>
         )}
-        {status === "paused" && (
+        {paused && (
           <button
             className="primary"
-            onClick={() => setStatus("running")}
+            // 안내 중에 멈췄으면 안내를 처음부터 다시 읽는다.
+            onClick={() =>
+              status === "paused" ? setStatus("running") : start()
+            }
           >
             {t("계속", "Resume")}
           </button>

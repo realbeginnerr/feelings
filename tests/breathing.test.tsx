@@ -126,6 +126,19 @@ describe("breathing home", () => {
     act(() => speak.mock.calls[0][0].onend());
     expect(spoken()).toEqual([intro, intro]);
   });
+  it("can pause, resume and stop during the intro", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    fireEvent.click(screen.getByRole("button", { name: "일시정지" }));
+    act(() => speak.mock.calls[0][0].onend());
+    await tick(20);
+    expect(spoken()).toEqual([intro]);
+    fireEvent.click(screen.getByRole("button", { name: "계속" }));
+    expect(spoken()).toEqual([intro, intro]);
+    screen.getByRole("button", { name: "일시정지" });
+    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    screen.getByRole("button", { name: "시작" });
+  });
   it("counts up inside the circle, restarting at each phase", async () => {
     render(<App />);
     startCounting();
