@@ -249,6 +249,20 @@ header nav.header-menu {
   min-height: 56px;
   gap: 8px;
 }
+.stop-button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+}
+.guide-actions .stop-button + .primary {
+  flex: 1;
+  width: auto;
+}
 .guide-next {
   display: flex;
   justify-content: center;
