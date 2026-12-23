@@ -3,7 +3,7 @@ import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
 import { splitSource } from "./sources";
-import { type Route } from "./navigation";
+import { routeHash, type Route } from "./navigation";
 import {createReadingTracker} from './statistics';
 import {useQuoteExposure} from './useQuoteExposure';
 type Props = {
@@ -144,7 +144,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
       </div>
     );
   }
-  function quoteBody(q: Quote) {
+  function quoteBody(q: Quote, href?: string) {
     const translation = language === "en" ? q.translationEn : q.translationKo;
     const found = splitSource(q.originalText),
       // 저자 칸에 이미 같은 이름이 있으면 한 번만 보여 준다.
@@ -155,7 +155,13 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
     return (
       <>
         <p className="quote-text" lang={q.originalLanguage || undefined}>
-          {found.text}
+          {href ? (
+            <a className="quote-link" href={href}>
+              {found.text}
+            </a>
+          ) : (
+            found.text
+          )}
         </p>
         {translation && translation !== q.originalText && (
           <p className="translation" lang={language}>
@@ -346,25 +352,18 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                         "0",
                       )}
                     </span>
-                    <div>
-                      {quoteBody(q)}
+                    <div
+                      className="result-open"
+                      onClick={(e) => {
+                        const link = (e.target as HTMLElement).closest("a");
+                        // 출처 링크는 원래 주소를 열고, 나머지 글은 문장 화면을 연다.
+                        if (link && !link.matches(".quote-link")) return;
+                        e.preventDefault();
+                        navigate({ page: "detail", id: q.id });
+                      }}
+                    >
+                      {quoteBody(q, routeHash({ page: "detail", id: q.id }))}
                       {emotionLabels(q)}
-                      <div className="result-actions">
-                        <button
-                          className="text-button"
-                          onClick={() =>
-                            navigate({ page: "detail", id: q.id })
-                          }
-                        >
-                          {t("이 문장 읽기", "Read this quote")}
-                        </button>
-                        <button
-                          className="text-button"
-                          onClick={() => void share(q)}
-                        >
-                          {t("링크 복사", "Copy link")}
-                        </button>
-                      </div>
                     </div>
                   </article>
                 ))}
