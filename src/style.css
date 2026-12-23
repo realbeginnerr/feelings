@@ -1038,9 +1038,29 @@ legend {
   body:has(header.open) {
     overflow: hidden;
   }
+  /* 로고와 닫기 버튼은 같은 줄, 관리자와 언어 스위치는 맨 아래 줄의 양 끝. */
   .menu-close {
-    align-self: end;
+    position: absolute;
+    top: var(--space-03);
+    right: var(--space-03);
+  }
+  .drawer .brand {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
+    min-height: var(--control-height-lg);
+  }
+  .drawer .header-end {
+    flex: 1;
+  }
+  .drawer nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+  }
+  .drawer .language-switch {
+    margin-left: auto;
   }
   .drawer-link {
     display: flex;
