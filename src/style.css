@@ -25,6 +25,8 @@
   --title-size: 28px;
   --subtitle-size: 16px;
   --title-gap: 8px;
+  /* 네비게이션 바와 그 아래 상단바가 같이 쓰는 높이. */
+  --header-height: 64px;
   --card-padding-y: 120px;
   --card-padding-bottom: 128px;
   --card-padding-x: 60px;
@@ -145,7 +147,7 @@ p {
   margin-bottom: 28px;
 }
 header {
-  grid-template-rows: minmax(64px, auto) auto;
+  grid-template-rows: minmax(var(--header-height), auto) auto;
   padding: 0 32px;
   border-bottom: 1px solid #e5eae9;
   display: grid;
@@ -610,7 +612,8 @@ h1.list-heading {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 16px 32px;
+  min-height: var(--header-height);
+  padding: 0 32px;
 }
 .reading {
   max-width: 920px;
@@ -1024,7 +1027,7 @@ legend {
     flex-direction: column;
   }
   .viewer-toolbar-inner {
-    padding: 12px 20px;
+    padding: 0 20px;
   }
   footer {
     padding: 28px 16px;
