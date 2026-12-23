@@ -8,7 +8,7 @@
   background: transparent;
   color: var(--body);
   font-size: 14px;
-  padding: var(--space-02);
+  padding: var(--space-02) var(--space-03);
   font-weight: 400;
 }
 .language-button[aria-pressed="true"] {
