@@ -315,6 +315,14 @@ header nav.header-menu {
   height: 44px;
   min-height: 44px;
 }
+/* 뒤로·앞으로는 남는 폭을 똑같이 나눠 가진다(fill). */
+.guide-actions .stop-button,
+.guide-actions .stop-button + .primary {
+  flex: 1 1 0;
+  justify-content: center;
+  /* 좌우 여백이 다르면 폭이 어긋난다. */
+  padding-inline: 12px;
+}
 .guide-actions .stop-button + .primary {
   flex: 1;
   width: auto;
