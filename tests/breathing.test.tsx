@@ -224,7 +224,7 @@ describe("breathing home", () => {
       ["평상시", "#/sentences"],
       ["Step1", ""],
     ]) {
-      // 모바일 드로어에도 같은 이름의 링크가 있어 상단 메뉴에서 고른다.
+      // 모바일 더보기 메뉴에도 같은 이름의 링크가 있어 상단 메뉴에서 고른다.
       const bar = screen.getByRole("navigation", { name: "서비스 메뉴" });
       fireEvent.click(within(bar).getByRole("link", { name }));
       expect(location.hash).toBe(hash);

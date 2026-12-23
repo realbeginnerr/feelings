@@ -427,13 +427,11 @@ header nav {
   height: 2px;
   background: var(--primary);
 }
-.drawer {
+.more-menu {
   display: contents;
 }
 .menu-toggle,
-.menu-close,
-.drawer-link,
-.drawer-backdrop {
+.more-link {
   display: none;
 }
 .nav-admin {
@@ -959,7 +957,7 @@ legend {
   .brand {
     font-size: 18px;
   }
-  /* 모바일 상단에는 Step과 햄버거 버튼만 둔다. 나머지는 오른쪽에서 열리는 드로어에 있다. */
+  /* 모바일 상단에는 Step과 더보기 버튼만 둔다. 나머지는 더보기 드롭다운에 있다. */
   header {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto;
@@ -973,111 +971,82 @@ legend {
   .header-menu a:nth-child(4) {
     display: none;
   }
-  .menu-toggle,
-  .menu-close {
+  .menu-toggle {
     display: grid;
     place-items: center;
+    grid-row: 1;
+    grid-column: 2;
     width: var(--control-height-lg);
     height: var(--control-height-lg);
     padding: 0;
     border: 0;
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--body);
-  }
-  .menu-toggle {
-    grid-row: 1;
-    grid-column: 2;
-    border-bottom: 2px solid transparent;
   }
   .menu-toggle.current {
     border-bottom-color: var(--primary);
     color: var(--primary);
   }
-  .drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
+  .menu-toggle[aria-expanded="true"] {
+    background: var(--layer-selected);
+  }
+  /* Carbon popover(팁 없음): 버튼 아래 4px, 버튼 오른쪽 끝에 맞춤. */
+  .more-menu {
+    position: absolute;
+    top: calc(100% + var(--space-02));
+    right: var(--space-05);
     z-index: 2;
-    display: flex;
+    display: none;
     flex-direction: column;
-    gap: var(--space-05);
-    width: min(280px, 85vw);
-    height: 100dvh;
-    padding: var(--space-03) var(--space-05) var(--space-06);
+    width: 256px;
+    max-height: calc(100dvh - var(--header-height) - var(--space-05));
     overflow-y: auto;
     background: var(--neutral-0);
-    transform: translateX(100%);
-    visibility: hidden;
-    /* 닫힐 때는 다 밀려난 뒤에 숨기고, 열릴 때는 바로 보여야 초점을 옮길 수 있다. */
-    transition:
-      transform var(--duration-slow),
-      visibility 0s var(--duration-slow);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   }
-  header.open .drawer {
-    transform: none;
-    visibility: visible;
-    transition: transform var(--duration-slow);
+  header.open .more-menu {
+    display: flex;
   }
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: block;
-    height: 100dvh;
-    background: var(--overlay);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--duration-slow),
-      visibility var(--duration-slow);
-  }
-  header.open .drawer-backdrop {
-    opacity: 1;
-    visibility: visible;
-  }
-  body:has(header.open) {
-    overflow: hidden;
-  }
-  /* 로고와 닫기 버튼은 같은 줄, 관리자와 언어 스위치는 맨 아래 줄의 양 끝. */
-  .menu-close {
-    position: absolute;
-    top: var(--space-03);
-    right: var(--space-03);
-  }
-  .drawer .brand {
+  .more-menu .brand,
+  .more-link {
     display: flex;
     align-items: center;
     flex-shrink: 0;
     min-height: var(--control-height-lg);
+    padding: 0 var(--space-05);
   }
-  .drawer .header-end {
-    flex: 1;
-  }
-  .drawer nav {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    margin-top: auto;
-  }
-  .drawer .language-switch {
-    margin-left: auto;
-  }
-  .drawer-link {
-    display: flex;
-    align-items: center;
-    min-height: var(--control-height-lg);
+  .more-link {
     color: var(--body);
     text-decoration: none;
   }
-  .drawer-link[aria-current="page"] {
+  .more-menu .brand:hover,
+  .more-link:hover {
+    background: var(--background-hover);
+  }
+  .more-link[aria-current="page"] {
     color: var(--primary);
     font-weight: 600;
   }
-  .header-end {
+  .more-menu .header-end {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-05);
+  }
+  .more-menu .site-search {
+    width: auto;
+    margin: var(--space-03) var(--space-05) var(--space-04);
+  }
+  /* 관리자와 언어 스위치는 맨 아래 줄의 양 끝. */
+  .more-menu nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: var(--space-03) var(--space-05);
+    border-top: 1px solid var(--border);
+  }
+  .more-menu .language-switch {
+    margin-left: auto;
   }
   .site-search {
     width: 100%;
