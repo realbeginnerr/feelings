@@ -66,10 +66,13 @@ describe("thought guide", () => {
     await tick(120);
     expect(spoken()).toHaveLength(1);
     expect(spoken()[0]).toContain("눈을 감아도 괜찮아요");
-    expect(spoken()[0]).toContain("그 감정을 알아차리기만 하면 돼요");
-    for (let i = 0; i < 5; i++)
+    expect(spoken()[0]).toMatch(/지금 어떤 감정이 느껴지나요\?$/);
+    fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
+    expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
+    screen.getByText("1/5번째");
+    for (let i = 0; i < 6; i++)
       fireEvent.click(screen.getByRole("button", { name: "앞으로" }));
-    expect(spoken()).toHaveLength(6);
+    expect(spoken()).toHaveLength(8);
     screen.getByRole("button", { name: "한 번 더" });
   });
 });
