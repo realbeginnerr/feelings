@@ -5,22 +5,27 @@ import { speak, stopSpeaking } from "./speech";
 
 export const senseSteps = [
   {
+    amount: 3,
     ko: "보이는 것 3개를 말해 보세요.",
     en: "Name three things you can see.",
   },
   {
+    amount: 3,
     ko: "들리는 것 3개를 말해 보세요.",
     en: "Name three things you can hear.",
   },
   {
+    amount: 3,
     ko: "몸에 닿는 것 3개를 말해 보세요.",
     en: "Name three things you can feel.",
   },
   {
+    amount: 1,
     ko: "맡아지는 냄새 1개를 말해 보세요.",
     en: "Name one thing you can smell.",
   },
   {
+    amount: 1,
     ko: "느껴지는 맛 1개를 말해 보세요.",
     en: "Name one thing you can taste.",
   },
@@ -49,18 +54,36 @@ export function Senses({
     setStep(next);
     if (!muted) speak(textOf(next), language);
   }
+  function stop() {
+    stopSpeaking();
+    setStep(-1);
+  }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
   useEffect(() => stopSpeaking, []);
+  // 화면 구조와 버튼 위치는 호흡 화면(Breathing)과 똑같이 둔다.
   return (
     <main className="guide">
       <h1>{t("오감 느끼기", "Five senses")}</h1>
       <p className="guide-intro">
         {t(
-          "주변을 하나씩 느껴 봐요. 소리 내어도, 속으로 말해도 괜찮아요.",
-          "Notice what is around you. Say it aloud or in your head.",
+          "주변을 하나씩 느껴 봐요. 속으로 말해도 괜찮아요.",
+          "Notice what is around you. In your head is fine.",
         )}
       </p>
-      <div className="sense-sound">
+      <div className="breathing-stage">
+        <div
+          className="breathing-circle"
+          data-phase="out"
+          aria-hidden="true"
+        />
+        {active && (
+          <span className="breathing-number">
+            {t(
+              `${senseSteps[step].amount}개`,
+              String(senseSteps[step].amount),
+            )}
+          </span>
+        )}
         <SoundToggle
           muted={muted}
           onToggle={() => {
@@ -71,39 +94,36 @@ export function Senses({
       </div>
       <p className="guide-phase" role="status">
         {done
-          ? doneText
+          ? t("잘하셨어요", "Well done")
           : active
             ? textOf(step)
             : t("준비되면 시작해요", "Start when you are ready")}
       </p>
       <p className="guide-count">
         {active
-          ? `${step + 1} / ${senseSteps.length}`
+          ? t(
+              `${step + 1}/${senseSteps.length}번째`,
+              `Step ${step + 1} of ${senseSteps.length}`,
+            )
           : t("5단계", "5 steps")}
       </p>
       <div className="guide-actions">
         {active ? (
           <>
-            <button className="primary" onClick={() => go(step + 1)}>
-              {t("다음", "Next")}
-            </button>
-            <button
-              className="secondary"
-              onClick={() => {
-                if (!muted) speak(textOf(step), language);
-              }}
-              disabled={muted}
-            >
-              {t("다시 듣기", "Hear again")}
-            </button>
-            <button
-              className="secondary"
-              onClick={() => {
-                stopSpeaking();
-                setStep(-1);
-              }}
-            >
+            <button className="stop-button" onClick={stop}>
               {t("그만하기", "Stop")}
+            </button>
+            <button className="primary" onClick={() => go(step + 1)}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M5 5v14l10-7zM16 5h3v14h-3z" />
+              </svg>
+              {t("다음", "Next")}
             </button>
           </>
         ) : (
@@ -122,14 +142,12 @@ export function Senses({
           </button>
         </div>
       )}
-      {active && (
-        <p className="muted">
-          {t(
-            "찾기 어려우면 ‘다음’을 눌러 넘어가도 괜찮아요.",
-            "If one is hard to find, it is fine to tap Next.",
-          )}
-        </p>
-      )}
+      <p className="muted">
+        {t(
+          "찾기 어려우면 그냥 넘어가도 괜찮아요.",
+          "If one is hard to find, it is fine to move on.",
+        )}
+      </p>
     </main>
   );
 }

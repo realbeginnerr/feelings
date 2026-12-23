@@ -186,11 +186,6 @@ header nav.header-menu {
   position: relative;
   margin: 24px 0;
 }
-.sense-sound {
-  position: relative;
-  height: 44px;
-  margin-top: 24px;
-}
 .sound-toggle {
   position: absolute;
   top: 0;
@@ -230,7 +225,8 @@ header nav.header-menu {
   transform: scale(1);
 }
 .guide-phase {
-  font-size: 28px;
+  /* 감각 질문이 한 줄에 들어가 버튼 위치가 단계마다 바뀌지 않는 크기다. */
+  font-size: 24px;
   margin-bottom: 4px;
 }
 .guide-count {

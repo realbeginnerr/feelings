@@ -83,7 +83,7 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "소리 끄기" }));
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
-    screen.getByText("2 / 5");
+    screen.getByText("2/5번째");
     expect(spoken()).toEqual([]);
   });
 });
