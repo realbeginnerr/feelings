@@ -56,6 +56,10 @@ body {
 .page-stage {
   flex: 1 0 auto;
 }
+/* 상단바가 있는 화면은 가운데로 내리지 않고 위에 붙인다. */
+.page-stage > div:has(> .viewer-toolbar) {
+  margin-top: 0;
+}
 .page-stage > div,
 .page-stage > main {
   box-sizing: border-box;
