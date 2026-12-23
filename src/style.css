@@ -192,7 +192,7 @@ header nav.header-menu {
 .script-toggle {
   position: absolute;
   top: 0;
-  right: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 44px;
@@ -203,9 +203,9 @@ header nav.header-menu {
   background: #fff;
   color: var(--primary);
 }
+/* 소리 버튼 바로 아래(44px + 간격 8px). */
 .script-toggle {
-  right: auto;
-  left: 0;
+  top: 52px;
 }
 .script-dialog {
   width: min(480px, calc(100vw - 32px));

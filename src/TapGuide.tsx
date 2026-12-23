@@ -84,6 +84,13 @@ export function TapGuide({
         {step?.circle && (
           <span className="breathing-number">{step.circle}</span>
         )}
+        <SoundToggle
+          muted={muted}
+          onToggle={() => {
+            if (!muted) stopSpeaking();
+            setMuted(!muted);
+          }}
+        />
         <ScriptViewer
           current={index}
           lines={[
@@ -93,13 +100,6 @@ export function TapGuide({
             })),
             { heading: t("마침", "End"), text: done.speech },
           ]}
-        />
-        <SoundToggle
-          muted={muted}
-          onToggle={() => {
-            if (!muted) stopSpeaking();
-            setMuted(!muted);
-          }}
         />
       </div>
       <p className="guide-phase" role="status">
