@@ -19,14 +19,14 @@ export const thoughtSteps = [
   {
     question: 1,
     label: ["몸의 느낌은요?", "What about your body?"],
-    ko: "몸에는 어떤 느낌이 있나요?",
-    en: "What do you notice in your body?",
+    ko: "‘지금 나는 이러이러한 감정을 느끼고 있구나’ 하고 일단 그 감정을 알아차리기만 하면 돼요. 몸에는 어떤 느낌이 있나요?",
+    en: "Simply notice: ‘This is what I am feeling.’ What do you notice in your body?",
   },
   {
     question: 2,
     label: ["무엇이 두려운가요?", "What scares you?"],
-    ko: "‘지금 나는 이러이러한 감정을 느끼고 있구나’ 하고 일단 그 감정을 알아차리기만 하면 돼요. 지금 가장 두려운 것은 무엇인가요? 머릿속에 떠오른 생각을 한 문장으로 만들어 보세요.",
-    en: "Simply notice: ‘This is what I am feeling.’ What are you most afraid of right now? Put the thought into one sentence.",
+    ko: "지금 가장 두려운 것은 무엇인가요? 머릿속에 떠오른 생각을 한 문장으로 만들어 보세요.",
+    en: "What are you most afraid of right now? Put the thought into one sentence.",
   },
   {
     question: 3,
@@ -37,8 +37,8 @@ export const thoughtSteps = [
   {
     question: 4,
     label: ["다른 가능성은요?", "What else could happen?"],
-    ko: "나의 예상과 다른 결과도 있을 수 있다면, 어떤 결과가 있을 수 있을까요?",
-    en: "If things could turn out differently from what I expect, how might they turn out?",
+    ko: "그 일이 내 두려운 예상과는 다른 중립적 또는 긍정적 결과로 이어질 수 있다면, 어떤 결과가 있을 수 있을까요?",
+    en: "If it could lead to a neutral or positive outcome, unlike what I fear, what might that outcome be?",
   },
   {
     question: 5,
