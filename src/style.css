@@ -1000,7 +1000,7 @@ legend {
     z-index: 2;
     display: none;
     flex-direction: column;
-    width: 256px;
+    width: 128px;
     max-height: calc(100dvh - var(--header-height) - var(--space-05));
     overflow-y: auto;
     background: var(--neutral-0);
