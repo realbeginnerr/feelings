@@ -174,7 +174,7 @@ export function Breathing({
               {t("한 번 더", "Once more")}
             </button>
             <button className="primary" onClick={onNext}>
-              Step2
+              {t("다음 단계", "Next step")}
             </button>
           </>
         )}
