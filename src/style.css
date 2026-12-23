@@ -1046,15 +1046,14 @@ legend {
     width: auto;
     margin: var(--space-03) var(--space-05) var(--space-04);
   }
-  /* 관리자와 언어 스위치는 맨 아래 줄의 양 끝. */
+  /* 관리자(로그아웃) 아래에 언어 스위치를 둔다. */
   .more-menu nav {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-03);
     width: 100%;
     padding: var(--space-03) var(--space-05);
-  }
-  .more-menu .language-switch {
-    margin-left: auto;
   }
   .site-search {
     width: 100%;
