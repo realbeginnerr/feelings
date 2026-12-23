@@ -642,24 +642,14 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 "How are you feeling right now?",
               )}
             </h1>
-            <p className="intro">
-              {t("잠시 마음을 들여다봐요.", "Take a moment to look within.")}
-              <br />
+            <p className="intro" id="feel-label">
               {t(
-                "지금의 당신에게 어울리는 문장을 함께 찾아볼게요.",
-                "Let’s find the words that meet you where you are.",
+                "지금 감정에 가까운 단어들을 골라 주세요. 여러 개를 선택해도 괜찮아요.",
+                "Choose the words closest to how you feel. You can choose more than one.",
               )}
             </p>
           </section>
           <section className="selection" aria-labelledby="feel-label">
-            <div className="section-heading">
-              <h2 id="feel-label">
-                {t(
-                  "지금 감정에 가까운 단어들을 골라 주세요. 여러 개를 선택해도 괜찮아요.",
-                  "Choose the words closest to how you feel. You can choose more than one.",
-                )}
-              </h2>
-            </div>
             {chips(selected, setSelected)}
             {!active.length && (
               <p className="muted">
