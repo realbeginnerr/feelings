@@ -203,9 +203,10 @@ header nav.header-menu {
   background: #fff;
   color: var(--primary);
 }
-/* 소리 버튼 바로 아래(44px + 간격 8px). */
-.script-toggle {
-  top: 52px;
+/* 소리 버튼은 오른쪽 위, 스크립트 버튼은 왼쪽 위. */
+.sound-toggle {
+  left: auto;
+  right: 0;
 }
 .script-dialog {
   width: min(480px, calc(100vw - 32px));
