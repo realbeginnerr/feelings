@@ -66,8 +66,8 @@ export function Senses({
       <h1>{t("오감 느끼기", "Five senses")}</h1>
       <p className="guide-intro">
         {t(
-          "주변을 하나씩 느껴 봐요. 속으로 말해도 괜찮아요.",
-          "Notice what is around you. In your head is fine.",
+          "감각에 하나씩 집중합니다. 소리 내어 말해도 괜찮고, 속으로 말해도 괜찮아요.",
+          "Focus on one sense at a time. You may say it aloud or in your head.",
         )}
       </p>
       <div className="breathing-stage">

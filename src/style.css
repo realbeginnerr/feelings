@@ -181,6 +181,8 @@ header nav.header-menu {
 }
 .guide-intro {
   color: var(--body);
+  /* 설명이 한 줄이든 두 줄이든 호흡·감각 화면의 버튼 위치를 같게 한다. */
+  min-height: 3em;
 }
 .breathing-stage {
   position: relative;
