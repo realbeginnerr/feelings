@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
+import { SearchField } from "./SearchField";
 import { splitSource, withPeriod } from "./sources";
 import { routeHash, type Route } from "./navigation";
 import {createReadingTracker} from './statistics';
@@ -59,6 +60,12 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
   useEffect(()=>{if(detail&&!tracker.current)tracker.current=createReadingTracker()},[detail]);
   useEffect(()=>()=>tracker.current?.dispose(),[]);
   useQuoteExposure(cards,route.page+':'+(session?.ids.join(',')||route.id||''),id=>{if(!tracker.current)tracker.current=createReadingTracker();tracker.current.view(id)});
+  const searchField = (
+    <SearchField
+      query={query}
+      onSearch={(next) => navigate({ page: "search", id: next })}
+    />
+  );
   function tagName(tag: Tag) {
     return language === "en" ? tag.nameEn || tag.nameKo : tag.nameKo;
   }
@@ -343,6 +350,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               <h1 className="list-heading">
                 {t(`‘${query}’ 검색 결과`, `Results for “${query}”`)}
               </h1>
+              {searchField}
               {found
                 .slice((searchPage - 1) * pageSize, searchPage * pageSize)
                 .map((q) => (
@@ -403,6 +411,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                   "Try another word or an emotion name.",
                 )}
               </p>
+              {searchField}
               <button
                 className="primary"
                 onClick={() => navigate({ page: "sentences" })}
@@ -474,6 +483,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                 "Choose the words closest to how you feel. You can choose more than one.",
               )}
             </p>
+            {searchField}
           </section>
           <section className="selection" aria-labelledby="feel-label">
             {chips(selected, setSelected)}

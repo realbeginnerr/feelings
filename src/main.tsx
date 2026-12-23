@@ -25,7 +25,6 @@ import "./style.css";
 import "./phase2.css";
 import { useAdminText, localizeError } from "./adminText";
 import { Visitor } from "./Visitor";
-import { SearchField } from "./SearchField";
 import { useNavigation, menuOf, routeHash } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { Breathing } from "./Breathing";
@@ -158,12 +157,6 @@ export function App() {
           {t("평상시", "Everyday")}
         </a>
         <div className="header-end">
-          {(route.page === "sentences" || route.page === "search") && (
-            <SearchField
-              query={route.page === "search" ? route.id || "" : ""}
-              onSearch={(query) => navigate({ page: "search", id: query })}
-            />
-          )}
         <nav aria-label={t("주요 메뉴", "Main navigation")}>
           <button
             className="nav nav-admin"
