@@ -667,9 +667,16 @@ h1.list-heading {
   line-height: 1.7;
   white-space: pre-wrap;
 }
+/* 출처는 제목 모양의 문장과 구분되게 본문 글자 모양을 쓴다. */
 .source {
-  font-size: 14px;
+  font-size: var(--subtitle-size);
+  font-weight: 400;
+  line-height: 1.7;
   color: var(--body);
+  margin: 0;
+}
+.quote-page .quote-text:has(+ .source) {
+  margin-bottom: 16px;
 }
 .reading-top {
   /* 문장보다 바깥쪽, 카드 모서리에서 --card-gap 만큼 떨어뜨린다. */

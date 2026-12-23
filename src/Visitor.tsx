@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRound, searchQuotes, type Quote, type Tag } from "./domain";
 import { useText, type Language } from "./language";
 import { Dialog } from "./Dialog";
+import { splitSource } from "./sources";
 import { type Route } from "./navigation";
 import {createReadingTracker} from './statistics';
 import {useQuoteExposure} from './useQuoteExposure';
@@ -145,25 +146,27 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
   }
   function quoteBody(q: Quote) {
     const translation = language === "en" ? q.translationEn : q.translationKo;
+    const found = splitSource(q.originalText),
+      // 저자 칸에 이미 같은 이름이 있으면 한 번만 보여 준다.
+      source = [...new Set([q.author, q.sourceTitle, found.source])]
+        .filter(Boolean)
+        .join(" · "),
+      url = q.sourceUrl || found.url;
     return (
       <>
         <p className="quote-text" lang={q.originalLanguage || undefined}>
-          {q.originalText}
+          {found.text}
         </p>
         {translation && translation !== q.originalText && (
           <p className="translation" lang={language}>
             {translation}
           </p>
         )}
-        {(q.author || q.sourceTitle) && (
-          <p className="source">
-            {[q.author, q.sourceTitle].filter(Boolean).join(" · ")}
-          </p>
-        )}
-        {/^https?:\/\//.test(q.sourceUrl) && (
+        {source && <p className="source">{source}</p>}
+        {/^https?:\/\//.test(url) && (
           <a
             className="text-button"
-            href={q.sourceUrl}
+            href={url}
             target="_blank"
             rel="noopener noreferrer"
           >
