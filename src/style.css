@@ -464,8 +464,9 @@ main {
   margin-bottom: 24px;
 }
 .section-heading h2 {
-  font-size: 16px;
+  font-size: var(--subtitle-size);
   margin: 0;
+  word-break: keep-all;
 }
 .tag-grid {
   display: flex;
@@ -982,9 +983,6 @@ legend {
   }
   .section-heading {
     display: block;
-  }
-  .section-heading h2 {
-    margin-bottom: 8px;
   }
   .chip {
     padding: 10px 16px;

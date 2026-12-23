@@ -655,16 +655,10 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
             <div className="section-heading">
               <h2 id="feel-label">
                 {t(
-                  "지금 감정에 가까운 단어들을 골라 주세요.",
-                  "Choose the words closest to how you feel.",
+                  "지금 감정에 가까운 단어들을 골라 주세요. 여러 개를 선택해도 괜찮아요.",
+                  "Choose the words closest to how you feel. You can choose more than one.",
                 )}
               </h2>
-              <span className="muted">
-                {t(
-                  "여러 개를 선택해도 괜찮아요.",
-                  "You can choose more than one.",
-                )}
-              </span>
             </div>
             {chips(selected, setSelected)}
             {!active.length && (
