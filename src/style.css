@@ -431,7 +431,8 @@ header nav {
   display: contents;
 }
 .menu-toggle,
-.more-link {
+.more-link,
+.more-backdrop {
   display: none;
 }
 .nav-admin {
@@ -1008,7 +1009,16 @@ legend {
   header.open .more-menu {
     display: flex;
   }
-  .more-menu .brand,
+  header.open .more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    height: 100dvh;
+  }
+  .more-menu .brand {
+    display: none;
+  }
   .more-link {
     display: flex;
     align-items: center;
@@ -1020,7 +1030,6 @@ legend {
     color: var(--body);
     text-decoration: none;
   }
-  .more-menu .brand:hover,
   .more-link:hover {
     background: var(--background-hover);
   }
@@ -1043,7 +1052,6 @@ legend {
     align-items: center;
     width: 100%;
     padding: var(--space-03) var(--space-05);
-    border-top: 1px solid var(--border);
   }
   .more-menu .language-switch {
     margin-left: auto;

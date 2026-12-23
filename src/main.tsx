@@ -67,16 +67,8 @@ export function App() {
       setMenuOpen(false);
       openMenu.current?.focus({ preventScroll: true });
     };
-    const onPointer = (e: PointerEvent) => {
-      if (!(e.target as Element).closest(".more-menu, .menu-toggle"))
-        setMenuOpen(false);
-    };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
   // 마지막에 요청한 데이터만 쓴다. 로그인 직후 늦게 온 방문자용 데이터가 관리자용을 덮으면 저장이 실패한다.
   const latest = useRef(0);
@@ -229,6 +221,8 @@ export function App() {
             <circle cx="16" cy="24" r="2" />
           </svg>
         </button>
+        {/* 바깥을 처음 누르면 메뉴만 닫히고 그 자리의 버튼은 눌리지 않는다. */}
+        <div className="more-backdrop" onClick={() => setMenuOpen(false)} />
       </header>
       {!configured && needsData && (
         <div className="preview-note">
