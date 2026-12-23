@@ -38,6 +38,34 @@ body {
 .page-viewport {
   flex: 1 0 auto;
 }
+/* 본문 내용은 상단바와 하단 영역 사이의 세로 중앙에 둔다. 길면 위에서부터 보인다. */
+.page-viewport,
+.page-stage {
+  display: flex;
+  flex-direction: column;
+}
+.page-stage {
+  flex: 1 0 auto;
+}
+.page-stage > div,
+.page-stage > main {
+  box-sizing: border-box;
+  width: 100%;
+  margin-block: auto;
+}
+.page-stage main {
+  min-height: 0;
+}
+/* 위아래 여백을 같게 해 눈에 보이는 중앙을 맞춘다. */
+.page-stage .guide {
+  padding-block: 32px;
+}
+.page-stage .guide > :last-child {
+  margin-bottom: 0;
+}
+.page-stage .login {
+  margin-block: 0;
+}
 button,
 input,
 textarea,
