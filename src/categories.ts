@@ -5,8 +5,8 @@ import type { Quote, Tag } from "./domain";
 export const categories = [
   {
     id: "category-anxiety",
-    nameKo: "불안과 두려움",
-    nameEn: "Anxiety and fear",
+    nameKo: "불안, 두려움",
+    nameEn: "Anxiety, fear",
     keywords: [
       "걱정",
       "불안",
@@ -21,38 +21,38 @@ export const categories = [
   },
   {
     id: "category-sadness",
-    nameKo: "슬픔과 상실, 우울",
-    nameEn: "Sadness, loss and depression",
+    nameKo: "슬픔, 상실, 우울",
+    nameEn: "Sadness, loss, depression",
     keywords: ["우울", "외로움", "고립", "절망", "상처", "결핍", "무기력", "무덤덤"],
   },
   {
     id: "category-anger",
-    nameKo: "분노와 짜증",
-    nameEn: "Anger and irritation",
+    nameKo: "분노, 짜증",
+    nameEn: "Anger, irritation",
     keywords: ["미움", "스트레스", "상처"],
   },
   {
     id: "category-shame",
-    nameKo: "수치심과 자기비난",
-    nameEn: "Shame and self-blame",
+    nameKo: "수치심, 자기비난",
+    nameEn: "Shame, self-blame",
     keywords: ["수치심", "망신", "자책", "열등감", "완벽주의", "자부심"],
   },
   {
     id: "category-guilt",
-    nameKo: "죄책감과 후회",
-    nameEn: "Guilt and regret",
+    nameKo: "죄책감, 후회",
+    nameEn: "Guilt, regret",
     keywords: ["죄책감", "자책"],
   },
   {
     id: "category-disappointment",
-    nameKo: "실망과 좌절",
-    nameEn: "Disappointment and frustration",
+    nameKo: "실망, 좌절",
+    nameEn: "Disappointment, frustration",
     keywords: ["실망", "좌절감", "절망", "무기력"],
   },
   {
     id: "category-envy",
-    nameKo: "질투와 소외감",
-    nameEn: "Envy and feeling left out",
+    nameKo: "질투, 소외감",
+    nameEn: "Envy, feeling left out",
     keywords: [
       "시기",
       "비교",
@@ -67,8 +67,8 @@ export const categories = [
   },
   {
     id: "category-aversion",
-    nameKo: "혐오와 거부감",
-    nameEn: "Aversion and rejection",
+    nameKo: "혐오, 거부감",
+    nameEn: "Aversion, rejection",
     keywords: ["미움", "거절", "인간관계"],
   },
 ];
