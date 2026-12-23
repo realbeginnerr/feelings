@@ -27,6 +27,7 @@
   --title-gap: 8px;
   --card-padding-y: 80px;
   --card-padding-x: 60px;
+  --card-gap: 20px;
 }
 * {
   box-sizing: border-box;
@@ -618,7 +619,7 @@ h1.list-heading {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 48px;
+  gap: var(--card-gap);
 }
 /* 글자 위 기본 여백이 카드 위쪽 여백에 더해지지 않게 한다. */
 .quote-body > :first-child {
@@ -994,9 +995,6 @@ legend {
   .reading-bottom {
     align-items: start;
     flex-direction: column;
-  }
-  .quote-page {
-    gap: 36px;
   }
   .viewer-toolbar-inner {
     padding: 12px 20px;

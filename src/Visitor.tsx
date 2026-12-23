@@ -439,7 +439,7 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
                     "A little space for your mind.",
                   )}
                 </div>
-                <div>{quoteBody(detailQuote)}</div>
+                <div className="quote-body">{quoteBody(detailQuote)}</div>
                 <div className="reading-bottom">
                   {emotionLabels(detailQuote)}
                   <button
