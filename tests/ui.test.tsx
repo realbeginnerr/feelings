@@ -68,13 +68,13 @@ describe("visitor flow", () => {
     expect((start as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "불안" }));
     fireEvent.click(screen.getByRole("button", { name: "조급함" }));
-    expect(screen.getByText("2개의 감정을 골랐어요.")).toBeTruthy();
+    expect(document.querySelectorAll(".chip.selected")).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: /조급함/ }));
     fireEvent.click(start);
     expect(screen.getByText(q.originalText)).toBeTruthy();
     expect(document.querySelectorAll("article")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: /감정 다시 선택/ }));
-    expect(screen.getByText("1개의 감정을 골랐어요.")).toBeTruthy();
+    expect(document.querySelectorAll(".chip.selected")).toHaveLength(1);
   });
   it("shows a genuine empty result instead of unrelated quotes", async () => {
     render(<App />);

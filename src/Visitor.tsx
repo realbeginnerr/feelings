@@ -660,14 +660,6 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
               </p>
             )}
             <div className="selection-footer">
-              <span className="muted" aria-live="polite">
-                {selected.length
-                  ? `${selected.length}${t("개의 감정을 골랐어요.", " emotions selected.")}`
-                  : t(
-                      "천천히, 지금의 마음을 골라 보세요.",
-                      "Take your time. There is no right answer.",
-                    )}
-              </span>
               <button
                 className="primary"
                 disabled={
