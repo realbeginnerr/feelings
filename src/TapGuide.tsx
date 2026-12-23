@@ -56,6 +56,9 @@ export function TapGuide({
   const finished = index === steps.length,
     active = index >= 0 && !finished,
     step = active ? steps[index] : undefined;
+  const note = steps.some((item) => item.note) && (
+    <p className="guide-note">{step?.note}</p>
+  );
   // 누른 순간에 읽어야 아이폰에서 소리가 난다.
   function go(next: number) {
     setIndex(next);
@@ -110,15 +113,15 @@ export function TapGuide({
           ? t("잘하셨어요", "Well done")
           : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
-      {/* 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다. */}
-      {steps.some((item) => item.note) && (
-        <p className="guide-note">{step?.note}</p>
-      )}
+      {/* 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다. 시작 전과 마친 뒤에는
+          빈자리를 문구 아래에 둬, 문구가 다른 단계 화면과 같은 높이에 온다. */}
+      {active && note}
       <p className="guide-count">
         {finished
           ? t("좀 괜찮아지셨나요?", "Are you feeling a bit better?")
           : (step?.count ?? total)}
       </p>
+      {!active && note}
       <div className="guide-actions">
         {active ? (
           <>
