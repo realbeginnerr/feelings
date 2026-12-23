@@ -67,8 +67,8 @@ export function Senses({
       }))}
       done={{
         speech: t(
-          "잘하셨어요.",
-          "Well done.",
+          "잘하셨어요. 좀 괜찮아지셨나요?",
+          "Well done. Are you feeling a bit better?",
         ),
       }}
     />

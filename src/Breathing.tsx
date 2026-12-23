@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
 import { SoundToggle } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
@@ -8,8 +8,6 @@ export const INHALE = 4;
 export const EXHALE = 6;
 export const ROUNDS = 12;
 const CYCLE = INHALE + EXHALE;
-// 안내 음성이 끝났다는 신호가 오지 않아도 이 시간이 지나면 세기 시작한다.
-export const INTRO_LIMIT = 12;
 const numbers = ["하나", "둘", "셋", "넷", "다섯", "여섯"];
 
 export function Breathing({
@@ -20,20 +18,17 @@ export function Breathing({
   onNext: () => void;
 }) {
   const t = useText(),
-    [status, setStatus] = useState<
-      "idle" | "intro" | "introPaused" | "running" | "paused" | "done"
-    >("idle"),
+    [status, setStatus] = useState<"idle" | "running" | "paused" | "done">(
+      "idle",
+    ),
     [second, setSecond] = useState(0),
-    [muted, setMuted] = useState(false),
-    // 그만하고 다시 시작했을 때 이전 안내의 끝 신호를 무시한다.
-    introId = useRef(0);
+    [muted, setMuted] = useState(false);
   const inhaling = second % CYCLE < INHALE,
     // 들이쉬기와 내쉬기마다 1초부터 올라간다.
     count = (second % CYCLE) - (inhaling ? 0 : INHALE) + 1,
     round = Math.min(ROUNDS, Math.floor(second / CYCLE) + 1),
     active = status === "running" || status === "paused",
-    paused = status === "paused" || status === "introPaused",
-    busy = active || status === "intro" || status === "introPaused";
+    paused = status === "paused";
   const inhaleText = t("들이쉬세요", "Breathe in"),
     exhaleText = t("내쉬세요", "Breathe out");
   function say(text: string) {
@@ -47,21 +42,11 @@ export function Breathing({
         : t("내쉬고", "Breathe out");
     return t(numbers[count - 1], String(count));
   }
-  function countFromStart(id: number) {
-    if (id === introId.current)
-      setStatus((now) => (now === "intro" ? "running" : now));
-  }
   useEffect(() => {
-    if (status === "running") say(cue());
+    // 첫 '들이마시고'는 누른 순간 start()에서 읽는다.
+    if (status === "running" && second > 0) say(cue());
   }, [status, second]);
   useEffect(() => {
-    if (status === "intro") {
-      const limit = setTimeout(
-        () => countFromStart(introId.current),
-        INTRO_LIMIT * 1000,
-      );
-      return () => clearTimeout(limit);
-    }
     if (status !== "running") return;
     const timer = setTimeout(() => {
       const next = second + 1;
@@ -69,8 +54,8 @@ export function Breathing({
         setStatus("done");
         say(
           t(
-            "잘하셨어요. 천천히 눈을 뜨세요.",
-            "Well done. Slowly open your eyes.",
+            "잘하셨어요. 천천히 눈을 뜨세요. 좀 괜찮아지셨나요?",
+            "Well done. Slowly open your eyes. Are you feeling a bit better?",
           ),
         );
         return;
@@ -81,36 +66,23 @@ export function Breathing({
   }, [status, second, muted, language]);
   // 눈을 감고 있는 동안 화면이 꺼지면 음성이 끊길 수 있어 켜 둔다.
   useEffect(() => {
-    if (!busy) return;
+    if (!active) return;
     const lock = navigator.wakeLock?.request("screen").catch(() => null);
     return () => void lock?.then((held) => held?.release());
-  }, [busy]);
+  }, [active]);
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
   useEffect(() => stopSpeaking, []);
-  // 첫 안내는 누른 순간에 읽어야 아이폰에서 소리가 난다.
+  // 누르자마자 센다. 첫 말은 누른 순간에 읽어야 아이폰에서 소리가 난다.
   function start() {
     setSecond(0);
-    const id = ++introId.current;
-    const reading =
-      !muted &&
-      speak(
-        t(
-          "눈을 감고 호흡에 집중합니다. 4초 동안 숨을 들이마시고, 6초 동안 내쉽니다.",
-          "Close your eyes and focus on your breath. Breathe in for 4 seconds and out for 6.",
-        ),
-        language,
-        () => countFromStart(id),
-      );
-    setStatus(reading ? "intro" : "running");
+    setStatus("running");
+    say(t("들이마시고", "Breathe in"));
   }
   function pause() {
-    // 안내를 끊을 때 오는 끝 신호로 세기가 시작되지 않게 한다.
-    introId.current++;
     stopSpeaking();
-    setStatus(status === "intro" ? "introPaused" : "paused");
+    setStatus("paused");
   }
   function stop() {
-    introId.current++;
     stopSpeaking();
     setStatus("idle");
     setSecond(0);
@@ -150,9 +122,7 @@ export function Breathing({
           ? t("잘하셨어요", "Well done")
           : paused
             ? t("잠시 멈췄어요", "Paused")
-            : status === "intro"
-              ? t("눈을 감아 주세요", "Close your eyes")
-              : active
+            : active
               ? inhaling
                 ? inhaleText
                 : exhaleText
@@ -161,7 +131,9 @@ export function Breathing({
       <p className="guide-count">
         {active
           ? t(`${round}/${ROUNDS}번째`, `Breath ${round} of ${ROUNDS}`)
-          : t("약 2분", "About 2 minutes")}
+          : status === "done"
+            ? t("좀 괜찮아지셨나요?", "Are you feeling a bit better?")
+            : t("약 2분", "About 2 minutes")}
       </p>
       <div className="guide-actions">
         {status === "idle" && (
@@ -172,7 +144,7 @@ export function Breathing({
         {status === "done" && (
           <DoneActions onRepeat={start} onNext={onNext} />
         )}
-        {(status === "running" || status === "intro") && (
+        {status === "running" && (
           <button className="primary" onClick={pause}>
             <svg
               width="20"
@@ -187,13 +159,7 @@ export function Breathing({
           </button>
         )}
         {paused && (
-          <button
-            className="primary"
-            // 안내 중에 멈췄으면 안내를 처음부터 다시 읽는다.
-            onClick={() =>
-              status === "paused" ? setStatus("running") : start()
-            }
-          >
+          <button className="primary" onClick={() => setStatus("running")}>
             <svg
               width="20"
               height="20"
@@ -209,7 +175,7 @@ export function Breathing({
       </div>
       {/* 주 버튼에 시선이 가도록 맨 아래의 글자 버튼으로 둔다. 자리는 늘 잡아 화면이 움직이지 않게 한다. */}
       <div className="guide-stop">
-        {busy && (
+        {active && (
           <button className="text-button" onClick={stop}>
             {t("그만하기", "Stop")}
           </button>

@@ -113,7 +113,11 @@ export function TapGuide({
       {steps.some((item) => item.note) && (
         <p className="guide-note">{step?.note}</p>
       )}
-      <p className="guide-count">{step?.count ?? total}</p>
+      <p className="guide-count">
+        {finished
+          ? t("좀 괜찮아지셨나요?", "Are you feeling a bit better?")
+          : (step?.count ?? total)}
+      </p>
       <div className="guide-actions">
         {active ? (
           <>
