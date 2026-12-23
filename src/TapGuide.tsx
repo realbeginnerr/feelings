@@ -12,6 +12,22 @@ export type Step = {
   caption?: string;
 };
 
+const Chevron = ({ d }: { d: string }) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={d} />
+  </svg>
+);
+
 // 사용자가 눌러 넘기는 음성 안내(감각·CBT). 화면 구조와 버튼 위치는 호흡 화면(Breathing)과 똑같이 둔다.
 export function TapGuide({
   language,
@@ -55,15 +71,7 @@ export function TapGuide({
       disabled={index === 0}
       onClick={() => go(index - 1)}
     >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M19 5v14L9 12zM5 5h3v14H5z" />
-      </svg>
+      <Chevron d="M15 5l-7 7 7 7" />
       {t("뒤로", "Back")}
     </button>
   );
@@ -108,16 +116,9 @@ export function TapGuide({
             </button>
             {back}
             <button className="primary" onClick={() => go(index + 1)}>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M5 5v14l10-7zM16 5h3v14h-3z" />
-              </svg>
               {t("앞으로", "Forward")}
+              <Chevron d="M9 5l7 7-7 7" />
+
             </button>
           </>
         ) : (
