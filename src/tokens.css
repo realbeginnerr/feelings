@@ -44,9 +44,7 @@
   --layer-hover: var(--neutral-20);
   --background-hover: color-mix(in srgb, var(--neutral-60) 12%, transparent);
   --background-active: color-mix(in srgb, var(--neutral-60) 50%, transparent);
-  --interactive-disabled: var(--neutral-40);
   --text-disabled: var(--neutral-50);
-  --text-on-color-disabled: var(--neutral-60);
   --focus: var(--brand-70);
   --focus-inset: var(--neutral-0);
   --button-danger: #b43a18;

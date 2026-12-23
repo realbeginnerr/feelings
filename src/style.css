@@ -1168,12 +1168,6 @@ html[data-page-direction="back"]::view-transition-new(root) {
 .primary:active:not(:disabled) {
   background: var(--interactive-active);
 }
-.primary:disabled {
-  background: var(--interactive-disabled);
-  border-color: var(--interactive-disabled);
-  color: var(--text-on-color-disabled);
-  opacity: 1;
-}
 .secondary:hover:not(:disabled),
 .stop-button:hover:not(:disabled) {
   background: var(--interactive);
@@ -1185,21 +1179,11 @@ html[data-page-direction="back"]::view-transition-new(root) {
   border-color: var(--interactive-active);
   color: var(--neutral-0);
 }
-.secondary:disabled,
-.stop-button:disabled {
-  border-color: var(--interactive-disabled);
-  color: var(--text-disabled);
-  opacity: 1;
-}
 :is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):hover:not(:disabled) {
   background: var(--background-hover);
 }
 :is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):active:not(:disabled) {
   background: var(--background-active);
-}
-.text-button:disabled {
-  color: var(--text-disabled);
-  opacity: 1;
 }
 .text-button.danger:hover:not(:disabled),
 .text-button.danger:active:not(:disabled) {
