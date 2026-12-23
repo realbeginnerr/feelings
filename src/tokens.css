@@ -23,6 +23,19 @@
   --neutral-90: #162b23;
   --neutral-100: #0e1f19;
 
+  /* Carbon 간격·높이·전환 시간. 이름은 flashcards와 같고, 쓰는 것만 둔다. */
+  --space-02: 4px;
+  --space-03: 8px;
+  --space-04: 12px;
+  --space-05: 16px;
+  --space-06: 24px;
+  --space-09: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --control-height-lg: 48px;
+  --duration-slow: 0.24s;
+
   --interactive: var(--brand-70);
   --interactive-active: var(--brand-80);
   --layer-selected: var(--brand-10);

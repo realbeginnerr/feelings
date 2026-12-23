@@ -8,7 +8,7 @@
   background: transparent;
   color: var(--body);
   font-size: 14px;
-  min-height: 44px;
+  min-height: var(--control-height-lg);
   padding: 8px;
   font-weight: 400;
 }
@@ -23,7 +23,7 @@
 }
 .session-summary {
   max-width: 920px;
-  margin: 20px auto 0;
+  margin: var(--space-05) auto 0;
   padding: 0 32px;
   display: flex;
   flex-wrap: wrap;
@@ -51,7 +51,7 @@
 }
 .result-item {
   border-top: 1px solid var(--border);
-  padding: 28px 0;
+  padding: var(--space-06) 0;
 }
 .result-item .quote-text {
   font-size: 20px;
@@ -108,17 +108,17 @@ html:lang(en) h1 {
     gap: 0;
   }
   .language-button {
-    padding: 8px 5px;
+    padding: 8px var(--space-02);
   }
   .viewer-toolbar-inner {
     gap: 4px 16px;
   }
   .session-summary {
-    padding: 0 20px;
+    padding: 0 var(--space-05);
     margin-top: 16px;
   }
   .result-list {
-    padding: 24px 20px;
+    padding: 24px var(--space-05);
   }
   .result-item .quote-text {
     font-size: 18px;

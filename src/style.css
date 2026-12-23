@@ -139,11 +139,11 @@ h1 {
 }
 h2 {
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 h3 {
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 p {
   overflow-wrap: anywhere;
@@ -154,8 +154,8 @@ p {
 }
 .eyebrow {
   font-size: 0.875rem;
-  font-weight: 500;
-  margin-bottom: 28px;
+  font-weight: 600;
+  margin-bottom: var(--space-06);
 }
 header {
   grid-template-rows: minmax(var(--header-height), auto) auto;
@@ -186,7 +186,6 @@ header nav.header-menu {
   border-bottom: 2px solid transparent;
   color: var(--body);
   font-size: 16px;
-  font-weight: 500;
   text-decoration: none;
 }
 .header-menu a[aria-current="page"] {
@@ -197,7 +196,7 @@ header nav.header-menu {
 .guide {
   max-width: 480px;
   margin: 0 auto;
-  padding: 32px 16px 56px;
+  padding: 32px 16px var(--space-09);
   text-align: center;
   word-break: keep-all;
 }
@@ -222,8 +221,8 @@ header nav.header-menu {
   left: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -280,7 +279,6 @@ header nav.header-menu {
   display: grid;
   place-items: center;
   font-size: 40px;
-  font-weight: 500;
   color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
@@ -316,11 +314,11 @@ header nav.header-menu {
 }
 .guide-actions .primary {
   width: 100%;
-  min-height: 56px;
+  min-height: var(--control-height-lg);
   gap: 8px;
 }
 .stop-button {
-  min-height: 56px;
+  min-height: var(--control-height-lg);
   padding: 0 12px;
   white-space: nowrap;
   border: 1px solid var(--border);
@@ -337,12 +335,12 @@ header nav.header-menu {
 }
 /* 그만하기는 화면 맨 아래의 글자 버튼이다. */
 .guide-stop {
-  min-height: 44px;
+  min-height: var(--control-height-lg);
   margin-top: 16px;
   text-align: center;
 }
 .text-button {
-  min-height: 44px;
+  min-height: var(--control-height-lg);
   padding: 0 12px;
   border: 0;
   background: transparent;
@@ -371,7 +369,7 @@ header nav.header-menu {
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-03);
 }
 .header-end {
   grid-row: 1;
@@ -428,7 +426,6 @@ header nav {
   font-size: 14px;
   padding: 8px 0;
   position: relative;
-  font-weight: 500;
 }
 .nav.active {
   color: var(--foreground);
@@ -443,7 +440,7 @@ header nav {
   background: var(--primary);
 }
 .nav-admin {
-  color: var(--muted-soft);
+  color: var(--body);
   font-weight: 400;
 }
 main {
@@ -451,14 +448,14 @@ main {
 }
 .preview-note {
   background: var(--soft);
-  padding: 10px 32px;
+  padding: var(--space-03) 32px;
   font-size: 14px;
   color: var(--body);
   border-bottom: 1px solid var(--border-soft);
 }
 .hero {
   text-align: center;
-  padding: 76px 32px 58px;
+  padding: var(--space-11) 32px var(--space-10);
   max-width: 1100px;
   margin: auto;
 }
@@ -481,17 +478,16 @@ main {
 .tag-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-03);
 }
 .chip {
   border: 1px solid var(--border);
   border-radius: 6px;
   background: #fff;
   color: var(--body);
-  padding: 12px 22px;
+  padding: 12px var(--space-06);
   min-height: 48px;
   font-size: 16px;
-  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -529,19 +525,18 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: var(--space-05);
 }
 .primary {
   border: 1px solid var(--primary);
   background: var(--primary);
   color: white;
-  min-height: 48px;
-  padding: 12px 24px;
-  font-weight: 500;
+  min-height: var(--control-height-lg);
+  padding: var(--space-03) var(--space-06);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: var(--space-06);
   white-space: nowrap;
   border-radius: 0;
 }
@@ -558,8 +553,8 @@ main {
   border: 1px solid var(--border);
   background: white;
   color: var(--primary);
-  padding: 10px 20px;
-  min-height: 44px;
+  padding: var(--space-03) var(--space-05);
+  min-height: var(--control-height-lg);
   border-radius: 0;
 }
 .text-button {
@@ -708,7 +703,7 @@ h1.list-heading {
   font-size: 14px;
   color: var(--primary);
   background: var(--soft);
-  padding: 4px 10px;
+  padding: 4px var(--space-03);
 }
 .admin-shell {
   padding: 48px 32px 80px;
@@ -717,7 +712,7 @@ h1.list-heading {
 }
 .login {
   max-width: 500px;
-  margin: 60px auto 100px;
+  margin: var(--space-10) auto var(--space-12);
 }
 .login h1 {
   font-size: 36px;
@@ -742,14 +737,13 @@ h1.list-heading {
   display: flex;
   gap: 32px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  margin-bottom: var(--space-06);
 }
 .tabs button {
   background: none;
   border: 0;
-  padding: 14px 0;
+  padding: var(--space-04) 0;
   color: var(--body);
-  font-weight: 500;
   font-size: 16px;
 }
 .tabs button.active {
@@ -778,22 +772,21 @@ select {
   border-radius: 0;
   background: #fff;
   color: var(--foreground);
-  padding: 10px 12px;
-  min-height: 44px;
+  padding: var(--space-03) 12px;
+  min-height: var(--control-height-lg);
 }
 textarea {
   resize: vertical;
 }
 label {
   font-size: 14px;
-  font-weight: 500;
   color: var(--body);
   display: block;
 }
 label > input,
 label > textarea,
 label > select {
-  margin-top: 6px;
+  margin-top: var(--space-02);
 }
 .records {
   border-top: 1px solid var(--border);
@@ -819,7 +812,7 @@ label > select {
   font-size: 16px;
   line-height: 1.65;
   white-space: pre-wrap;
-  margin: 10px 0 12px;
+  margin: var(--space-03) 0 12px;
   word-break: break-word;
 }
 .row-actions {
@@ -866,7 +859,7 @@ label > select {
 }
 .modal form {
   display: grid;
-  gap: 20px;
+  gap: var(--space-05);
 }
 .modal label {
   display: block;
@@ -890,8 +883,8 @@ legend {
 .check {
   display: flex !important;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: var(--space-03);
+  min-height: var(--control-height-lg);
 }
 .check input {
   width: 18px;
@@ -906,7 +899,7 @@ legend {
   border: 1px dashed var(--border);
   background: var(--soft);
   padding: 32px;
-  margin-top: 28px;
+  margin-top: var(--space-06);
 }
 .file-box input {
   border: 0;
@@ -926,8 +919,8 @@ legend {
 .import-row {
   display: grid;
   grid-template-columns: 80px 1fr 120px;
-  gap: 20px;
-  padding: 20px 12px;
+  gap: var(--space-05);
+  padding: var(--space-05) 12px;
   border-bottom: 1px solid var(--border-soft);
 }
 .import-row.invalid {
@@ -1000,7 +993,7 @@ legend {
     font-size: 16px;
   }
   .preview-note {
-    padding: 10px 16px;
+    padding: var(--space-03) 16px;
   }
   .hero {
     padding: 48px 16px 40px;
@@ -1010,8 +1003,8 @@ legend {
     margin-bottom: 64px;
   }
   .chip {
-    padding: 10px 16px;
-    min-height: 46px;
+    padding: var(--space-03) 16px;
+    min-height: var(--control-height-lg);
   }
   .tag-grid {
     gap: 8px;
@@ -1022,17 +1015,17 @@ legend {
     gap: 16px;
   }
   .reading {
-    padding: 0 20px;
+    padding: 0 var(--space-05);
   }
   .reading-top {
     align-items: start;
     flex-direction: column;
   }
   .viewer-toolbar-inner {
-    padding: 0 20px;
+    padding: 0 var(--space-05);
   }
   footer {
-    padding: 28px 16px;
+    padding: var(--space-06) 16px;
     flex-direction: column;
     gap: 8px;
   }
@@ -1041,7 +1034,7 @@ legend {
     padding: 12px;
   }
   .admin-shell {
-    padding: 32px 16px 56px;
+    padding: 32px 16px var(--space-09);
   }
   .admin-heading {
     display: block;
@@ -1060,7 +1053,7 @@ legend {
     width: 100%;
   }
   .record {
-    padding: 20px 0;
+    padding: var(--space-05) 0;
     flex-direction: column;
     gap: 16px;
   }
@@ -1102,10 +1095,10 @@ legend {
   overflow-x: clip;
 }
 .page-stage[data-motion="forward"] {
-  animation: page-enter-forward 320ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: page-enter-forward var(--duration-slow) cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 .page-stage[data-motion="back"] {
-  animation: page-enter-back 320ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: page-enter-back var(--duration-slow) cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 @keyframes page-enter-forward {
   from {
@@ -1135,7 +1128,7 @@ legend {
 }
 html[data-page-direction]::view-transition-old(root),
 html[data-page-direction]::view-transition-new(root) {
-  animation-duration: 320ms;
+  animation-duration: var(--duration-slow);
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   animation-fill-mode: both;
   mix-blend-mode: normal;
