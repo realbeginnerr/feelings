@@ -88,25 +88,47 @@ describe("senses guide", () => {
   });
 });
 
+// 시작을 누르고 안내 음성이 끝난 상태로 만든다.
+const startCounting = () => {
+  fireEvent.click(screen.getByRole("button", { name: "시작" }));
+  act(() => speak.mock.calls.at(-1)![0].onend());
+};
+const intro =
+  "눈을 감고 호흡에 집중합니다. 4초 동안 숨을 들이마시고, 6초 동안 내쉽니다.";
+
 describe("breathing home", () => {
-  it("guides 4 seconds in and 6 seconds out by voice without quote data", async () => {
+  it("explains first, then counts each second aloud", async () => {
     render(<App />);
     expect(document.title).toBe("Step1");
     expect(spoken()).toEqual([]);
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
-    expect(spoken()).toEqual(["들이쉬세요"]);
-    await tick(3);
-    expect(spoken()).toHaveLength(1);
-    await tick(1);
-    expect(spoken()).toEqual(["들이쉬세요", "내쉬세요"]);
-    await tick(6);
-    expect(spoken().at(-1)).toBe("들이쉬세요");
-    screen.getByText("1초");
+    expect(spoken()).toEqual([intro]);
+    await tick(5);
+    expect(spoken()).toEqual([intro]);
+    act(() => speak.mock.calls[0][0].onend());
+    await tick(10);
+    expect(spoken().slice(1).join(" ")).toBe(
+      "들이마시고 둘 셋 넷 내쉬고 둘 셋 넷 다섯 여섯 들이마시고",
+    );
     screen.getByText("2/12번째");
+  });
+  it("starts counting even if the intro never reports its end", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    await tick(12);
+    expect(spoken().at(-1)).toBe("들이마시고");
+  });
+  it("ignores the end of an intro that was stopped", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    act(() => speak.mock.calls[0][0].onend());
+    expect(spoken()).toEqual([intro, intro]);
   });
   it("counts up inside the circle, restarting at each phase", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    startCounting();
     const counts = [];
     for (let i = 0; i < 11; i++) {
       counts.push(document.querySelector(".breathing-number")!.textContent);
@@ -118,14 +140,15 @@ describe("breathing home", () => {
   });
   it("finishes after twelve breaths", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    startCounting();
     await tick(120);
     screen.getByRole("button", { name: "한 번 더" });
-    expect(spoken().filter((text) => text === "내쉬세요")).toHaveLength(12);
+    expect(spoken().filter((text) => text === "내쉬고")).toHaveLength(12);
+    expect(spoken().at(-1)).toBe("잘하셨어요. 천천히 눈을 뜨세요.");
   });
   it("pauses, mutes and stops", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    startCounting();
     await tick(2);
     fireEvent.click(screen.getByRole("button", { name: "일시정지" }));
     await tick(10);
@@ -133,7 +156,7 @@ describe("breathing home", () => {
     fireEvent.click(screen.getByRole("button", { name: "계속" }));
     screen.getByText("3초");
     await tick(2);
-    expect(spoken()).toEqual(["들이쉬세요"]);
+    expect(spoken()).toEqual([intro, "들이마시고", "둘", "셋"]);
     fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
     screen.getByRole("button", { name: "시작" });
   });
