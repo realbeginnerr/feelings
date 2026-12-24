@@ -126,9 +126,7 @@ export function TapGuide({
       <p className="guide-phase" role="status">
         {finished
           ? t("잘하셨어요", "Well done")
-          : active && paused
-            ? t("잠시 멈췄어요", "Paused")
-            : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
+          : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
       <p className="guide-count">
         {finished
