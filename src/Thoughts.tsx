@@ -67,8 +67,8 @@ export function Thoughts({
       onNext={onNext}
       title={t("Step3. 사실 vs. 상상 구분하기", "Step3. Fact vs. imagination")}
       intro={t(
-        "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
-        "You may say it aloud or in your head.",
+        "편향된 생각의 균형을 잡아주는 연습이에요.",
+        "A practice that balances one-sided thoughts.",
       )}
       total={t("질문 5개", "5 questions")}
       steps={thoughtSteps.map((item) => ({
