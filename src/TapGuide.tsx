@@ -1,4 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 import { useText, type Language } from "./language";
 import { CalmFace } from "./CalmFace";
 import { ScriptViewer } from "./ScriptViewer";
@@ -79,6 +85,27 @@ export function TapGuide({
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
   useEffect(() => stopSpeaking, []);
+  // 휴대폰에서는 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 단계로 간다. 시작 전과 마친 화면은 버튼만 쓴다.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  function swipeStart(e: TouchEvent) {
+    // 두 손가락(확대)과 스크립트 팝업 안에서 민 것은 세지 않는다.
+    const inDialog = (e.target as HTMLElement).closest(".modal-backdrop");
+    touch.current =
+      e.touches.length === 1 && !inDialog
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+  }
+  function swipeEnd(e: TouchEvent) {
+    const from = touch.current;
+    touch.current = null;
+    if (!from || !active) return;
+    const dx = e.changedTouches[0].clientX - from.x,
+      dy = e.changedTouches[0].clientY - from.y;
+    // 위아래로 화면을 내리다 비스듬히 민 것은 넘기지 않는다.
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) go(index + 1);
+    else if (index > 0) go(index - 1);
+  }
   // 첫 단계에서도 자리를 지켜, 버튼 위치가 단계마다 바뀌지 않게 한다.
   const back = (
     <button
@@ -91,7 +118,7 @@ export function TapGuide({
     </button>
   );
   return (
-    <main className="guide">
+    <main className="guide" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
       <h1>{title}</h1>
       <p className="guide-intro">{intro}</p>
       <div className="breathing-stage">

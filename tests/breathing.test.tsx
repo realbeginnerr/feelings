@@ -117,6 +117,29 @@ describe("senses guide", () => {
     startOver();
     screen.getByRole("button", { name: "시작" });
   });
+  it("moves between steps with a sideways swipe", () => {
+    location.hash = "#/senses";
+    render(<App />);
+    const swipe = (dx: number, dy = 0) => {
+      const main = screen.getByRole("main");
+      fireEvent.touchStart(main, { touches: [{ clientX: 200, clientY: 300 }] });
+      fireEvent.touchEnd(main, {
+        changedTouches: [{ clientX: 200 + dx, clientY: 300 + dy }],
+      });
+    };
+    // 시작 전에는 밀어도 시작하지 않는다.
+    swipe(-100);
+    screen.getByRole("button", { name: "시작" });
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    swipe(-100);
+    screen.getByText("두 번째 감각");
+    swipe(-100, 120);
+    swipe(-20);
+    screen.getByText("두 번째 감각");
+    swipe(100);
+    swipe(100);
+    screen.getByText("첫 번째 감각");
+  });
   it("stays silent when muted", () => {
     location.hash = "#/senses";
     render(<App />);
