@@ -65,7 +65,7 @@ export function Thoughts({
       id="cbt"
       language={language}
       onNext={onNext}
-      title={t("사실 vs. 상상 구분하기", "Fact vs. imagination")}
+      title={t("Step3. 사실 vs. 상상 구분하기", "Step3. Fact vs. imagination")}
       intro={t(
         "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
         "You may say it aloud or in your head.",

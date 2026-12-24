@@ -95,7 +95,7 @@ export function Breathing({
   }
   return (
     <main className="guide">
-      <h1>{t("호흡에 집중하기", "Focus on your breath")}</h1>
+      <h1>{t("Step1. 호흡에 집중하기", "Step1. Focus on your breath")}</h1>
       <p className="guide-intro">
         {t(
           "4초 동안 들이쉬고 6초 동안 내쉬어요. 숨을 참지 않아요.",
