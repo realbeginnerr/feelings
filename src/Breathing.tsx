@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
+import { CalmFace } from "./CalmFace";
 import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
@@ -120,6 +121,7 @@ export function Breathing({
           style={{ transitionDuration: `${inhaling ? INHALE : EXHALE}s` }}
           aria-hidden="true"
         />
+        {status === "idle" && <CalmFace />}
         {/* 원이 커지고 작아져도 숫자 크기는 그대로다. */}
         {active && (
           <span className="breathing-number">

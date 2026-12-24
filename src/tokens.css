@@ -60,6 +60,9 @@
   --confetti-yellow: #f2b705;
   --confetti-pink: #e8528a;
   --confetti-blue: #3b82d6;
+  /* 시작 전 웃는 얼굴 일러스트 전용 */
+  --face-yellow: #ffd45e;
+  --face-pink: #ff8fa3;
   /* 푸터처럼 어두운 면 */
   --background-inverse: var(--neutral-100);
   --text-inverse: var(--neutral-0);

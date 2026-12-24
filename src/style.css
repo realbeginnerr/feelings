@@ -360,6 +360,26 @@ header nav.header-menu {
   color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
+/* 시작 전의 작아진 원(120px) 안에 들어가는 웃는 얼굴. */
+.calm-face {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--space-12);
+  height: var(--space-12);
+}
+.calm-face-skin {
+  fill: var(--face-yellow);
+}
+.calm-face-cheek {
+  fill: var(--face-pink);
+}
+.calm-face-line {
+  fill: none;
+  stroke: var(--neutral-100);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
 .breathing-circle {
   width: 200px;
   height: 200px;

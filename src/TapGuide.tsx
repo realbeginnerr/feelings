@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
+import { CalmFace } from "./CalmFace";
 import { ScriptViewer } from "./ScriptViewer";
 import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
@@ -113,6 +114,7 @@ export function TapGuide({
       <p className="guide-intro">{intro}</p>
       <div className="breathing-stage">
         <div className="breathing-circle" data-phase="out" aria-hidden="true" />
+        {index === -1 && <CalmFace />}
         {step?.circle && (
           <span className="breathing-number">{step.circle}</span>
         )}
