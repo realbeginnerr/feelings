@@ -360,13 +360,17 @@ header nav.header-menu {
   color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
-/* 시작 전의 작아진 원(120px) 안에 들어가는 웃는 얼굴. */
+/* 시작 전의 작아진 원(120px) 안에 들어가는 웃는 얼굴. 원은 그림의 노란 배경색을 쓴다. */
+.breathing-circle:has(~ .calm-face) {
+  background: var(--face-background);
+  border-color: transparent;
+}
 .calm-face {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: var(--space-12);
-  height: var(--space-12);
+  width: var(--space-11);
+  height: var(--space-11);
 }
 .calm-face-skin {
   fill: var(--face-yellow);
