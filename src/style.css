@@ -479,9 +479,9 @@ header nav.header-menu {
   gap: 8px;
 }
 /* 그만하기는 화면 맨 아래의 글자 버튼이다. */
-/* 진행 중에 주 버튼 아래 12px에 둔다(버튼 묶음의 아래 여백 16px에서 4px를 당긴다). */
+/* 진행 중에 주 버튼 아래 24px에 둔다. */
 .guide-keep {
-  margin: calc(-1 * var(--space-02)) 0 0;
+  margin: var(--space-06) 0 0;
   color: var(--body);
   font-size: 14px;
   word-break: keep-all;
