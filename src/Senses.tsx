@@ -49,7 +49,7 @@ function emphasize(text: string, mark: string) {
   return (
     <>
       {before}
-      <strong className="sense-mark">{mark}</strong>
+      <strong className="sense-mark">“{mark}”</strong>
       {after}
     </>
   );
