@@ -53,7 +53,7 @@ export function TapGuide({
   total: string;
   steps: Step[];
   // result는 끝난 화면에 보여 주는 '방금 한 일' 한 줄이다.
-  done: { speech: string; result: string; nextLabel?: string };
+  done: { speech: string; result: string; nextLabel: string };
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.

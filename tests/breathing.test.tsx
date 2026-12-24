@@ -182,7 +182,8 @@ describe("breathing home", () => {
       "잘하셨어요. 약 2분 동안 12번 호흡했어요. 천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     );
     screen.getByText(/조금 나아지셨나요/);
-    fireEvent.click(screen.getByRole("button", { name: "다음 단계로" }));
+    // 메뉴에도 같은 이름이 있어 완료 화면의 버튼을 고른다.
+    fireEvent.click(screen.getByRole("button", { name: "Step2" }));
     expect(location.hash).toBe("#/senses");
   });
   it("pauses, mutes and stops", async () => {

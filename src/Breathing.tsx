@@ -159,7 +159,7 @@ export function Breathing({
           </button>
         )}
         {status === "done" && (
-          <DoneActions onRepeat={start} onNext={onNext} />
+          <DoneActions onRepeat={start} onNext={onNext} nextLabel="Step2" />
         )}
         {status === "running" && (
           <button className="primary" onClick={pause}>

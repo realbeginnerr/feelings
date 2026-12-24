@@ -9,7 +9,7 @@ export function DoneActions({
 }: {
   onRepeat: () => void;
   onNext: () => void;
-  nextLabel?: string;
+  nextLabel: string;
 }) {
   const t = useText();
   return (
@@ -19,7 +19,7 @@ export function DoneActions({
         {t("한 번 더", "Once more")}
       </button>
       <button className="primary" onClick={onNext}>
-        {nextLabel ?? t("다음 단계로", "Next step")}
+        {nextLabel}
       </button>
     </>
   );
