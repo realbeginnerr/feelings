@@ -289,8 +289,8 @@ header nav.header-menu {
 .toggletip {
   position: absolute;
   right: 0;
-  /* 소리 버튼 아래에 둔다. 화살표(6px) 끝이 버튼에서 4px 떨어진다. */
-  top: calc(var(--control-height-md) + var(--space-02) + 6px);
+  /* 소리 버튼 아래에 둔다. 화살표(6px) 끝이 버튼에서 8px 떨어진다. */
+  top: calc(var(--control-height-md) + var(--space-03) + 6px);
   z-index: 1;
   display: flex;
   align-items: center;
