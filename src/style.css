@@ -267,6 +267,11 @@ header nav.header-menu {
   width: calc(var(--space-05) + var(--space-02));
   height: calc(var(--space-05) + var(--space-02));
 }
+/* 스크립트 그림은 칸을 더 꽉 채워 커 보여서 조금 작게 둔다. */
+.script-toggle svg:is(svg) {
+  width: calc(var(--space-05) + var(--space-01));
+  height: calc(var(--space-05) + var(--space-01));
+}
 /* 소리·스크립트 버튼은 오른쪽에 둔다. */
 .sound-toggle,
 .script-toggle {
