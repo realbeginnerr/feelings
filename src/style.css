@@ -219,11 +219,20 @@ header nav.header-menu {
   width: 100%;
   max-width: 480px;
   margin: 0 auto auto;
-  padding: 0 var(--space-05) var(--space-07);
+  padding: 0 var(--space-05) var(--space-09);
 }
 .page-stage > .guide:has(+ .return-note) {
   margin-bottom: 0;
-  padding-bottom: var(--space-05);
+  padding-block: var(--space-09) var(--space-05);
+}
+/* 본문 영역(제목~안내 상자) 위아래의 최소 여백. 화면이 길면 남는 높이가 더해진다. */
+@media (min-width: 768px) {
+  .page-stage > .guide:has(+ .return-note) {
+    padding-top: var(--space-10);
+  }
+  .page-stage > .guide + .return-note {
+    padding-bottom: var(--space-10);
+  }
 }
 /* 처음으로 버튼이 없을 때는 빈 자리를 남기지 않는다. */
 .page-stage > .guide:has(+ .return-note) > .guide-stop:empty {
