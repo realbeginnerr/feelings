@@ -68,7 +68,7 @@
   /* 푸터는 바탕보다 살짝만 어둡게 */
   --background-footer: #f5f3e6;
   /* Step1~3 가운데 동그라미 */
-  --circle-background: #eaf7f5;
+  --circle-background: #f5fbfa;
   /* 안내 말풍선처럼 색이 채워진 면 */
   --background-inverse: var(--brand-70);
   --text-inverse: var(--neutral-0);
