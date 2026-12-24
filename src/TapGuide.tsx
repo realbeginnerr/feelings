@@ -4,7 +4,6 @@ import { CalmFace } from "./CalmFace";
 import { ScriptViewer } from "./ScriptViewer";
 import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
-import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
 import { ProgressBar } from "./ProgressBar";
 import { KeepNote } from "./KeepNote";
@@ -205,7 +204,6 @@ export function TapGuide({
             {t("처음으로", "Start over")}
           </button>
         )}
-        <InstallButton />
       </div>
     </main>
   );

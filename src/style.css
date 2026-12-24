@@ -1066,8 +1066,9 @@ label > select {
   justify-content: center;
 }
 .modal {
-  /* 가운데 정렬 화면 안에서 열어도 팝업 글은 왼쪽 정렬이다. */
+  /* 가운데 정렬 화면이나 푸터에서 열어도 팝업 글은 왼쪽 정렬의 본문 색이다. */
   text-align: left;
+  color: var(--foreground);
   background: var(--soft);
   border: 1px solid var(--border-soft);
   padding: 0 var(--space-05) var(--space-05);

@@ -3,7 +3,6 @@ import { useText, type Language } from "./language";
 import { CalmFace } from "./CalmFace";
 import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
-import { InstallButton } from "./InstallButton";
 import { ProgressBar } from "./ProgressBar";
 import { KeepNote } from "./KeepNote";
 import { readProgress, useSaveProgress } from "./progress";
@@ -212,7 +211,6 @@ export function Breathing({
             {t("처음으로", "Start over")}
           </button>
         )}
-        <InstallButton />
       </div>
     </main>
   );

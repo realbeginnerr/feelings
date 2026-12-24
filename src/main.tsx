@@ -29,6 +29,7 @@ import { useNavigation, menuOf, routeHash } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { ModalHead } from "./ModalHead";
 import { Breathing } from "./Breathing";
+import { InstallButton } from "./InstallButton";
 import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
 import { About } from "./About";
@@ -356,6 +357,7 @@ export function App() {
             "Need help? Call 1577-0199 (24h, Korea)",
           )}
         </a>
+        <InstallButton />
       </footer>
     </LanguageContext.Provider>
   );
