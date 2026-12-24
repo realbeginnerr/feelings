@@ -68,7 +68,7 @@
   --circle-background: #fdf4d5;
   --circle-text: #a3543e;
   /* 푸터처럼 어두운 면 */
-  --background-inverse: var(--neutral-100);
+  --background-inverse: var(--brand-90);
   --text-inverse: var(--neutral-0);
   --text-inverse-secondary: var(--brand-30);
 }

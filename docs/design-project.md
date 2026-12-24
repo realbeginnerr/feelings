@@ -9,7 +9,7 @@
 ## 색
 
 - `[확정]` 브랜드(포인트) 컬러는 `#576E5C` 계열이다. 지정 색을 `brand-70`에 그대로 쓴다(흰 글자 대비 5.5:1).
-- `[확정]` 푸터는 같은 색 계열의 어두운 색을 쓴다(`background-inverse`, 글자는 `text-inverse`·`text-inverse-secondary`).
+- `[확정]` 푸터는 브랜드 계열의 가장 진한 색 `brand-90`(`#1E3323`)을 쓴다(`background-inverse`, 안내 말풍선도 같은 색, 글자는 `text-inverse`·`text-inverse-secondary`).
 - `[확정]` 색은 토큰으로만 쓴다. 값은 `src/tokens.css`에 있고, 단계와 역할 이름은 `../../.claude/references/color-system.md`를 따른다. 오류 표시 색은 아직 옮기지 않았다.
 
 ## 컴포넌트
