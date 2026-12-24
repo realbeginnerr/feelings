@@ -6,7 +6,6 @@ import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { speak, stopSpeaking } from "./speech";
 import { ProgressBar } from "./ProgressBar";
-import { KeepNote } from "./KeepNote";
 import { readProgress, useSaveProgress } from "./progress";
 
 export type Step = {
@@ -197,7 +196,6 @@ export function TapGuide({
           </button>
         )}
       </div>
-      {active && <KeepNote />}
       <div className="guide-stop">
         {active && (
           <button className="text-button" onClick={stop}>

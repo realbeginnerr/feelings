@@ -513,13 +513,6 @@ header nav.header-menu {
   gap: 8px;
 }
 /* 처음으로는 화면 맨 아래의 글자 버튼이다. */
-/* 진행 중에 주 버튼 아래 24px에 둔다. */
-.guide-keep {
-  margin: var(--space-06) 0 0;
-  color: var(--body);
-  font-size: 14px;
-  word-break: keep-all;
-}
 .guide-stop {
   min-height: var(--control-height-lg);
   margin-top: 16px;

@@ -4,7 +4,6 @@ import { CalmFace } from "./CalmFace";
 import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { ProgressBar } from "./ProgressBar";
-import { KeepNote } from "./KeepNote";
 import { readProgress, useSaveProgress } from "./progress";
 import { speak, stopSpeaking } from "./speech";
 
@@ -203,7 +202,6 @@ export function Breathing({
           </button>
         )}
       </div>
-      {active && <KeepNote steps={false} />}
       {/* 주 버튼에 시선이 가도록 맨 아래의 글자 버튼으로 둔다. 자리는 늘 잡아 화면이 움직이지 않게 한다. */}
       <div className="guide-stop">
         {active && (
