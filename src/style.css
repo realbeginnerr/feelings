@@ -801,7 +801,7 @@ footer {
   line-height: 18px;
 }
 .return-note .stop-button {
-  margin: var(--space-04) 0 0;
+  margin: var(--space-05) 0 0;
 }
 footer a {
   /* 손가락으로 누르기 쉬운 높이를 준다. */
