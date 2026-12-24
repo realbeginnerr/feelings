@@ -69,7 +69,8 @@
   --circle-background: #fdf4d5;
   --circle-text: #a3543e;
   /* 푸터처럼 어두운 면 */
-  --background-inverse: var(--brand-90);
+  --background-inverse: var(--brand-70);
   --text-inverse: var(--neutral-0);
-  --text-inverse-secondary: var(--brand-30);
+  /* 브랜드 색 바탕에서는 연한 초록 글자가 읽히지 않아 흰색을 쓴다. */
+  --text-inverse-secondary: var(--neutral-0);
 }
