@@ -65,7 +65,7 @@
   --face-pink: #ff8fa3;
   /* Step1~3 가운데 동그라미 */
   --circle-background: #fdf4d5;
-  --circle-text: #763d2d;
+  --circle-text: #a3543e;
   /* 푸터처럼 어두운 면 */
   --background-inverse: var(--neutral-100);
   --text-inverse: var(--neutral-0);
