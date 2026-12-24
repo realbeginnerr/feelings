@@ -478,22 +478,6 @@ header nav.header-menu {
   align-items: center;
   gap: 8px;
 }
-/* Carbon ghost: 테두리와 면이 없고, 올리면 옅은 면이 생긴다. */
-.ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-03);
-  min-height: var(--control-height-lg);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--primary);
-  white-space: nowrap;
-}
-.ghost:hover:not(:disabled),
-.ghost:active:not(:disabled) {
-  background: var(--background-hover);
-}
 /* 그만하기는 화면 맨 아래의 글자 버튼이다. */
 /* 진행 중에 주 버튼 아래 12px에 둔다(버튼 묶음의 아래 여백 16px에서 4px를 당긴다). */
 .guide-keep {

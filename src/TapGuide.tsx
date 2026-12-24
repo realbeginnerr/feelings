@@ -162,7 +162,7 @@ export function TapGuide({
         {active ? (
           <>
             {back}
-            <button className="ghost" onClick={togglePause}>
+            <button className="stop-button" onClick={togglePause}>
               <svg
                 width="20"
                 height="20"
