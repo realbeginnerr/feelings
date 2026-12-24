@@ -118,7 +118,7 @@ export function TapGuide({
       <p className="guide-count">
         {finished
           ? t(
-              "조금 나아지셨나요?\n아직이면 한 번 더 해도 괜찮아요.",
+              "조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.",
               "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
             )
           : (step?.count ?? total)}
