@@ -7,7 +7,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--body);
-  font-size: 14px;
+  font-size: var(--text-sm);
   padding: var(--space-02) var(--space-04);
   font-weight: 400;
 }

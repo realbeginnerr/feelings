@@ -41,6 +41,11 @@
   --control-height-lg: 48px;
   /* 주 버튼 최소 너비 */
   --button-min-width: 256px;
+  /* 글자 크기. 16px과 28px은 style.css의 --subtitle-size, --title-size를 쓴다. */
+  --text-sm: 14px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
   --duration-slow: 0.24s;
 
   --interactive: var(--brand-70);

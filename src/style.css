@@ -26,7 +26,7 @@
   /* 화면 제목 크기. Step1~3과 기타가 같이 쓴다. */
   --title-size: 28px;
   --subtitle-size: 16px;
-  --title-gap: 8px;
+  --title-gap: var(--space-03);
   /* 네비게이션 바와 그 아래 상단바가 같이 쓰는 높이. */
   --header-height: 64px;
   --card-padding-y: 120px;
@@ -83,7 +83,7 @@ body {
 }
 /* 위아래 여백을 같게 해 눈에 보이는 중앙을 맞춘다. */
 .page-stage .guide {
-  padding-block: 32px;
+  padding-block: var(--space-07);
 }
 .page-stage .guide > :last-child {
   margin-bottom: 0;
@@ -161,12 +161,12 @@ p {
 }
 header {
   grid-template-rows: minmax(var(--header-height), auto) auto;
-  padding: 0 32px;
+  padding: 0 var(--space-07);
   border-bottom: 1px solid var(--border-soft);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  column-gap: 24px;
+  column-gap: var(--space-06);
   background: var(--background);
   position: sticky;
   top: 0;
@@ -179,16 +179,16 @@ header nav.header-menu {
   display: grid;
   grid-template-columns: repeat(5, 96px);
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-03);
 }
 .header-menu a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--control-height-lg);
   border-bottom: 2px solid transparent;
   color: var(--primary);
-  font-size: 16px;
+  font-size: var(--subtitle-size);
   text-decoration: none;
 }
 .header-menu a[aria-current="page"] {
@@ -198,7 +198,7 @@ header nav.header-menu {
 .guide {
   max-width: 480px;
   margin: 0 auto;
-  padding: 32px 16px var(--space-09);
+  padding: var(--space-07) var(--space-05) var(--space-09);
   text-align: center;
   word-break: keep-all;
 }
@@ -303,7 +303,7 @@ header nav.header-menu {
   padding: var(--space-02) var(--space-02) var(--space-02) var(--space-05);
   background: color-mix(in srgb, var(--brand-80) 80%, transparent);
   color: var(--text-inverse);
-  font-size: 14px;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 .toggletip::after {
@@ -532,8 +532,8 @@ html:has(.script-dialog[open]) {
 }
 .guide-phase {
   /* 감각 질문이 한 줄에 들어가 버튼 위치가 단계마다 바뀌지 않는 크기다. */
-  font-size: 24px;
-  margin-bottom: 4px;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-02);
   /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
   text-wrap: balance;
 }
@@ -625,26 +625,26 @@ html:has(.script-dialog[open]) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin: 24px 0 16px;
+  gap: var(--space-04);
+  margin: var(--space-06) 0 var(--space-05);
 }
 .guide-actions .primary {
   min-height: var(--control-height-lg);
-  gap: 8px;
+  gap: var(--space-03);
 }
 .stop-button {
-  padding: 0 12px;
+  padding: 0 var(--space-04);
   white-space: nowrap;
 }
 .stop-button:has(svg) {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-03);
 }
 /* 처음으로는 화면 맨 아래의 글자 버튼이다. */
 .guide-stop {
   min-height: var(--control-height-lg);
-  margin-top: 16px;
+  margin-top: var(--space-05);
   text-align: center;
 }
 /* 뒤로·앞으로는 남는 폭을 똑같이 나눠 가진다(fill). */
@@ -653,7 +653,7 @@ html:has(.script-dialog[open]) {
   flex: 1 1 0;
   justify-content: center;
   /* 좌우 여백이 다르면 폭이 어긋난다. */
-  padding-inline: 12px;
+  padding-inline: var(--space-04);
 }
 .guide-actions :is(.stop-button, .ghost) + .primary {
   flex: 1;
@@ -663,7 +663,7 @@ html:has(.script-dialog[open]) {
   grid-row: 1;
   grid-column: 1;
   justify-self: start;
-  font-size: 20px;
+  font-size: var(--text-xl);
   font-weight: 600;
   text-decoration: none;
   display: flex;
@@ -676,12 +676,12 @@ html:has(.script-dialog[open]) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
+  gap: var(--space-05);
   min-width: 0;
 }
 header nav {
   display: flex;
-  gap: 16px;
+  gap: var(--space-05);
   flex-shrink: 0;
 }
 .site-search {
@@ -727,8 +727,8 @@ header nav {
   border: 0;
   background: none;
   color: var(--body);
-  font-size: 14px;
-  padding: 8px 0;
+  font-size: var(--text-sm);
+  padding: var(--space-03) 0;
   position: relative;
 }
 .nav.active {
@@ -875,27 +875,27 @@ main {
   background: none;
   color: var(--primary);
   padding: var(--space-03) var(--space-05);
-  font-size: 14px;
+  font-size: var(--text-sm);
   text-decoration: none;
-  min-height: 40px;
+  min-height: var(--control-height-md);
 }
 /* Carbon ghost: 글자 버튼. */
 footer {
-  padding: 32px;
+  padding: var(--space-07);
   background: var(--background-footer);
   color: var(--primary);
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--space-03);
+  font-size: var(--text-sm);
 }
 /* 홈 화면에 추가: Carbon md 버튼(40px·14px). 앞 글자와는 20px 떨어진다. */
 :is(footer, .return-note) .stop-button {
   min-height: var(--control-height-md);
   margin-left: var(--space-04);
   padding: 0 var(--space-05);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 18px;
 }
 .return-note .stop-button {
@@ -1372,12 +1372,12 @@ legend {
 }
 @media (max-width: 767px) {
   header {
-    padding: 0 16px;
+    padding: 0 var(--space-05);
     row-gap: 0;
-    column-gap: 8px;
+    column-gap: var(--space-03);
   }
   .brand {
-    font-size: 18px;
+    font-size: var(--text-lg);
   }
   /* 모바일 상단에는 Step과 더보기 버튼만 둔다. 나머지는 더보기 드롭다운에 있다. */
   header {
@@ -1522,9 +1522,9 @@ legend {
     padding: 0 var(--space-05);
   }
   footer {
-    padding: var(--space-06) 16px;
+    padding: var(--space-06) var(--space-05);
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-03);
   }
   /* 세로로 쌓이는 휴대폰에서는 가운데에 둔다. */
   footer .stop-button {
