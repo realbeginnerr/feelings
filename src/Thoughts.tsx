@@ -85,7 +85,7 @@ export function Thoughts({
         // 화면에만 있는 문장 없이, 방금 한 일도 읽는다.
         speech: `${result} ${done}`,
         result,
-        nextLabel: t("문장 보러 가기", "See quotes"),
+        nextLabel: t("응원 문구 보러 가기", "See words of support"),
       }}
     />
   );

@@ -46,7 +46,8 @@
   --interactive-active: var(--brand-80);
   --layer-selected: var(--brand-10);
   /* Carbon 상태: 올림·누름·비활성·포커스 */
-  --layer-hover: var(--neutral-20);
+  /* Carbon은 회색을 쓰지만 크림 바탕에서 탁해 보여 가장 연한 브랜드 색을 쓴다. */
+  --layer-hover: var(--brand-10);
   --background-hover: color-mix(in srgb, var(--neutral-60) 12%, transparent);
   --background-active: color-mix(in srgb, var(--neutral-60) 50%, transparent);
   --text-disabled: var(--neutral-50);

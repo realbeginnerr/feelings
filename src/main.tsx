@@ -48,6 +48,8 @@ export function App() {
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  // Step3을 마치고 바로 응원 문구를 보러 가는 중인지.
+  const [cheer, setCheer] = useState(false);
   const admin = !!user && user.email === ADMIN_EMAIL && user.emailVerified;
   const menu = menuOf(route),
     // 호흡·감각·CBT는 문장 데이터를 기다리지 않고 바로 연다.
@@ -276,7 +278,10 @@ export function App() {
           {menu === "cbt" && (
             <Thoughts
               language={language}
-              onNext={() => navigate({ page: "sentences" })}
+              onNext={() => {
+                setCheer(true);
+                navigate({ page: "sentences" });
+              }}
             />
           )}
           {menu === "about" && (
@@ -297,6 +302,8 @@ export function App() {
                   language={language}
                   route={route}
                   navigate={navigate}
+                  cheer={cheer}
+                  onCheered={() => setCheer(false)}
                 />
               </div>
               {route.page === "admin" && (

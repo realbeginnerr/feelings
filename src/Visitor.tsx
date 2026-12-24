@@ -15,6 +15,8 @@ type Props = {
   language: Language;
   route: Route;
   navigate: (route: Route, prepare?: () => void) => void;
+  cheer?: boolean;
+  onCheered?: () => void;
 };
 type Session = {
   ids: string[];
@@ -24,7 +26,15 @@ type Session = {
   round: number;
 };
 const pageSize = 20;
-export function Visitor({ quotes, tags, language, route, navigate }: Props) {
+export function Visitor({
+  quotes,
+  tags,
+  language,
+  route,
+  navigate,
+  cheer,
+  onCheered,
+}: Props) {
   const t = useText(),
     [selected, setSelected] = useState<string[]>([]),
     [session, setSession] = useState<Session | null>(null),
@@ -126,6 +136,13 @@ export function Visitor({ quotes, tags, language, route, navigate }: Props) {
         ),
       );
   }
+  // Step3에서 넘어오면 '불안, 두려움' 카드를 고른 것과 같이 바로 문장을 연다.
+  useEffect(() => {
+    if (!cheer) return;
+    onCheered?.();
+    // 화면 전환은 렌더가 끝난 뒤에 해야 한다.
+    queueMicrotask(() => begin(["category-anxiety"]));
+  }, [cheer]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 4000);
