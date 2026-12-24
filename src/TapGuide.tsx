@@ -47,7 +47,7 @@ export function TapGuide({
   intro: string;
   total: string;
   steps: Step[];
-  done: { speech: string };
+  done: { speech: string; nextLabel?: string };
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
@@ -117,7 +117,10 @@ export function TapGuide({
       )}
       <p className="guide-count">
         {finished
-          ? t("좀 괜찮아지셨나요?", "Are you feeling a bit better?")
+          ? t(
+              "조금 나아지셨나요?\n아직이면 한 번 더 해도 괜찮아요.",
+              "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
+            )
           : (step?.count ?? total)}
       </p>
       <div className="guide-actions">
@@ -131,7 +134,11 @@ export function TapGuide({
             </button>
           </>
         ) : finished ? (
-          <DoneActions onRepeat={() => go(0)} onNext={onNext} />
+          <DoneActions
+            onRepeat={() => go(0)}
+            onNext={onNext}
+            nextLabel={done.nextLabel}
+          />
         ) : (
           <button className="primary" onClick={() => go(0)}>
             {t("시작", "Start")}

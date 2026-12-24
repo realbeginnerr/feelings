@@ -70,8 +70,8 @@ export function Senses({
       }))}
       done={{
         speech: t(
-          "잘하셨어요. 좀 괜찮아지셨나요?",
-          "Well done. Are you feeling a bit better?",
+          "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 괜찮아요.",
+          "Well done. Are you feeling a little better? If not yet, it is fine to do it once more.",
         ),
       }}
     />

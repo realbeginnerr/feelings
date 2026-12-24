@@ -93,7 +93,7 @@ describe("senses guide", () => {
       "지금 몸에 닿아 있는 감촉 3개를 말해 보세요. 그 온도와 질감을 자세히 묘사해 주세요.",
       "지금 맡을 수 있는 냄새나 향 1개를 말해 보세요. 그 냄새가 어떤 느낌인지 자세히 묘사해 주세요. 만약 아무런 냄새가 없다면 예전에 맡았던 냄새나 향을 떠올려 말해 보세요.",
       "지금 맛을 느낄 수 있는 것 1개를 말해 보세요. 그 맛이 어떤지 자세히 묘사해 주세요. 만약 맛볼 것이 없다면 예전에 맛봤던 맛을 떠올려 말해 보세요.",
-      "잘하셨어요. 좀 괜찮아지셨나요?",
+      "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 괜찮아요.",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
     fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
@@ -169,10 +169,10 @@ describe("breathing home", () => {
     screen.getByRole("button", { name: "한 번 더" });
     expect(spoken().filter((text) => text === "내쉬고")).toHaveLength(12);
     expect(spoken().at(-1)).toBe(
-      "잘하셨어요. 천천히 눈을 뜨세요. 좀 괜찮아지셨나요?",
+      "잘하셨어요. 천천히 눈을 뜨세요. 조금 나아지셨나요? 아직이면 한 번 더 해도 괜찮아요.",
     );
-    screen.getByText("좀 괜찮아지셨나요?");
-    fireEvent.click(screen.getByRole("button", { name: "다음 단계" }));
+    screen.getByText(/조금 나아지셨나요/);
+    fireEvent.click(screen.getByRole("button", { name: "다음 단계로" }));
     expect(location.hash).toBe("#/senses");
   });
   it("pauses, mutes and stops", async () => {

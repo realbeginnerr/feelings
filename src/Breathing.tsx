@@ -55,8 +55,8 @@ export function Breathing({
         setStatus("done");
         say(
           t(
-            "잘하셨어요. 천천히 눈을 뜨세요. 좀 괜찮아지셨나요?",
-            "Well done. Slowly open your eyes. Are you feeling a bit better?",
+            "잘하셨어요. 천천히 눈을 뜨세요. 조금 나아지셨나요? 아직이면 한 번 더 해도 괜찮아요.",
+            "Well done. Slowly open your eyes. Are you feeling a little better? If not yet, it is fine to do it once more.",
           ),
         );
         return;
@@ -133,7 +133,10 @@ export function Breathing({
         {active
           ? t(`${round}/${ROUNDS}번째`, `Breath ${round} of ${ROUNDS}`)
           : status === "done"
-            ? t("좀 괜찮아지셨나요?", "Are you feeling a bit better?")
+            ? t(
+              "조금 나아지셨나요?\n아직이면 한 번 더 해도 괜찮아요.",
+              "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
+            )
             : t("약 2분", "About 2 minutes")}
       </p>
       <div className="guide-actions">

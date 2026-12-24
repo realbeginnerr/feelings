@@ -349,6 +349,8 @@ header nav.header-menu {
   word-break: keep-all;
 }
 .guide-count {
+  /* 완료 화면의 질문과 안내를 두 줄로 보여 준다. */
+  white-space: pre-line;
   color: var(--body);
   font-variant-numeric: tabular-nums;
 }

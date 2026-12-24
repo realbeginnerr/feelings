@@ -48,8 +48,8 @@ export const thoughtSteps = [
   },
 ];
 export const thoughtDone = {
-  ko: "그 감정이 조금 남아 있어도 괜찮아요. 다 없어지지 않아도, 일상 행동을 할 수 있어요. 준비되면 천천히 눈을 뜨셔도 좋아요. 좀 괜찮아지셨나요?",
-  en: "It is fine if some of the feeling stays. You can return to daily life without it all going away. When you are ready, you may slowly open your eyes. Are you feeling a bit better?",
+  ko: "그 감정이 조금 남아 있어도 괜찮아요. 다 없어지지 않아도, 일상 행동을 할 수 있어요. 준비되면 천천히 눈을 뜨셔도 좋아요. 조금 나아지셨나요? 아직이면 한 번 더 해도 괜찮아요.",
+  en: "It is fine if some of the feeling stays. You can return to daily life without it all going away. When you are ready, you may slowly open your eyes. Are you feeling a little better? If not yet, it is fine to do it once more.",
 };
 
 export function Thoughts({
@@ -85,7 +85,7 @@ export function Thoughts({
           speech,
         };
       })}
-      done={{ speech: done }}
+      done={{ speech: done, nextLabel: t("문장 보러 가기", "See quotes") }}
     />
   );
 }
