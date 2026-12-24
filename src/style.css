@@ -264,8 +264,8 @@ header nav.header-menu {
   color: var(--primary);
 }
 :is(.sound-toggle, .script-toggle) svg {
-  width: var(--space-05);
-  height: var(--space-05);
+  width: calc(var(--space-05) + var(--space-02));
+  height: calc(var(--space-05) + var(--space-02));
 }
 /* 소리·스크립트 버튼은 오른쪽에 둔다. */
 .sound-toggle,
