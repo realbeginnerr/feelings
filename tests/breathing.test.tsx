@@ -94,7 +94,7 @@ describe("senses guide", () => {
     for (let i = 0; i < 5; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()).toEqual([
-      "지금 눈에 보이는 것 3개를 말해 보세요. 그 생김새를 자세히 묘사해 주세요.",
+      "지금 눈에 보이는 것 3개를 말해 보세요.",
       "지금 들리는 소리 3개를 말해 보세요. 그 소리의 크기와 높낮이를 자세히 묘사해 주세요. 들리는 소리가 없다면 예전에 들었던 소리를 떠올려 말해 보세요.",
       "지금 몸에 닿아 있는 감촉 3개를 말해 보세요. 그 온도와 질감을 자세히 묘사해 주세요.",
       "지금 맡을 수 있는 냄새나 향 1개를 말해 보세요. 그 냄새가 어떤 느낌인지 자세히 묘사해 주세요. 만약 아무런 냄새가 없다면 예전에 맡았던 냄새나 향을 떠올려 말해 보세요.",
@@ -133,9 +133,7 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     fireEvent.click(back());
     screen.getByText("첫 번째 감각");
-    expect(spoken().at(-1)).toBe(
-      "지금 눈에 보이는 것 3개를 말해 보세요. 그 생김새를 자세히 묘사해 주세요.",
-    );
+    expect(spoken().at(-1)).toBe("지금 눈에 보이는 것 3개를 말해 보세요.");
   });
 });
 

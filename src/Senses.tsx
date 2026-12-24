@@ -7,8 +7,8 @@ export const senseSteps = [
     sense: ["시각", "Sight"],
     ko: "지금 눈에 보이는 것 3개를 말해 보세요.",
     en: "Name three things you can see right now.",
-    noteKo: "그 생김새를 자세히 묘사해 주세요.",
-    noteEn: "Describe how each one looks in detail.",
+    noteKo: "",
+    noteEn: "",
   },
   {
     sense: ["청각", "Hearing"],
@@ -68,7 +68,7 @@ export function Senses({
         progress: [i + 1, senseSteps.length],
         label: t(item.ko, item.en),
         note: t(item.noteKo, item.noteEn),
-        speech: `${t(item.ko, item.en)} ${t(item.noteKo, item.noteEn)}`,
+        speech: `${t(item.ko, item.en)} ${t(item.noteKo, item.noteEn)}`.trim(),
       }))}
       done={{
         speech: t(
