@@ -692,7 +692,7 @@ header nav {
   margin: var(--space-06) auto;
   min-width: 0;
   border-bottom: 1px solid var(--border-strong);
-  background: var(--field);
+  background: var(--background-footer);
 }
 /* 첫 화면에서는 아래 여백을 소제목 영역이 이미 갖고 있다. */
 .hero .site-search {
@@ -796,7 +796,7 @@ main {
 .chip {
   border: 1px solid transparent;
   border-radius: 0;
-  background: var(--surface);
+  background: var(--background-footer);
   color: var(--text-secondary);
   padding: var(--space-04) var(--space-06);
   min-height: 48px;
@@ -971,7 +971,7 @@ h1.list-heading {
   margin: var(--space-06) 0;
   /* 위의 공유 아이콘과 아래의 태그는 카드 가장자리에 붙이고, 위아래 여백은 같게 둔다. */
   padding: var(--card-padding-top) var(--card-padding-x);
-  background: var(--surface);
+  background: var(--background-footer);
   display: flex;
   flex-direction: column;
   gap: var(--card-padding-y);
@@ -1055,6 +1055,10 @@ h1.list-heading {
   /* Carbon 태그 md: 높이 24px, 모서리 16px, 좌우 8px. */
   line-height: var(--space-06);
   padding: 0 var(--space-03);
+}
+/* 카드가 푸터 색이라 카드 안의 태그는 흰 면이어야 보인다. */
+:is(.quote-page, .result-item) .small-tags span {
+  background: var(--surface);
 }
 .admin-shell {
   padding: var(--space-09) var(--space-07) var(--space-11);
@@ -1793,14 +1797,14 @@ html[data-page-direction="back"]::view-transition-new(root) {
     text-decoration: underline;
   }
   .chip:hover {
-    background: var(--layer-hover);
+    background: var(--layer-hover-card);
   }
   .header-menu a:hover {
     background: var(--background-hover);
   }
   /* 흰 입력창 안의 버튼 */
   .site-search button:hover {
-    background: var(--layer-hover);
+    background: var(--layer-hover-card);
   }
 }
 :is(.text-button, .sound-toggle, .script-toggle, .share-button, .menu-toggle, .language-button, .nav-admin):active:not(:disabled) {
@@ -1818,7 +1822,7 @@ html[data-page-direction="back"]::view-transition-new(root) {
     text-decoration: underline;
   }
   .result-item:has(.result-open:hover) {
-    background: var(--layer-hover);
+    background: var(--layer-hover-card);
   }
 }
 :is(.chip, .modal-close, .tabs button, footer a):active:not(:disabled),

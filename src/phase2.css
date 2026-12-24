@@ -48,7 +48,7 @@
   margin-bottom: var(--space-07);
 }
 .result-item {
-  background: var(--surface);
+  background: var(--background-footer);
   margin-bottom: var(--space-03);
   padding: var(--space-05);
 }
