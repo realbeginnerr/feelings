@@ -233,6 +233,16 @@ header nav.header-menu {
     padding-bottom: var(--space-10);
   }
 }
+/* 휴대폰에서는 제목 위와 `처음으로` 아래를 똑같이 56px로 둔다. */
+@media (max-width: 767px) {
+  .page-stage > .guide:has(+ .return-note) {
+    padding-top: calc(var(--space-09) + var(--space-03));
+  }
+  /* 버튼 아래 남는 8px + 32px + 본문 아래 16px = 56px */
+  .page-stage > .guide:has(+ .return-note) > .guide-stop:not(:empty) {
+    margin-bottom: var(--space-07);
+  }
+}
 /* 처음으로 버튼이 없을 때는 빈 자리를 남기지 않는다. */
 .page-stage > .guide:has(+ .return-note) > .guide-stop:empty {
   display: none;
