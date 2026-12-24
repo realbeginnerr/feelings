@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
 import { ScriptViewer } from "./ScriptViewer";
-import { SoundToggle } from "./SoundToggle";
+import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
@@ -55,7 +55,7 @@ export function TapGuide({
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
     [index, setIndex] = useState(-1),
-    [muted, setMuted] = useState(false),
+    [muted, setMuted] = useMuted(),
     [stopped, setStopped] = useState(false);
   const finished = index === steps.length,
     active = index >= 0 && !finished,
@@ -93,6 +93,7 @@ export function TapGuide({
           <span className="breathing-number">{step.circle}</span>
         )}
         <SoundToggle
+          hint={index === -1}
           muted={muted}
           onToggle={() => {
             if (!muted) stopSpeaking();

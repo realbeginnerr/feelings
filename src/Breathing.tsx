@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useText, type Language } from "./language";
-import { SoundToggle } from "./SoundToggle";
+import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { ProgressBar } from "./ProgressBar";
@@ -24,7 +24,7 @@ export function Breathing({
       "idle",
     ),
     [second, setSecond] = useState(0),
-    [muted, setMuted] = useState(false),
+    [muted, setMuted] = useMuted(),
     [stopped, setStopped] = useState(false);
   const inhaling = second % CYCLE < INHALE,
     // 들이쉬기와 내쉬기마다 1초부터 올라간다.
@@ -114,6 +114,7 @@ export function Breathing({
           </span>
         )}
         <SoundToggle
+          hint={status === "idle"}
           muted={muted}
           onToggle={() => {
             if (!muted) stopSpeaking();

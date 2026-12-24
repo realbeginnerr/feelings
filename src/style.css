@@ -237,6 +237,47 @@ header nav.header-menu {
   left: auto;
   right: 0;
 }
+/* Carbon toggletip: 소리 버튼 위에 열어 둔다. 아래에 두면 호흡 원을 가린다. */
+.toggletip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-03));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-03);
+  padding: var(--space-02) var(--space-02) var(--space-02) var(--space-05);
+  background: var(--background-inverse);
+  color: var(--text-inverse);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.toggletip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  /* 화살표 끝을 48px 버튼 가운데에 맞춘다. */
+  right: 18px;
+  border: 6px solid transparent;
+  border-top-color: var(--background-inverse);
+}
+.toggletip button {
+  display: grid;
+  place-items: center;
+  width: var(--space-07);
+  height: var(--space-07);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.toggletip button:hover {
+  background: var(--neutral-90);
+}
+.toggletip button:focus-visible {
+  outline: 2px solid var(--focus-inset);
+  outline-offset: -2px;
+}
 .script-dialog {
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100dvh - 64px);

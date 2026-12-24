@@ -47,6 +47,8 @@ beforeEach(() => {
     configurable: true,
     value: { speak, cancel, getVoices: () => [] },
   });
+  // 음소거 설정은 기억되므로 시험마다 비운다.
+  localStorage.clear();
   localStorage.setItem("counsel.language", "ko");
   location.hash = "";
   // 문장 데이터가 끝내 오지 않아도 호흡은 쓸 수 있어야 한다.
