@@ -3,6 +3,7 @@ import { useText, type Language } from "./language";
 import { SoundToggle } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
+import { ProgressBar } from "./ProgressBar";
 import { speak, stopSpeaking } from "./speech";
 
 export const INHALE = 4;
@@ -134,14 +135,20 @@ export function Breathing({
                 : t("준비되면 시작해요", "Start when you are ready")}
       </p>
       <p className="guide-count">
-        {active
-          ? t(`${round}/${ROUNDS}번째`, `Breath ${round} of ${ROUNDS}`)
-          : status === "done"
+        {active ? (
+          <ProgressBar
+            label={t(`${round}/${ROUNDS}번째`, `Breath ${round} of ${ROUNDS}`)}
+            value={second + 1}
+            max={CYCLE * ROUNDS}
+          />
+        ) : status === "done"
             ? t(
               "조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.",
               "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
             )
-            : t("약 2분", "About 2 minutes")}
+            : (
+                t("약 2분", "About 2 minutes")
+              )}
       </p>
       <div className="guide-actions">
         {status === "idle" && (

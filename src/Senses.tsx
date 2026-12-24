@@ -64,6 +64,7 @@ export function Senses({
           `${["첫", "두", "세", "네", "다섯"][i]} 번째 감각`,
           `${["First", "Second", "Third", "Fourth", "Fifth"][i]} sense`,
         ),
+        progress: [i + 1, senseSteps.length],
         label: t(item.ko, item.en),
         note: t(item.noteKo, item.noteEn),
         speech: `${t(item.ko, item.en)} ${t(item.noteKo, item.noteEn)}`,

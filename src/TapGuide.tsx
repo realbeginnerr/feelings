@@ -5,10 +5,13 @@ import { SoundToggle } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
+import { ProgressBar } from "./ProgressBar";
 
 export type Step = {
   circle?: string;
   count: string;
+  // 진행 막대에 채울 칸과 전체 칸.
+  progress: [number, number];
   label: string;
   /* 화면에서 작은 글씨로 덧붙이는 말. speech에는 함께 넣는다. */
   note?: string;
@@ -126,7 +129,16 @@ export function TapGuide({
               "조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.",
               "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
             )
-          : (step?.count ?? total)}
+          : step ? (
+              <ProgressBar
+                label={step.count}
+                value={step.progress[0]}
+                max={step.progress[1]}
+                segments
+              />
+            ) : (
+              total
+            )}
       </p>
       <div className="guide-actions">
         {active ? (

@@ -81,6 +81,7 @@ export function Thoughts({
             `${item.question}/${length}번째`,
             `Question ${item.question} of ${length}`,
           ),
+          progress: [item.question, length],
           label: t(item.label[0], item.label[1]),
           speech,
         };
