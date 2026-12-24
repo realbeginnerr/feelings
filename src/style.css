@@ -227,9 +227,10 @@ header nav.header-menu {
   width: var(--control-height-md);
   height: var(--control-height-md);
   padding: 0;
-  border: 1px solid var(--border);
+  /* 테두리 버튼(일시정지)과 같은 선·바탕·올림색, 모양만 동그라미. */
+  border: 1px solid var(--primary);
   border-radius: 50%;
-  background: var(--background);
+  background: transparent;
   color: var(--primary);
 }
 :is(.sound-toggle, .script-toggle) svg {
