@@ -610,6 +610,11 @@ footer {
   gap: 8px;
   font-size: 14px;
 }
+footer a {
+  /* 손가락으로 누르기 쉬운 높이를 준다. */
+  padding: var(--space-03) 0;
+  color: inherit;
+}
 footer span + span {
   color: var(--text-inverse-secondary);
 }
