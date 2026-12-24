@@ -97,8 +97,8 @@ describe("senses guide", () => {
       "지금 눈에 보이는 것 하나를 자세히 묘사해 주세요.",
       "지금 들리는 소리 하나를 자세히 묘사해 주세요.",
       "지금 느껴지는 촉감 하나를 자세히 묘사해 주세요.",
-      "지금 맡을 수 있는 냄새나 향 1개를 말해 보세요. 그 냄새가 어떤 느낌인지 자세히 묘사해 주세요. 만약 아무런 냄새가 없다면 예전에 맡았던 냄새나 향을 떠올려 말해 보세요.",
-      "지금 맛을 느낄 수 있는 것 1개를 말해 보세요. 그 맛이 어떤지 자세히 묘사해 주세요. 만약 맛볼 것이 없다면 예전에 맛봤던 맛을 떠올려 말해 보세요.",
+      "지금 나는 향이나 기억 속 향 하나를 자세히 묘사해 주세요.",
+      "지금 느낄 수 있는 맛이나 기억 속 맛 하나를 자세히 묘사해 주세요.",
       "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
@@ -119,7 +119,7 @@ describe("senses guide", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "스크립트 보기" }));
     screen.getByRole("dialog", { name: "스크립트" });
-    screen.getByText(/지금 맛을 느낄 수 있는 것 1개를 말해 보세요/);
+    screen.getByText(/지금 느낄 수 있는 맛이나 기억 속 맛 하나/);
     fireEvent.click(screen.getByRole("button", { name: "닫기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(spoken()).toEqual([]);

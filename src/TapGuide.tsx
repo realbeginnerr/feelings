@@ -14,8 +14,6 @@ export type Step = {
   // 진행 막대에 채울 칸과 전체 칸.
   progress: [number, number];
   label: string;
-  /* 화면에서 작은 글씨로 덧붙이는 말. speech에는 함께 넣는다. */
-  note?: string;
   speech: string;
 };
 
@@ -132,8 +130,6 @@ export function TapGuide({
             ? t("잠시 멈췄어요", "Paused")
             : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
-      {/* 안내가 없는 단계에는 빈자리를 남기지 않는다. */}
-      {active && step?.note && <p className="guide-note">{step.note}</p>}
       {finished && <p className="guide-result">{done.result}</p>}
       <p className="guide-count">
         {finished

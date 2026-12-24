@@ -401,24 +401,6 @@ header nav.header-menu {
   /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
   text-wrap: balance;
 }
-/* 휴대폰에서는 감각 질문이 한 줄이나 두 줄이라, 두 줄 자리를 잡아 버튼이 움직이지 않게 한다. */
-@media (max-width: 767px) {
-  .guide-phase:has(+ .guide-note) {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    min-height: 2lh;
-    word-break: keep-all;
-  }
-}
-.guide-note {
-  min-height: 3.2em;
-  margin: 0 0 var(--space-02);
-  color: var(--body);
-  font-size: 14px;
-  line-height: 1.6;
-  word-break: keep-all;
-}
 /* 끝난 화면에서 방금 한 일을 알려 주는 글. */
 .guide-result {
   white-space: pre-line;

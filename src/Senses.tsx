@@ -1,42 +1,32 @@
 import { useText, type Language } from "./language";
 import { TapGuide } from "./TapGuide";
 
-// 화면에는 ko를 크게, note를 작게 보여 주고 음성은 둘을 이어 읽는다.
+// 화면에 크게 보여 주고 음성으로도 읽는 질문.
 export const senseSteps = [
   {
     sense: ["시각", "Sight"],
     ko: "지금 눈에 보이는 것 하나를 자세히 묘사해 주세요.",
     en: "Describe one thing you can see right now in detail.",
-    noteKo: "",
-    noteEn: "",
   },
   {
     sense: ["청각", "Hearing"],
     ko: "지금 들리는 소리 하나를 자세히 묘사해 주세요.",
     en: "Describe one sound you can hear right now in detail.",
-    noteKo: "",
-    noteEn: "",
   },
   {
     sense: ["촉각", "Touch"],
     ko: "지금 느껴지는 촉감 하나를 자세히 묘사해 주세요.",
     en: "Describe one thing you can feel touching you right now in detail.",
-    noteKo: "",
-    noteEn: "",
   },
   {
     sense: ["후각", "Smell"],
-    ko: "지금 맡을 수 있는 냄새나 향 1개를 말해 보세요.",
-    en: "Name one smell or scent you can notice right now.",
-    noteKo: "그 냄새가 어떤 느낌인지 자세히 묘사해 주세요. 만약 아무런 냄새가 없다면 예전에 맡았던 냄새나 향을 떠올려 말해 보세요.",
-    noteEn: "Describe in detail what the smell is like. If you smell nothing, recall a smell or scent you have known before.",
+    ko: "지금 나는 향이나 기억 속 향 하나를 자세히 묘사해 주세요.",
+    en: "Describe in detail one scent you notice now or remember.",
   },
   {
     sense: ["미각", "Taste"],
-    ko: "지금 맛을 느낄 수 있는 것 1개를 말해 보세요.",
-    en: "Name one thing you can taste right now.",
-    noteKo: "그 맛이 어떤지 자세히 묘사해 주세요. 만약 맛볼 것이 없다면 예전에 맛봤던 맛을 떠올려 말해 보세요.",
-    noteEn: "Describe the taste in detail. If there is nothing to taste, recall a taste you have had before.",
+    ko: "지금 느낄 수 있는 맛이나 기억 속 맛 하나를 자세히 묘사해 주세요.",
+    en: "Describe in detail one taste you notice now or remember.",
   },
 ];
 
@@ -67,8 +57,7 @@ export function Senses({
         ),
         progress: [i + 1, senseSteps.length],
         label: t(item.ko, item.en),
-        note: t(item.noteKo, item.noteEn),
-        speech: `${t(item.ko, item.en)} ${t(item.noteKo, item.noteEn)}`.trim(),
+        speech: t(item.ko, item.en),
       }))}
       done={{
         speech: t(
