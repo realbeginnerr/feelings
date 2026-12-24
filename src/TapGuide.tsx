@@ -52,7 +52,8 @@ export function TapGuide({
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
     [index, setIndex] = useState(-1),
-    [muted, setMuted] = useState(false);
+    [muted, setMuted] = useState(false),
+    [stopped, setStopped] = useState(false);
   const finished = index === steps.length,
     active = index >= 0 && !finished,
     step = active ? steps[index] : undefined;
@@ -63,6 +64,7 @@ export function TapGuide({
   }
   function stop() {
     stopSpeaking();
+    setStopped(true);
     setIndex(-1);
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
@@ -108,7 +110,10 @@ export function TapGuide({
       <p className="guide-phase" role="status">
         {finished
           ? t("잘하셨어요", "Well done")
-          : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
+          : (step?.label ??
+            (stopped
+              ? t("여기까지도 괜찮아요", "It is okay to stop here")
+              : t("준비되면 시작해요", "Start when you are ready")))}
       </p>
       {/* 진행 중에는 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다.
           시작 전과 마친 뒤에는 자리를 잡지 않아 다른 단계 화면과 배치가 같다. */}
