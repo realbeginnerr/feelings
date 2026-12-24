@@ -1638,8 +1638,12 @@ html[data-page-direction="back"]::view-transition-new(root) {
   .chip:hover {
     background: var(--layer-hover);
   }
-  :is(.header-menu a, .site-search button):hover {
+  .header-menu a:hover {
     background: var(--background-hover);
+  }
+  /* 흰 입력창 안의 버튼 */
+  .site-search button:hover {
+    background: var(--layer-hover);
   }
 }
 :is(.text-button, .sound-toggle, .script-toggle, .share-button, .menu-toggle, .language-button, .nav-admin):active:not(:disabled) {
