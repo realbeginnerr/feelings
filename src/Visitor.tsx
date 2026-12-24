@@ -508,7 +508,7 @@ export function Visitor({
             </div>
           </div>
           {detailQuote ? (
-            <main className="reading" ref={cards}>
+            <main className="reading quote-detail" ref={cards}>
               <article className="quote-page" data-quote-id={detailQuote.id}>
                 <div className="reading-top">{shareButton(detailQuote)}</div>
                 <div className="quote-body">{quoteBody(detailQuote)}</div>

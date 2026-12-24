@@ -1060,6 +1060,12 @@ h1.list-heading {
 :is(.quote-page, .result-item) .small-tags span {
   background: var(--surface);
 }
+/* 문장 하나 화면의 태그는 테두리만 둔다. 높이는 24px 그대로다. */
+.quote-detail .quote-page .small-tags span {
+  background: transparent;
+  border: 1px solid var(--border);
+  line-height: calc(var(--space-06) - var(--space-01));
+}
 .admin-shell {
   padding: var(--space-09) var(--space-07) var(--space-11);
   max-width: 1280px;
