@@ -137,11 +137,8 @@ export function TapGuide({
                 ? t("여기까지도 괜찮아요", "It is okay to stop here")
                 : t("준비되면 시작해요", "Start when you are ready")))}
       </p>
-      {/* 진행 중에는 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다.
-          시작 전과 마친 뒤에는 자리를 잡지 않아 다른 단계 화면과 배치가 같다. */}
-      {active && steps.some((item) => item.note) && (
-        <p className="guide-note">{step?.note}</p>
-      )}
+      {/* 안내가 없는 단계에는 빈자리를 남기지 않는다. */}
+      {active && step?.note && <p className="guide-note">{step.note}</p>}
       {finished && <p className="guide-result">{done.result}</p>}
       <p className="guide-count">
         {finished
