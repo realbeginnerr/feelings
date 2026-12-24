@@ -19,7 +19,7 @@ export const thoughtSteps = [
   },
   {
     question: 2,
-    label: ["무엇이 두려운가요?", "What scares you?"],
+    label: ["두려운 것이 있나요?", "Is something scaring you?"],
     ko: "지금 두려움이 느껴진다면, 어떤 두려움인지 한 문장으로 말해 주세요.",
     en: "If you feel fear right now, say in one sentence what kind of fear it is.",
   },
