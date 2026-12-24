@@ -232,7 +232,7 @@ header nav.header-menu {
 }
 .return-note > div {
   padding: var(--space-05);
-  background: var(--soft);
+  background: var(--background-footer);
   text-align: center;
 }
 .return-note > div > p {
@@ -792,11 +792,11 @@ footer {
   gap: 8px;
   font-size: 14px;
 }
-/* 홈 화면에 추가: Carbon xs 버튼(24px·14px). 앞 글자와는 20px 떨어진다. */
+/* 홈 화면에 추가: Carbon md 버튼(40px·14px). 앞 글자와는 20px 떨어진다. */
 :is(footer, .return-note) .stop-button {
-  min-height: var(--space-06);
+  min-height: var(--control-height-md);
   margin-left: var(--space-04);
-  padding: 0 var(--space-03);
+  padding: 0 var(--space-05);
   font-size: 14px;
   line-height: 18px;
 }
