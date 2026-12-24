@@ -38,8 +38,8 @@ export const thoughtSteps = [
   {
     question: 5,
     label: ["작은 행동 하나", "One small action"],
-    ko: "지금의 긴장감이 꼭 내가 두려워하는 그 결과로 이어지는 것은 아니에요. 만약 힘들어지는 순간이 오더라도, 그때 상황에 맞게 대응할 수 있어요. 지금 할 수 있는 작은 행동이 있을까요? 떠오르는 것이 있다면 하나 선택해 보세요. 물 한 모금 마시기, 자세 바꾸기, 하던 일 조금 이어 하기도 좋아요.",
-    en: "This tension does not have to lead to what you fear. If a hard moment comes, you can respond to it then. Is there a small thing you can do now? If something comes to mind, choose one. A sip of water, a change of posture, or a little more of what you were doing.",
+    ko: "긴장된다고 꼭 두려워하는 일이 생기는 것은 아니에요. 힘든 순간이 와도 그때 맞춰 대응할 수 있어요. 지금 할 수 있는 작은 행동 하나를 골라 보세요. 물 한 모금 마시기, 자세 바꾸기, 하던 일 조금 이어 하기도 좋아요.",
+    en: "Feeling tense does not mean what you fear will happen. If a hard moment comes, you can respond then. Choose one small thing to do now. A sip of water, a new posture, or a little more of what you were doing.",
   },
 ];
 export const thoughtDone = {
