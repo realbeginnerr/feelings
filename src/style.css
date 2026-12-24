@@ -386,7 +386,7 @@ header nav.header-menu {
   margin: 0 auto;
   border-radius: 50%;
   background: var(--neutral-0);
-  border: 2px solid var(--border);
+  border: 3px solid var(--border);
   transform: scale(0.6);
   transition-property: transform;
   transition-timing-function: ease-in-out;
