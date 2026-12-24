@@ -378,6 +378,8 @@ header nav.header-menu {
   /* 감각 질문이 한 줄에 들어가 버튼 위치가 단계마다 바뀌지 않는 크기다. */
   font-size: 24px;
   margin-bottom: 4px;
+  /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
+  text-wrap: balance;
 }
 /* 휴대폰에서는 감각 질문이 한 줄이나 두 줄이라, 두 줄 자리를 잡아 버튼이 움직이지 않게 한다. */
 @media (max-width: 767px) {
