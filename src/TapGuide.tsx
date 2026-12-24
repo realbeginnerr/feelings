@@ -115,7 +115,7 @@ export function TapGuide({
           ]}
         />
       </div>
-      <p className="guide-phase" data-active={active || undefined} role="status">
+      <p className="guide-phase" role="status">
         {finished
           ? t("잘하셨어요", "Well done")
           : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}

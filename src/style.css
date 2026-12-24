@@ -434,15 +434,11 @@ header nav.header-menu {
   transform: scale(1);
 }
 .guide-phase {
+  /* 감각 질문이 한 줄에 들어가 버튼 위치가 단계마다 바뀌지 않는 크기다. */
   font-size: 24px;
   margin-bottom: 4px;
   /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
   text-wrap: balance;
-}
-/* 진행 중 문장은 본문 크기. 한 줄이든 두 줄이든 버튼 위치가 같게 두 줄 높이를 잡는다. */
-.guide-phase[data-active] {
-  font-size: var(--subtitle-size);
-  min-height: 3em;
 }
 .guide-count {
   /* 완료 화면은 방금 한 일과 질문을 한 문단에 줄을 나눠 보여 준다. */

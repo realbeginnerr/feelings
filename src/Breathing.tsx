@@ -125,7 +125,7 @@ export function Breathing({
           }}
         />
       </div>
-      <p className="guide-phase" data-active={active || undefined} role="status">
+      <p className="guide-phase" role="status">
         {status === "done"
           ? t("잘하셨어요", "Well done")
           : paused
