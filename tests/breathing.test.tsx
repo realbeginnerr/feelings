@@ -271,7 +271,7 @@ describe("breathing home", () => {
     for (const [name, hash] of [
       ["Step2", "#/senses"],
       ["Step3", "#/cbt"],
-      ["평상시", "#/sentences"],
+      ["응원 문구", "#/sentences"],
       ["Step1", ""],
     ]) {
       // 모바일 더보기 메뉴에도 같은 이름의 링크가 있어 상단 메뉴에서 고른다.

@@ -25,7 +25,7 @@ export function About({ onStart }: { onStart: () => void }) {
       ),
     ],
     [
-      t("평상시", "Everyday"),
+      t("응원 문구", "Encouragement"),
       t("마음에 두고 싶은 문장 읽기", "Read sentences worth keeping"),
     ],
   ];

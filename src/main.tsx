@@ -163,7 +163,7 @@ export function App() {
             navigate({ page: "sentences" });
           }}
         >
-          {t("평상시", "Everyday")}
+          {t("응원 문구", "Encouragement")}
         </a>
         <a
           className="more-link"
