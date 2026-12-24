@@ -37,7 +37,7 @@ export function Breathing({
   function say(text: string) {
     if (!muted) speak(text, language);
   }
-  // 눈을 감아도 단계를 알 수 있게, 첫 1초는 숫자 대신 단계 이름을 읽는다.
+  // 화면을 보지 않아도 단계를 알 수 있게, 첫 1초는 숫자 대신 단계 이름을 읽는다.
   function cue() {
     if (count === 1)
       return inhaling
@@ -57,8 +57,8 @@ export function Breathing({
         setStatus("done");
         say(
           t(
-            "잘하셨어요. 천천히 눈을 뜨세요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
-            "Well done. Slowly open your eyes. Are you feeling a little better? If not yet, it is fine to do it once more.",
+            "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
+            "Well done. Are you feeling a little better? If not yet, it is fine to do it once more.",
           ),
         );
         return;
@@ -67,7 +67,7 @@ export function Breathing({
     }, 1000);
     return () => clearTimeout(timer);
   }, [status, second, muted, language]);
-  // 눈을 감고 있는 동안 화면이 꺼지면 음성이 끊길 수 있어 켜 둔다.
+  // 음성을 따라 하는 동안 화면이 꺼지면 음성이 끊길 수 있어 켜 둔다.
   useEffect(() => {
     if (!active) return;
     const lock = navigator.wakeLock?.request("screen").catch(() => null);

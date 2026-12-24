@@ -4,8 +4,8 @@ import { TapGuide } from "./TapGuide";
 // Step3(CBT) 대본. 검토 기록과 말하기 원칙은 docs/step3-script.md에 있다.
 // 시작 안내는 따로 넘기지 않고 1번 질문과 이어서 읽는다.
 export const thoughtIntro = {
-  ko: "눈을 감아도 괜찮아요. 다섯 가지를 천천히 물어볼게요. 대답은 속으로 해도 돼요. 떠오르지 않으면 그대로 두세요.",
-  en: "You may close your eyes. I will ask five things, slowly. Answer in your head. If nothing comes to mind, that is fine.",
+  ko: "다섯 가지를 천천히 물어볼게요. 대답은 속으로 해도 돼요. 떠오르지 않으면 그대로 두세요.",
+  en: "I will ask five things, slowly. Answer in your head. If nothing comes to mind, that is fine.",
 };
 // 화면 하나가 한 번에 읽는 분량이다. question은 화면에 보이는 질문 번호다.
 // 누르는 횟수를 줄이려고, 앞 질문의 마무리 말은 다음 질문과 이어서 읽는다.
@@ -48,8 +48,8 @@ export const thoughtSteps = [
   },
 ];
 export const thoughtDone = {
-  ko: "그 감정이 조금 남아 있어도 괜찮아요. 다 없어지지 않아도, 일상 행동을 할 수 있어요. 준비되면 천천히 눈을 뜨셔도 좋아요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
-  en: "It is fine if some of the feeling stays. You can return to daily life without it all going away. When you are ready, you may slowly open your eyes. Are you feeling a little better? If not yet, it is fine to do it once more.",
+  ko: "그 감정이 조금 남아 있어도 괜찮아요. 다 없어지지 않아도, 일상 행동을 할 수 있어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
+  en: "It is fine if some of the feeling stays. You can return to daily life without it all going away. Are you feeling a little better? If not yet, it is fine to do it once more.",
 };
 
 export function Thoughts({

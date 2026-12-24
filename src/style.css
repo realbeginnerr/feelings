@@ -237,6 +237,10 @@ header nav.header-menu {
   left: auto;
   right: 0;
 }
+/* 꺼진 상태는 흐리게 보여 켜진 상태와 구별한다. */
+.sound-toggle[data-muted="true"] {
+  opacity: 0.5;
+}
 /* Carbon toggletip: 소리 버튼 위에 열어 둔다. 아래에 두면 호흡 원을 가린다. */
 .toggletip {
   position: absolute;

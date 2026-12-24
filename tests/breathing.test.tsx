@@ -68,7 +68,7 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     await tick(120);
     expect(spoken()).toHaveLength(1);
-    expect(spoken()[0]).toContain("눈을 감아도 괜찮아요");
+    expect(spoken()[0]).toContain("다섯 가지를 천천히 물어볼게요");
     expect(spoken()[0]).toMatch(/지금 어떤 감정이 느껴지나요\?$/);
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()[1]).toContain("알아차리기만 하면 돼요. 몸에는 어떤 느낌이 있나요?");
@@ -171,7 +171,7 @@ describe("breathing home", () => {
     screen.getByRole("button", { name: "한 번 더" });
     expect(spoken().filter((text) => text === "내쉬고")).toHaveLength(12);
     expect(spoken().at(-1)).toBe(
-      "잘하셨어요. 천천히 눈을 뜨세요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
+      "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     );
     screen.getByText(/조금 나아지셨나요/);
     fireEvent.click(screen.getByRole("button", { name: "다음 단계로" }));

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useText } from "./language";
 
 const MUTED = "counsel.muted",
-  HINT_CLOSED = "counsel.soundHintClosed";
+  HINT_CLOSED = "counsel.soundHintClosed",
+  HINT_DAY = "counsel.soundHintDay";
 
 // 저장소를 못 쓰는 브라우저에서는 이번 방문 동안만 기억한다.
 function useStored(key: string) {
@@ -24,6 +25,29 @@ function useStored(key: string) {
 
 export const useMuted = () => useStored(MUTED);
 
+// 안내는 하루에 한 번만 띄우고, 사용자가 닫으면 다시 띄우지 않는다.
+function useHint(hint: boolean, muted: boolean) {
+  const [closed, setClosed] = useStored(HINT_CLOSED);
+  const [due, setDue] = useState(() => {
+    try {
+      return localStorage.getItem(HINT_DAY) !== new Date().toDateString();
+    } catch {
+      return true;
+    }
+  });
+  const open = hint && !muted && !closed && due;
+  useEffect(() => {
+    // 시작을 누른 뒤에는 그만해도 다시 띄우지 않는다.
+    if (!hint) setDue(false);
+    else if (open) {
+      try {
+        localStorage.setItem(HINT_DAY, new Date().toDateString());
+      } catch {}
+    }
+  }, [hint, open]);
+  return [open, () => setClosed(true)] as const;
+}
+
 export function SoundToggle({
   muted,
   onToggle,
@@ -35,7 +59,7 @@ export function SoundToggle({
   hint: boolean;
 }) {
   const t = useText();
-  const [closed, setClosed] = useStored(HINT_CLOSED);
+  const [open, close] = useHint(hint, muted);
   // 아이콘은 지금 상태를, 이름은 누르면 할 일을 알려 준다.
   const label = muted
     ? t("소리 켜기", "Sound on")
@@ -46,6 +70,7 @@ export function SoundToggle({
         className="sound-toggle"
         aria-label={label}
         title={label}
+        data-muted={muted}
         onClick={onToggle}
       >
         <svg
@@ -69,13 +94,13 @@ export function SoundToggle({
           />
         </svg>
       </button>
-      {hint && !muted && !closed && (
+      {open && (
         <div className="toggletip">
-          <span>{t("음성 안내 켜짐", "Voice guide is on")}</span>
+          <span>{t("음성 안내가 켜져있어요.", "Voice guide is on.")}</span>
           <button
             type="button"
             aria-label={t("안내 닫기", "Close tip")}
-            onClick={() => setClosed(true)}
+            onClick={close}
           >
             {/* Carbon Close 16 */}
             <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
