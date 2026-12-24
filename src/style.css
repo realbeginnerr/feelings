@@ -1529,42 +1529,66 @@ html[data-page-direction="back"]::view-transition-new(root) {
     width: auto;
   }
 }
-/* 완료 화면 폭죽: 조각이 바깥으로 퍼지며 사라진다. 방향·거리는 translate로 준다. */
-.fireworks {
+/* 완료 화면 색종이: 아래 모서리에서 솟아올라(--up) 팔랑이며 떨어진다. */
+.confetti {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.fireworks i {
+.confetti i {
   position: absolute;
+  top: 100%;
   width: var(--space-03);
-  height: var(--space-03);
-  border-radius: 50%;
-  background: var(--brand-40);
+  height: var(--space-04);
+  background: var(--confetti-yellow);
   opacity: 0;
-  animation: firework 1.2s ease-out both;
+  animation: confetti 2.8s both;
 }
-.fireworks i:nth-child(3n) {
+.confetti i:nth-child(5n + 1) {
+  background: var(--confetti-pink);
+}
+.confetti i:nth-child(5n + 2) {
+  background: var(--confetti-blue);
+}
+.confetti i:nth-child(5n + 3) {
+  background: var(--brand-50);
+}
+.confetti i:nth-child(5n + 4) {
   background: var(--support-error);
 }
-.fireworks i:nth-child(3n + 1) {
-  background: var(--brand-70);
+/* 둥근 조각과 긴 띠를 섞는다. */
+.confetti i:nth-child(7n) {
+  border-radius: 50%;
+  height: var(--space-03);
 }
-@keyframes firework {
-  from {
+.confetti i:nth-child(11n) {
+  width: var(--space-02);
+  height: var(--space-05);
+}
+@keyframes confetti {
+  0% {
     opacity: 1;
-    translate: 0 0;
+    transform: translate(0, 0) rotate3d(1, 1, 1, 0deg);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
   }
-  70% {
+  35% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.8), var(--up))
+      rotate3d(1, 1, 1, calc(var(--turn) * 0.5));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.8);
+  }
+  80% {
     opacity: 1;
   }
-  to {
+  100% {
     opacity: 0;
+    transform: translate(var(--x), calc(var(--up) + 45vh))
+      rotate3d(1, 1, 1, var(--turn));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fireworks {
+  .confetti {
     display: none;
   }
   ::view-transition-group(*),
