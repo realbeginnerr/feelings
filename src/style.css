@@ -275,8 +275,10 @@ header nav.header-menu {
   background: none;
   color: inherit;
 }
-.toggletip button:hover {
-  background: var(--neutral-90);
+@media (hover: hover) {
+  .toggletip button:hover {
+    background: var(--neutral-90);
+  }
 }
 .toggletip button:focus-visible {
   outline: 2px solid var(--focus-inset);
@@ -327,8 +329,10 @@ header nav.header-menu {
   background: transparent;
   color: var(--body);
 }
-.modal-close:hover:not(:disabled) {
-  background: var(--layer-hover);
+@media (hover: hover) {
+  .modal-close:hover:not(:disabled) {
+    background: var(--layer-hover);
+  }
 }
 .script-dialog ul {
   list-style: none;
@@ -884,9 +888,6 @@ h1.list-heading {
   background: transparent;
   color: var(--primary);
 }
-.share-button:hover {
-  background: var(--layer-hover);
-}
 .small-tags {
   display: flex;
   flex-wrap: wrap;
@@ -940,9 +941,11 @@ h1.list-heading {
   color: var(--body);
   font-size: 16px;
 }
-.tabs button:hover {
-  border-bottom-color: var(--border-strong);
-  color: var(--foreground);
+@media (hover: hover) {
+  .tabs button:hover {
+    border-bottom-color: var(--border-strong);
+    color: var(--foreground);
+  }
 }
 .tabs button.active {
   border-bottom-color: var(--interactive);
@@ -1118,9 +1121,11 @@ label > select {
   background: var(--neutral-80);
   color: var(--neutral-0);
 }
-.modal-actions .secondary:hover:not(:disabled) {
-  border-color: var(--neutral-70);
-  background: var(--neutral-70);
+@media (hover: hover) {
+  .modal-actions .secondary:hover:not(:disabled) {
+    border-color: var(--neutral-70);
+    background: var(--neutral-70);
+  }
 }
 .modal-actions .secondary:active:not(:disabled) {
   border-color: var(--neutral-60);
@@ -1538,16 +1543,20 @@ html[data-page-direction="back"]::view-transition-new(root) {
 }
 
 /* Carbon 상태 효과. 근거: flashcards/docs/Carbon-checklist.md 4장. 기본 타일(문장 카드)은 상태가 없다. */
-.primary:hover:not(:disabled) {
-  background: var(--interactive-hover);
+/* 올림 효과는 마우스가 있는 기기에만 준다. 휴대폰에서는 누른 뒤 색이 남기 때문이다. */
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--interactive-hover);
+  }
+  .secondary:hover:not(:disabled),
+  .stop-button:hover:not(:disabled) {
+    background: var(--interactive-hover);
+    border-color: var(--interactive-hover);
+    color: var(--neutral-0);
+  }
 }
 .primary:active:not(:disabled) {
   background: var(--interactive-active);
-}
-.secondary:hover:not(:disabled),
-.stop-button:hover:not(:disabled) {
-  background: var(--interactive);
-  color: var(--neutral-0);
 }
 .secondary:active:not(:disabled),
 .stop-button:active:not(:disabled) {
@@ -1555,24 +1564,26 @@ html[data-page-direction="back"]::view-transition-new(root) {
   border-color: var(--interactive-active);
   color: var(--neutral-0);
 }
-:is(.sound-toggle, .script-toggle, .language-button, .nav-admin):hover:not(:disabled) {
-  background: var(--background-hover);
+@media (hover: hover) {
+  :is(.sound-toggle, .script-toggle, .share-button, .menu-toggle, .language-button, .nav-admin):hover:not(:disabled) {
+    background: var(--background-hover);
+  }
+  .text-button:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+  .chip:hover {
+    background: var(--layer-hover);
+  }
+  :is(.header-menu a, .site-search button):hover {
+    background: var(--background-hover);
+  }
 }
-:is(.text-button, .sound-toggle, .script-toggle, .language-button, .nav-admin):active:not(:disabled) {
+:is(.text-button, .sound-toggle, .script-toggle, .share-button, .menu-toggle, .language-button, .nav-admin):active:not(:disabled) {
   background: var(--background-active);
-}
-.text-button:hover:not(:disabled) {
-  text-decoration: underline;
 }
 .text-button.danger:active:not(:disabled) {
   background: var(--button-danger);
   color: var(--neutral-0);
-}
-.chip:hover {
-  background: var(--layer-hover);
-}
-:is(.header-menu a, .site-search button):hover {
-  background: var(--background-hover);
 }
 :is(.header-menu a, .site-search button):active {
   background: var(--background-active);
