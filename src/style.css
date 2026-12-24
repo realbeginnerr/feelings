@@ -1076,8 +1076,25 @@ label > select {
   margin: var(--space-06) calc(-1 * var(--space-05)) 0;
   background: var(--soft);
 }
+/* Carbon 공식 modal: 아래 버튼은 높이 64px, 글자는 왼쪽 위(위 14px·아래 32px), 14px. */
 .modal-actions button {
   flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: var(--space-10);
+  padding: calc(var(--space-05) - 2px) var(--space-05) var(--space-07);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+}
+/* 본문은 body-01(14/20), 버튼과의 사이 48px. */
+.modal > p {
+  font-size: 14px;
+  line-height: 20px;
+}
+.modal > p:has(+ .modal-actions) {
+  margin-bottom: var(--space-09);
 }
 /* 팝업의 '취소'는 Carbon secondary(진한 회색 면)다. */
 .modal-actions .secondary {
