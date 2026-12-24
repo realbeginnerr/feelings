@@ -50,6 +50,7 @@ export function Senses({
   const t = useText();
   return (
     <TapGuide
+      id="senses"
       language={language}
       onNext={onNext}
       title={t("감각에 집중하기", "Focus on your senses")}

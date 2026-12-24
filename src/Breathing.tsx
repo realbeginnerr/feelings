@@ -4,6 +4,7 @@ import { SoundToggle, useMuted } from "./SoundToggle";
 import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { ProgressBar } from "./ProgressBar";
+import { readProgress, useSaveProgress } from "./progress";
 import { speak, stopSpeaking } from "./speech";
 
 export const INHALE = 4;
@@ -19,11 +20,13 @@ export function Breathing({
   language: Language;
   onNext: () => void;
 }) {
+  // 하다가 다른 메뉴에 다녀오면 멈춘 상태로 이어 한다.
+  const [saved] = useState(() => readProgress("breathing"));
   const t = useText(),
     [status, setStatus] = useState<"idle" | "running" | "paused" | "done">(
-      "idle",
+      saved === null ? "idle" : "paused",
     ),
-    [second, setSecond] = useState(0),
+    [second, setSecond] = useState(saved ?? 0),
     [muted, setMuted] = useMuted(),
     [stopped, setStopped] = useState(false);
   const inhaling = second % CYCLE < INHALE,
@@ -32,6 +35,7 @@ export function Breathing({
     round = Math.min(ROUNDS, Math.floor(second / CYCLE) + 1),
     active = status === "running" || status === "paused",
     paused = status === "paused";
+  useSaveProgress("breathing", active ? second : null);
   const inhaleText = t("들이쉬세요", "Breathe in"),
     exhaleText = t("내쉬세요", "Breathe out");
   function say(text: string) {

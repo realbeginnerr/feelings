@@ -64,6 +64,7 @@ export function Thoughts({
     done = t(thoughtDone.ko, thoughtDone.en);
   return (
     <TapGuide
+      id="cbt"
       language={language}
       onNext={onNext}
       title={t("사실 vs. 상상 구분하기", "Fact vs. imagination")}

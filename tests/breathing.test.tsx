@@ -49,6 +49,7 @@ beforeEach(() => {
   });
   // 음소거 설정은 기억되므로 시험마다 비운다.
   localStorage.clear();
+  sessionStorage.clear();
   localStorage.setItem("counsel.language", "ko");
   location.hash = "";
   // 문장 데이터가 끝내 오지 않아도 호흡은 쓸 수 있어야 한다.
@@ -189,6 +190,29 @@ describe("breathing home", () => {
     await tick(2);
     expect(spoken()).toEqual(["들이마시고", "둘", "셋"]);
     fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    screen.getByRole("button", { name: "시작" });
+  });
+  it("keeps the progress of each step while visiting other menus", async () => {
+    render(<App />);
+    const go = (name: string) =>
+      fireEvent.click(
+        within(
+          screen.getByRole("navigation", { name: "서비스 메뉴" }),
+        ).getByRole("link", { name }),
+      );
+    startCounting();
+    await tick(2);
+    go("Step2");
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    go("Step1");
+    screen.getByText("3초");
+    screen.getByRole("button", { name: "계속" });
+    go("Step2");
+    screen.getByText("두 번째 감각");
+    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    go("Step3");
+    go("Step2");
     screen.getByRole("button", { name: "시작" });
   });
   it("moves between the four menus and keeps tab titles equal to them", async () => {

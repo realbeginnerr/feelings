@@ -6,6 +6,7 @@ import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
 import { ProgressBar } from "./ProgressBar";
+import { readProgress, useSaveProgress } from "./progress";
 
 export type Step = {
   circle?: string;
@@ -36,6 +37,7 @@ const Chevron = ({ d }: { d: string }) => (
 
 // 사용자가 눌러 넘기는 음성 안내(감각·CBT). 화면 구조와 버튼 위치는 호흡 화면(Breathing)과 똑같이 둔다.
 export function TapGuide({
+  id,
   language,
   title,
   intro,
@@ -45,6 +47,8 @@ export function TapGuide({
   onNext,
 }: {
   onNext: () => void;
+  // 진행 위치를 저장할 이름.
+  id: string;
   language: Language;
   title: string;
   intro: string;
@@ -54,12 +58,13 @@ export function TapGuide({
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
-    [index, setIndex] = useState(-1),
+    [index, setIndex] = useState(() => readProgress(id) ?? -1),
     [muted, setMuted] = useMuted(),
     [stopped, setStopped] = useState(false);
   const finished = index === steps.length,
     active = index >= 0 && !finished,
     step = active ? steps[index] : undefined;
+  useSaveProgress(id, active ? index : null);
   // 누른 순간에 읽어야 아이폰에서 소리가 난다.
   function go(next: number) {
     setIndex(next);
