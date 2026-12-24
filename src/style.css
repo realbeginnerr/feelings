@@ -848,7 +848,7 @@ main {
 .primary {
   border: 1px solid var(--primary);
   background: var(--primary);
-  color: white;
+  color: var(--neutral-0);
   min-height: var(--control-height-lg);
   padding: var(--space-03) var(--space-05);
   display: inline-flex;
@@ -1051,7 +1051,9 @@ h1.list-heading {
   color: var(--primary);
   background: var(--background-footer);
   border-radius: var(--space-05);
-  padding: 2px var(--space-03);
+  /* Carbon 태그 md: 높이 24px, 모서리 16px, 좌우 8px. */
+  line-height: var(--space-06);
+  padding: 0 var(--space-03);
 }
 .admin-shell {
   padding: 48px 32px 80px;
@@ -1541,7 +1543,7 @@ legend {
     display: block;
   }
   .admin-heading h1 {
-    font-size: 30px;
+    font-size: var(--title-size);
     margin-bottom: 8px;
   }
   .tools {
@@ -1599,7 +1601,7 @@ legend {
     margin-top: 32px;
   }
   .login h1 {
-    font-size: 30px;
+    font-size: var(--title-size);
   }
 }
 .page-viewport {

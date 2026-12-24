@@ -83,7 +83,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--primary);
-  color: white;
+  color: var(--neutral-0);
   padding: 12px 24px;
   max-width: calc(100% - 32px);
   z-index: 120;
