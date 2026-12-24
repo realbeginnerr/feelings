@@ -456,6 +456,12 @@ html:has(.script-dialog[open]) {
 .script-dialog li small {
   font-size: 14px;
 }
+.script-dialog li h3 {
+  margin: var(--space-02) 0 0;
+  font-size: var(--subtitle-size);
+  font-weight: 600;
+  color: var(--foreground);
+}
 .script-dialog li p {
   margin: var(--space-02) 0 0;
   line-height: 1.6;
@@ -527,6 +533,13 @@ html:has(.script-dialog[open]) {
   margin-bottom: 4px;
   /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
   text-wrap: balance;
+}
+.guide-detail {
+  margin: var(--space-03) 0 var(--space-04);
+  line-height: 1.6;
+  color: var(--body);
+  word-break: keep-all;
+  text-wrap: pretty;
 }
 .guide-count {
   /* 완료 화면은 방금 한 일과 질문을 한 문단에 줄을 나눠 보여 준다. */

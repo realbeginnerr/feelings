@@ -2,7 +2,8 @@ import { useText, type Language } from "./language";
 import { TapGuide } from "./TapGuide";
 
 // Step3(CBT) 대본. 검토 기록과 말하기 원칙은 docs/step3-script.md에 있다.
-// 화면 하나가 한 번에 읽는 분량이다. question은 화면에 보이는 질문 번호다.
+// 화면 하나가 한 번에 읽는 분량이다. question은 진행 막대의 질문 번호다.
+// label은 화면의 짧은 제목이고, 그 아래에 전체 문장(ko·en)을 보여 준다. 음성은 전체 문장만 읽는다.
 export const thoughtSteps = [
   {
     question: 1,
@@ -72,13 +73,13 @@ export function Thoughts({
       )}
       total={t("질문 5개", "5 questions")}
       steps={thoughtSteps.map((item) => ({
-        circle: String(item.question),
         count: t(
           `${item.question}/${length}번째`,
           `Question ${item.question} of ${length}`,
         ),
         progress: [item.question, length],
         label: t(item.label[0], item.label[1]),
+        detail: t(item.ko, item.en),
         speech: t(item.ko, item.en),
       }))}
       done={{

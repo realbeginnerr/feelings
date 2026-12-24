@@ -15,6 +15,8 @@ export type Step = {
   // 진행 막대에 채울 칸과 전체 칸.
   progress: [number, number];
   label: ReactNode;
+  // 짧은 제목 아래와 스크립트에 함께 보여 주는 전체 문장. 음성은 제목을 빼고 speech만 읽는다.
+  detail?: string;
   speech: string;
 };
 
@@ -92,7 +94,7 @@ export function TapGuide({
       <p className="guide-intro">{intro}</p>
       <div className="breathing-stage">
         <div className="breathing-circle" data-phase="out" aria-hidden="true" />
-        {!active && <CalmFace happy={finished} />}
+        {!step?.circle && <CalmFace happy={finished} />}
         {step?.circle && (
           <span className="breathing-number">{step.circle}</span>
         )}
@@ -109,6 +111,7 @@ export function TapGuide({
           lines={[
             ...steps.map((item) => ({
               heading: item.count,
+              title: item.detail ? item.label : undefined,
               text: item.speech,
             })),
             { heading: t("마침", "End"), text: done.speech },
@@ -120,6 +123,7 @@ export function TapGuide({
           ? t("잘하셨어요", "Well done")
           : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
+      {step?.detail && <p className="guide-detail">{step.detail}</p>}
       <p className="guide-count">
         {finished
           ? `${done.result}\n${t(

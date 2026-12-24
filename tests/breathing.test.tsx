@@ -80,6 +80,10 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
     screen.getByText("1/5번째");
+    // 짧은 제목 아래에 전체 문장이 보이고, 음성은 제목을 읽지 않는다.
+    screen.getByText("몸의 느낌은요?");
+    screen.getByText("몸에는 어떤 느낌이 있나요?");
+    expect(spoken().join(" ")).not.toContain("몸의 느낌은요?");
     for (let i = 0; i < 4; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
     // 마지막 단계의 버튼은 '완료'다.

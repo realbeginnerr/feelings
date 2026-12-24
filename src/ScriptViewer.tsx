@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { useText } from "./language";
 import { ModalHead } from "./ModalHead";
@@ -8,7 +8,7 @@ export function ScriptViewer({
   lines,
   current,
 }: {
-  lines: { heading: string; text: string }[];
+  lines: { heading: string; title?: ReactNode; text: string }[];
   current: number;
 }) {
   const t = useText(),
@@ -62,6 +62,7 @@ export function ScriptViewer({
               {lines.map((line, i) => (
                 <li key={i} aria-current={i === current ? "step" : undefined}>
                   <small>{line.heading}</small>
+                  {line.title && <h3>{line.title}</h3>}
                   <p>{line.text}</p>
                 </li>
               ))}
