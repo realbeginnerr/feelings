@@ -68,6 +68,7 @@ export function Senses({
           "다섯 가지 감각을 모두 살펴봤어요.",
           "You noticed all five senses.",
         ),
+        nextLabel: "Step3",
       }}
     />
   );
