@@ -3,10 +3,13 @@ import { ModalHead } from "./ModalHead";
 export function Dialog({
   title,
   onClose,
+  closeOutside = true,
   children,
 }: {
   title: string;
   onClose: () => void;
+  // 행동이 필요한 팝업은 바깥을 눌러도 닫지 않는다(Carbon).
+  closeOutside?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null),
@@ -16,9 +19,10 @@ export function Dialog({
     const previous = document.activeElement as HTMLElement,
       overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // 입력칸이 있으면 입력칸, 없으면 닫기 버튼에 초점을 둔다.
+    // 입력칸, 없으면 주 버튼, 그것도 없으면 닫기 버튼에 초점을 둔다.
     (
       ref.current?.querySelector<HTMLElement>("input") ||
+      ref.current?.querySelector<HTMLElement>(".modal-actions .primary") ||
       ref.current?.querySelector<HTMLElement>(".modal-close")
     )?.focus();
     const key = (e: KeyboardEvent) => {
@@ -62,7 +66,7 @@ export function Dialog({
     <div
       className="modal-backdrop"
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (closeOutside && e.target === e.currentTarget) onClose();
       }}
     >
       <section

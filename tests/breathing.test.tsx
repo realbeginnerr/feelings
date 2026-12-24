@@ -34,6 +34,15 @@ const tick = async (seconds: number) => {
       vi.advanceTimersByTime(1000);
     });
 };
+// '처음으로'를 누르고 팝업에서 한 번 더 확인한다.
+const startOver = () => {
+  fireEvent.click(screen.getByRole("button", { name: "처음으로" }));
+  fireEvent.click(
+    within(screen.getByRole("dialog")).getByRole("button", {
+      name: "처음으로",
+    }),
+  );
+};
 beforeEach(() => {
   vi.useFakeTimers();
   vi.clearAllMocks();
@@ -99,7 +108,7 @@ describe("senses guide", () => {
       "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
-    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    startOver();
     screen.getByRole("button", { name: "시작" });
   });
   it("stays silent when muted", () => {
@@ -189,7 +198,7 @@ describe("breathing home", () => {
     screen.getByText("3초");
     await tick(2);
     expect(spoken()).toEqual(["들이마시고", "둘", "셋"]);
-    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    startOver();
     screen.getByRole("button", { name: "시작" });
   });
   it("keeps the progress of each step while visiting other menus", async () => {
@@ -210,7 +219,7 @@ describe("breathing home", () => {
     screen.getByRole("button", { name: "계속" });
     go("Step2");
     screen.getByText("두 번째 감각");
-    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    startOver();
     go("Step3");
     go("Step2");
     screen.getByRole("button", { name: "시작" });

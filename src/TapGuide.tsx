@@ -7,6 +7,7 @@ import { InstallButton } from "./InstallButton";
 import { speak, stopSpeaking } from "./speech";
 import { ProgressBar } from "./ProgressBar";
 import { KeepNote } from "./KeepNote";
+import { RestartButton } from "./RestartButton";
 import { readProgress, useSaveProgress } from "./progress";
 
 export type Step = {
@@ -85,6 +86,13 @@ export function TapGuide({
     setPaused(false);
     setStopped(true);
     setIndex(-1);
+  }
+  function pauseToAsk() {
+    const wasPaused = paused;
+    if (!wasPaused) togglePause();
+    return () => {
+      if (!wasPaused) go(index);
+    };
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
   useEffect(() => stopSpeaking, []);
@@ -199,9 +207,7 @@ export function TapGuide({
       {active && <KeepNote />}
       <div className="guide-stop">
         {active && (
-          <button className="text-button" onClick={stop}>
-            {t("그만하기", "Stop")}
-          </button>
+          <RestartButton onPause={pauseToAsk} onConfirm={stop} />
         )}
         <InstallButton />
       </div>

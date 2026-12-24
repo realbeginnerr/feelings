@@ -12,7 +12,7 @@ export function readProgress(step: string): number | null {
   }
 }
 
-// position이 null이면(시작 전·마침·그만하기) 지운다.
+// position이 null이면(시작 전·마침·처음으로) 지운다.
 export function useSaveProgress(step: string, position: number | null) {
   useEffect(() => {
     try {
