@@ -238,6 +238,11 @@ header nav.header-menu {
   .page-stage > .guide:has(+ .return-note) {
     padding-top: calc(var(--space-09) + var(--space-03));
   }
+  /* 시작 전·마친 화면은 `처음으로`가 없어 본문 아래 여백으로 맞춘다. */
+  .page-stage > .guide:has(+ .return-note):has(> .guide-stop:empty) {
+    /* 버튼 줄 아래 남는 16px + 40px = 56px */
+    padding-bottom: calc(var(--space-07) + var(--space-03));
+  }
   /* 버튼 아래 남는 8px + 32px + 본문 아래 16px = 56px */
   .page-stage > .guide:has(+ .return-note) > .guide-stop:not(:empty) {
     margin-bottom: var(--space-07);
@@ -245,6 +250,10 @@ header nav.header-menu {
 }
 /* PC에서도 `처음으로` 아래를 제목 위(64px)와 같게 둔다. */
 @media (min-width: 768px) {
+  .page-stage > .guide:has(+ .return-note):has(> .guide-stop:empty) {
+    /* 버튼 줄 아래 남는 16px + 48px = 64px */
+    padding-bottom: var(--space-09);
+  }
   /* 버튼 아래 남는 8px + 40px + 본문 아래 16px = 64px */
   .page-stage > .guide:has(+ .return-note) > .guide-stop:not(:empty) {
     margin-bottom: calc(var(--space-07) + var(--space-03));
