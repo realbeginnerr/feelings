@@ -58,27 +58,18 @@ export function TapGuide({
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
     [index, setIndex] = useState(() => readProgress(id) ?? -1),
-    [muted, setMuted] = useMuted(),
-    [paused, setPaused] = useState(false);
+    [muted, setMuted] = useMuted();
   const finished = index === steps.length,
     active = index >= 0 && !finished,
     step = active ? steps[index] : undefined;
   useSaveProgress(id, active ? index : null);
   // 누른 순간에 읽어야 아이폰에서 소리가 난다.
   function go(next: number) {
-    setPaused(false);
     setIndex(next);
     if (!muted) speak(steps[next]?.speech ?? done.speech, language);
   }
-  // 일시정지는 읽던 음성을 멈추고, 계속은 지금 단계를 처음부터 다시 읽는다.
-  function togglePause() {
-    if (paused) return go(index);
-    stopSpeaking();
-    setPaused(true);
-  }
   function stop() {
     stopSpeaking();
-    setPaused(false);
     setIndex(-1);
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
@@ -149,20 +140,6 @@ export function TapGuide({
         {active ? (
           <>
             {back}
-            <button className="stop-button" onClick={togglePause}>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d={paused ? "M8 5v14l11-7z" : "M6 5h4v14H6zM14 5h4v14h-4z"}
-                />
-              </svg>
-              {paused ? t("계속", "Resume") : t("일시정지", "Pause")}
-            </button>
             <button className="primary" onClick={() => go(index + 1)}>
               {t("다음", "Next")}
               <Chevron d="M9 5l7 7-7 7" />
