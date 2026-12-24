@@ -52,6 +52,32 @@
 - 맞추지 않은 것: 파일 올리기 영역, 문장 목록(`.record`), 호흡 원(Carbon에 없음).
 - 확인하지 않은 것: 관리자 화면(로그인 필요), 휴대폰 폭.
 
+## 스크립트 팝업 (2026-12-24(목))
+
+- 기준: [Carbon 대조표](../../flashcards/docs/Carbon-checklist.md) 팝업 규칙, Carbon 팝업 [지침](https://carbondesignsystem.com/building-blocks/core/components/modal/guidelines)·[규격](https://carbondesignsystem.com/building-blocks/core/components/modal/specifications)·[접근성](https://carbondesignsystem.com/building-blocks/core/components/modal/accessibility), 공식 `_modal.scss`(2026-12-24(목) 확인).
+- 종류: passive(읽기만 하는 팝업).
+- 방법: 폭 375×667과 1280×800에서 열어 값을 재고 `Esc`·닫기를 눌렀다. 바깥 누름은 코드로 확인했다. 실제 휴대폰과 화면 낭독기는 확인하지 않았다.
+
+| 항목 | 현재 | Carbon | 판정 |
+| --- | --- | --- | --- |
+| 닫기 방법 | X, 바깥 누름, `Esc`. 아래 버튼 없음 | 같음 | 맞음 |
+| 닫기 버튼 | 48×48, 아이콘 16, 오른쪽 위, 올림 `--layer-hover` | 같음 | 맞음 |
+| 제목 | 20px·400, 위·왼 16px, 아래 16px | heading-03, 16px | 맞음 |
+| 본문 좌우 | 16px | 16px | 맞음 |
+| 면·테두리·가림 | 흰 면, 1px 옅은 선, 반투명 가림 | layer, border-subtle, overlay | 맞음 |
+| 긴 본문 | 머리는 고정, 본문 스크롤, 가로 스크롤 없음 | 같음 | 맞음 |
+| 이름표·초점 | `aria-label`=제목, 초점이 팝업 안에 머묾, 닫으면 스크립트 버튼으로 돌아옴 | 같음(돌아오기는 적혀 있지 않음) | 맞음 |
+| 본문 글자 | 16px | 14px | 정해 둔 예외 |
+| 열 때 초점 | 팝업 상자 | 닫기 X | 어긋남 |
+| 넓은 화면 폭 | 480px 고정 | 크기별 비율(sm은 672px~ 60%, 1056px~ 42%, 1312px~ 36%) | 어긋남 |
+| 아래 여백 | 16px | 48px(`--space-09`) | 어긋남 |
+| 순서 표시(`1/5번째`) 글자 | 13.3px(브라우저 기본 `small`) | label-01 12px 등 정해진 단계 | 어긋남 |
+| 아래쪽 흐림 | 없음 | 더 있으면 본문 아래를 흐리게 함 | 어긋남 |
+| 뒤 화면 스크롤 | 잠그지 않음 | 잠금 | 어긋남 |
+| 여닫는 움직임 | 없음 | 흐려지며 24px 내려옴 | 어긋남 |
+
+- Carbon 규칙은 아니지만 확인한 것: 마지막 질문에서 열면 지금 질문(`5/5`)이 375×667 화면 맨 아래(위에서 650px)에 걸려 내려야 읽힌다.
+
 ## 맞는 것
 
 | 항목 | 현재 |
