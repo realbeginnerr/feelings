@@ -27,8 +27,7 @@ export function Breathing({
       saved === null ? "idle" : "paused",
     ),
     [second, setSecond] = useState(saved ?? 0),
-    [muted, setMuted] = useMuted(),
-    [stopped, setStopped] = useState(false);
+    [muted, setMuted] = useMuted();
   const inhaling = second % CYCLE < INHALE,
     // 들이쉬기와 내쉬기마다 1초부터 올라간다.
     count = (second % CYCLE) - (inhaling ? 0 : INHALE) + 1,
@@ -91,7 +90,6 @@ export function Breathing({
   }
   function stop() {
     stopSpeaking();
-    setStopped(true);
     setStatus("idle");
     setSecond(0);
   }
@@ -136,9 +134,7 @@ export function Breathing({
               ? inhaling
                 ? inhaleText
                 : exhaleText
-              : stopped
-                ? t("여기까지도 괜찮아요", "It is okay to stop here")
-                : t("준비되면 시작해요", "Start when you are ready")}
+              : t("준비되면 시작해요", "Start when you are ready")}
       </p>
       {status === "done" && (
         <p className="guide-result">

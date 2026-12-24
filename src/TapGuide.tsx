@@ -61,7 +61,6 @@ export function TapGuide({
     // -1은 시작 전, steps.length는 마친 상태다.
     [index, setIndex] = useState(() => readProgress(id) ?? -1),
     [muted, setMuted] = useMuted(),
-    [stopped, setStopped] = useState(false),
     [paused, setPaused] = useState(false);
   const finished = index === steps.length,
     active = index >= 0 && !finished,
@@ -82,7 +81,6 @@ export function TapGuide({
   function stop() {
     stopSpeaking();
     setPaused(false);
-    setStopped(true);
     setIndex(-1);
   }
   // 다른 메뉴로 옮기면 읽던 음성을 멈춘다.
@@ -132,10 +130,7 @@ export function TapGuide({
           ? t("잘하셨어요", "Well done")
           : active && paused
             ? t("잠시 멈췄어요", "Paused")
-            : (step?.label ??
-              (stopped
-                ? t("여기까지도 괜찮아요", "It is okay to stop here")
-                : t("준비되면 시작해요", "Start when you are ready")))}
+            : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
       {/* 안내가 없는 단계에는 빈자리를 남기지 않는다. */}
       {active && step?.note && <p className="guide-note">{step.note}</p>}
