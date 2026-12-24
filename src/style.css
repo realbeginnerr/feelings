@@ -289,13 +289,14 @@ header nav.header-menu {
 .toggletip {
   position: absolute;
   right: 0;
-  bottom: calc(100% + var(--space-03));
+  /* 소리 버튼 아래에 둔다. 화살표(6px) 끝이 버튼에서 4px 떨어진다. */
+  top: calc(var(--control-height-md) + var(--space-02) + 6px);
   z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--space-03);
   padding: var(--space-02) var(--space-02) var(--space-02) var(--space-05);
-  background: color-mix(in srgb, var(--background-inverse) 80%, transparent);
+  background: color-mix(in srgb, var(--brand-80) 80%, transparent);
   color: var(--text-inverse);
   font-size: 14px;
   white-space: nowrap;
@@ -303,15 +304,11 @@ header nav.header-menu {
 .toggletip::after {
   content: "";
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   /* 화살표 끝을 40px 버튼 가운데에 맞춘다. */
   right: 14px;
   border: 6px solid transparent;
-  border-top-color: color-mix(
-    in srgb,
-    var(--background-inverse) 80%,
-    transparent
-  );
+  border-bottom-color: color-mix(in srgb, var(--brand-80) 80%, transparent);
 }
 .toggletip button {
   display: grid;
