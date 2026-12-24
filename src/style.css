@@ -1529,7 +1529,44 @@ html[data-page-direction="back"]::view-transition-new(root) {
     width: auto;
   }
 }
+/* 완료 화면 폭죽: 조각이 바깥으로 퍼지며 사라진다. 방향·거리는 translate로 준다. */
+.fireworks {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fireworks i {
+  position: absolute;
+  width: var(--space-03);
+  height: var(--space-03);
+  border-radius: 50%;
+  background: var(--brand-40);
+  opacity: 0;
+  animation: firework 1.2s ease-out both;
+}
+.fireworks i:nth-child(3n) {
+  background: var(--support-error);
+}
+.fireworks i:nth-child(3n + 1) {
+  background: var(--brand-70);
+}
+@keyframes firework {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .fireworks {
+    display: none;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
