@@ -12,10 +12,26 @@ describe("emotion categories", () => {
       [],
     );
     const { quotes, tags } = categorize(data);
-    expect(tags.map((t) => t.nameKo)).toEqual(categories.map((c) => c.nameKo));
+    // 문장을 골라 담는 묶음은 그 문장이 있을 때만 생긴다.
+    expect(tags.map((t) => t.nameKo)).toEqual(
+      categories.filter((c) => !c.quotes).map((c) => c.nameKo),
+    );
     const ids = new Set(tags.map((t) => t.id));
     for (const quote of quotes.filter((q) => q.status === "published"))
       expect(quote.emotionTagIds.some((id) => ids.has(id))).toBe(true);
+  });
+  it("moves picked quotes into their own card and hides removed ones", () => {
+    const cheer = categories.find((c) => c.id === "category-cheer")!,
+      base = data.quotes[0];
+    const { quotes, tags } = categorize({
+      ...data,
+      quotes: [
+        { ...base, id: cheer.quotes![0] },
+        { ...base, id: "af2f15d2-2c54-4f9c-96df-89aecd255745" },
+      ],
+    });
+    expect(quotes.map((q) => q.emotionTagIds)).toEqual([["category-cheer"]]);
+    expect(tags.find((t) => t.id === "category-cheer")?.quoteCount).toBe(1);
   });
   it("leaves the stored data untouched", () => {
     const before = JSON.stringify(data);
