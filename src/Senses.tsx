@@ -70,8 +70,8 @@ export function Senses({
       onNext={onNext}
       title={t("Step2. 감각에 집중하기", "Step2. Focus on your senses")}
       intro={t(
-        "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
-        "You may say it aloud or in your head.",
+        "우리 몸의 오감에 집중해보도록 할게요.",
+        "Let's focus on the body's five senses.",
       )}
       total={t("5단계 · 약 1분", "5 steps · about 1 minute")}
       steps={senseSteps.map((item, i) => ({
