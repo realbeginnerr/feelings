@@ -295,7 +295,7 @@ header nav.header-menu {
   align-items: center;
   gap: var(--space-03);
   padding: var(--space-02) var(--space-02) var(--space-02) var(--space-05);
-  background: var(--background-inverse);
+  background: color-mix(in srgb, var(--background-inverse) 80%, transparent);
   color: var(--text-inverse);
   font-size: 14px;
   white-space: nowrap;
@@ -307,7 +307,11 @@ header nav.header-menu {
   /* 화살표 끝을 40px 버튼 가운데에 맞춘다. */
   right: 14px;
   border: 6px solid transparent;
-  border-top-color: var(--background-inverse);
+  border-top-color: color-mix(
+    in srgb,
+    var(--background-inverse) 80%,
+    transparent
+  );
 }
 .toggletip button {
   display: grid;
