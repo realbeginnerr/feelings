@@ -466,6 +466,9 @@ html:has(.script-dialog[open]) {
   margin: var(--space-02) 0 0;
   line-height: 1.6;
 }
+.script-dialog li p + p {
+  margin-top: var(--space-04);
+}
 .script-dialog li[aria-current] p {
   color: var(--primary);
   font-weight: 600;

@@ -90,6 +90,8 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "완료" }));
     expect(spoken()).toHaveLength(7);
     expect(spoken()[2]).toMatch(/^지금 두려움이 느껴진다면/);
+    // 도움 요청 안내는 화면·스크립트에만 있고 읽지 않는다.
+    expect(spoken().join(" ")).not.toContain("119");
     screen.getByRole("button", { name: "한 번 더" });
   });
 });

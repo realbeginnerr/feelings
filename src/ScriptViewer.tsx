@@ -8,7 +8,7 @@ export function ScriptViewer({
   lines,
   current,
 }: {
-  lines: { heading: string; title?: ReactNode; text: string }[];
+  lines: { heading: string; title?: ReactNode; text: string; note?: string }[];
   current: number;
 }) {
   const t = useText(),
@@ -64,6 +64,7 @@ export function ScriptViewer({
                   <small>{line.heading}</small>
                   {line.title && <h3>{line.title}</h3>}
                   <p>{line.text}</p>
+                  {line.note && <p>{line.note}</p>}
                 </li>
               ))}
             </ul>

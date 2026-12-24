@@ -17,6 +17,8 @@ export type Step = {
   label: ReactNode;
   // 짧은 제목 아래와 스크립트에 함께 보여 주는 전체 문장. 음성은 제목을 빼고 speech만 읽는다.
   detail?: string;
+  // 다음 문단으로 화면과 스크립트에만 보여 주고 음성으로는 읽지 않는 안내.
+  note?: string;
   speech: string;
 };
 
@@ -113,6 +115,7 @@ export function TapGuide({
               heading: item.count,
               title: item.detail ? item.label : undefined,
               text: item.speech,
+              note: item.note,
             })),
             { heading: t("마침", "End"), text: done.speech },
           ]}
@@ -124,6 +127,7 @@ export function TapGuide({
           : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
       {step?.detail && <p className="guide-detail">{step.detail}</p>}
+      {step?.note && <p className="guide-detail">{step.note}</p>}
       <p className="guide-count">
         {finished
           ? `${done.result}\n${t(
