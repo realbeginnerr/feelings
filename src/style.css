@@ -393,8 +393,8 @@ header nav.header-menu {
 }
 /* 감각 단계의 원 안 그림. */
 .sense-image {
-  width: var(--space-11);
-  height: var(--space-11);
+  width: var(--space-12);
+  height: var(--space-12);
 }
 /* 시작 전의 작아진 원(120px) 안에 들어가는 웃는 얼굴. */
 .calm-face {
