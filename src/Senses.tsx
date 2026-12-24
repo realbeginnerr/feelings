@@ -5,8 +5,8 @@ import { TapGuide } from "./TapGuide";
 export const senseSteps = [
   {
     sense: ["시각", "Sight"],
-    ko: "지금 눈에 보이는 것 하나의 생김새를 자세히 묘사해 주세요.",
-    en: "Describe in detail how one thing you can see right now looks.",
+    ko: "지금 눈에 보이는 것 하나를 자세히 묘사해 주세요.",
+    en: "Describe one thing you can see right now in detail.",
     noteKo: "",
     noteEn: "",
   },
