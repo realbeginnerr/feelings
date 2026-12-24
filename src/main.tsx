@@ -29,7 +29,7 @@ import { useNavigation, menuOf, routeHash } from "./navigation";
 import { MenuBar, menus } from "./MenuBar";
 import { ModalHead } from "./ModalHead";
 import { Breathing } from "./Breathing";
-import { InstallButton } from "./InstallButton";
+import { InstallButton, useNarrow } from "./InstallButton";
 import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
 import { About } from "./About";
@@ -41,6 +41,7 @@ import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
   const [language, setLanguage] = useLanguage();
+  const narrow = useNarrow();
   const t = (ko: string, en: string) => (language === "en" ? en : ko);
   const { route, navigate, motion, clearMotion } = useNavigation();
   const [user, setUser] = useState<User | null>(null),
@@ -291,10 +292,15 @@ export function App() {
             <section className="return-note">
               <div>
                 <p>
-                  {t(
-                    "힘들 때 다시 오세요. 홈 화면에 추가하면 바로 열 수 있어요.",
-                    "Come back when it gets hard. Add this to your home screen to open it right away.",
-                  )}
+                  {narrow
+                    ? t(
+                        "힘들 때 다시 오세요. 홈 화면에 추가하면 바로 열 수 있어요.",
+                        "Come back when it gets hard. Add this to your home screen to open it right away.",
+                      )
+                    : t(
+                        "힘들 때 다시 오세요. 즐겨찾기에 추가하면 바로 열 수 있어요.",
+                        "Come back when it gets hard. Bookmark this page to open it right away.",
+                      )}
                 </p>
                 <InstallButton />
               </div>
