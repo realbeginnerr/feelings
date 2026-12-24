@@ -141,7 +141,9 @@ export function TapGuide({
           <>
             {back}
             <button className="primary" onClick={() => go(index + 1)}>
-              {t("다음", "Next")}
+              {index === steps.length - 1
+                ? t("완료", "Done")
+                : t("다음", "Next")}
               <Chevron d="M9 5l7 7-7 7" />
 
             </button>

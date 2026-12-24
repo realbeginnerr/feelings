@@ -78,8 +78,10 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
     screen.getByText("1/5번째");
-    for (let i = 0; i < 5; i++)
+    for (let i = 0; i < 4; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    // 마지막 단계의 버튼은 '완료'다.
+    fireEvent.click(screen.getByRole("button", { name: "완료" }));
     expect(spoken()).toHaveLength(7);
     expect(spoken()[2]).toMatch(/^지금 두려움이 느껴진다면/);
     screen.getByRole("button", { name: "한 번 더" });
@@ -92,8 +94,9 @@ describe("senses guide", () => {
     render(<App />);
     expect(document.title).toBe("Step2");
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
-    for (let i = 0; i < 5; i++)
+    for (let i = 0; i < 4; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
+    fireEvent.click(screen.getByRole("button", { name: "완료" }));
     expect(spoken()).toEqual([
       "지금 눈에 보이는 것 하나를 자세히 묘사해 주세요.",
       "지금 들리는 소리 하나를 자세히 묘사해 주세요.",
