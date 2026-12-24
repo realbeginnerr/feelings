@@ -1,17 +1,16 @@
 /* 상담소 색 토큰. 규칙: ../../.claude/references/color-system.md
-   브랜드 컬러 #576E5C(brand-70). 다른 단계 값은 .claude/scripts/color의 buildScale로 만든다.
-   brand-70만 지정 색을 그대로 써서 흰색 대비가 5.5다(단계 목표 8.0).
-   시드: brand hue 151.4 chroma 0.039, neutral hue 169 chroma 0.03. 화면에는 HEX를 직접 쓰지 않는다. */
+   브랜드 컬러 #548065(brand-70). 다른 단계 값은 .claude/scripts/color의 buildScale로 만든다.
+   brand-70만 지정 색을 그대로 써서 흰색 대비가 4.5다(단계 목표 8.0). 그래서 brand-60은 두지 않는다.
+   시드: brand hue 156.7 chroma 0.064, neutral hue 169 chroma 0.03. 화면에는 HEX를 직접 쓰지 않는다. */
 :root {
-  --brand-10: #f2f5f3;
-  --brand-20: #dde3de;
-  --brand-30: #b6c5b9;
-  --brand-40: #94a998;
-  --brand-50: #778f7c;
-  --brand-60: #5e7563;
-  --brand-70: #576e5c;
-  --brand-80: #324737;
-  --brand-90: #1e3323;
+  --brand-10: #f1f5f2;
+  --brand-20: #d8e5dc;
+  --brand-30: #adc7b6;
+  --brand-40: #86ad94;
+  --brand-50: #669377;
+  --brand-70: #548065;
+  --brand-80: #1f4b32;
+  --brand-90: #07361f;
   --neutral-0: #ffffff;
   --neutral-10: #f5f6f6;
   --neutral-20: #e9eceb;
