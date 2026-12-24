@@ -214,10 +214,21 @@ header nav.header-menu {
   margin-bottom: var(--space-04);
 }
 /* Step 화면 아래, 푸터 위의 다시 오기 안내 상자. */
+/* 본문과 상자는 한 덩어리로 보이게 붙이고, 남는 높이는 덩어리 위아래에 나눈다. */
 .return-note {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 480px;
-  margin: 0 auto var(--space-07);
-  padding: 0 var(--space-05);
+  margin: 0 auto auto;
+  padding: 0 var(--space-05) var(--space-07);
+}
+.page-stage > .guide:has(+ .return-note) {
+  margin-bottom: 0;
+  padding-bottom: var(--space-05);
+}
+/* 처음으로 버튼이 없을 때는 빈 자리를 남기지 않는다. */
+.page-stage > .guide:has(+ .return-note) > .guide-stop:empty {
+  display: none;
 }
 .return-note > div {
   padding: var(--space-05);
