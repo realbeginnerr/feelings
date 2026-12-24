@@ -12,10 +12,10 @@ export const senseSteps = [
   },
   {
     sense: ["청각", "Hearing"],
-    ko: "지금 들리는 소리 3개를 말해 보세요.",
-    en: "Name three sounds you can hear right now.",
-    noteKo: "그 소리의 크기와 높낮이를 자세히 묘사해 주세요. 들리는 소리가 없다면 예전에 들었던 소리를 떠올려 말해 보세요.",
-    noteEn: "Describe how loud and how high each one is. If you hear nothing, recall sounds you have heard before and name them.",
+    ko: "지금 들리는 소리 하나를 자세히 묘사해 주세요.",
+    en: "Describe one sound you can hear right now in detail.",
+    noteKo: "",
+    noteEn: "",
   },
   {
     sense: ["촉각", "Touch"],
