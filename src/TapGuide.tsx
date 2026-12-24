@@ -82,7 +82,7 @@ export function TapGuide({
   // 첫 단계에서도 자리를 지켜, 버튼 위치가 단계마다 바뀌지 않게 한다.
   const back = (
     <button
-      className="stop-button"
+      className="secondary"
       disabled={index === 0}
       onClick={() => go(index - 1)}
     >

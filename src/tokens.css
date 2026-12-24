@@ -66,6 +66,8 @@
   --border-strong: var(--neutral-60);
   --overlay: color-mix(in srgb, var(--neutral-100) 50%, transparent);
   --support-error: #ec4e20;
+  --background-error: color-mix(in srgb, var(--support-error) 6%, var(--neutral-0));
+  --shadow: 0 2px 6px color-mix(in srgb, var(--neutral-100) 20%, transparent);
   /* 완료 화면 색종이 전용. 축하 느낌은 브랜드 색만으로 나지 않아 따로 둔다. */
   --confetti-yellow: #f2b705;
   --confetti-pink: #e8528a;

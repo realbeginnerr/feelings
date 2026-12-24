@@ -47,7 +47,7 @@ export function InstallButton() {
   }
   return (
     <>
-      <button className="stop-button" onClick={add}>
+      <button className="secondary" onClick={add}>
         {name}
       </button>
       {help && (

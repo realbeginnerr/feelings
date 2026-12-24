@@ -15,7 +15,7 @@ export function DoneActions({
   return (
     <>
       <Confetti />
-      <button className="stop-button" onClick={onRepeat}>
+      <button className="secondary" onClick={onRepeat}>
         {t("한 번 더", "Once more")}
       </button>
       <button className="primary" onClick={onNext}>
