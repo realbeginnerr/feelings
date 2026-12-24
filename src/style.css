@@ -1503,7 +1503,7 @@ legend {
   .quote-page {
     --card-padding-top: var(--space-03);
     --card-padding-x: var(--space-07);
-    --card-padding-y: var(--space-10);
+    --card-padding-y: var(--space-09);
     --card-gap: var(--space-03);
   }
   .viewer-toolbar-inner {
