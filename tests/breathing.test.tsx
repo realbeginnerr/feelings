@@ -53,6 +53,8 @@ beforeEach(() => {
   // 음소거 설정은 기억되므로 시험마다 비운다.
   localStorage.clear();
   sessionStorage.clear();
+  // 소리는 기본이 꺼짐이라, 읽는 내용을 확인하는 시험은 켠 상태로 시작한다.
+  sessionStorage.setItem("counsel.soundOn", "1");
   localStorage.setItem("counsel.language", "ko");
   location.hash = "";
   // 문장 데이터가 끝내 오지 않아도 호흡은 쓸 수 있어야 한다.
@@ -117,6 +119,18 @@ describe("senses guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
     screen.getByText("두 번째 감각");
     expect(spoken()).toEqual([]);
+  });
+  it("starts with sound off and remembers turning it on", () => {
+    sessionStorage.clear();
+    location.hash = "#/senses";
+    render(<App />);
+    screen.getByText("소리로 들으려면 켜 주세요.");
+    fireEvent.click(screen.getByRole("button", { name: "소리 켜기" }));
+    expect(screen.queryByText("소리로 들으려면 켜 주세요.")).toBeNull();
+    cleanup();
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "시작" }));
+    expect(spoken()).toEqual(["지금 눈에 보이는 것 하나를 자세히 묘사해 주세요."]);
   });
   it("shows the whole script without speaking", () => {
     location.hash = "#/senses";
