@@ -204,7 +204,7 @@ header nav.header-menu {
   word-break: keep-all;
 }
 .guide h1 {
-  font-size: var(--title-size);
+  font-size: var(--subtitle-size);
   margin-bottom: var(--title-gap);
 }
 .guide-intro {
