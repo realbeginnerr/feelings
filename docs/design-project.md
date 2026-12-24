@@ -18,6 +18,10 @@
 - `[확정]` 올림·누름·선택·포커스·비활성 같은 인터랙션 효과도 고른 Carbon 종류를 따른다. 색은 `src/tokens.css`의 토큰을 쓴다.
 - `[확정]` 예외: 비활성 버튼은 Carbon의 회색 모양 대신 **기본 모양에 투명도 50%**로 표시한다(`button:disabled`).
 - `[확정]` 예외: 글자 버튼(`.text-button`)은 마우스를 올리면 밑줄만 표시하고 배경색은 바꾸지 않는다. 카드처럼 버튼이 아닌 곳의 글자에는 밑줄을 넣지 않는다.
+- `[확정]` Carbon 부품을 쓰라는 요청을 받으면 다음을 지킨다.
+  1. 대조표를 보고, **공식 코드([carbon-design-system/carbon](https://github.com/carbon-design-system/carbon/tree/main/packages/styles/scss/components)의 해당 부품 SCSS)도 함께** 확인한다. 대조표에 부품이 이미 있어도 확인한다.
+  2. 대조표의 `적혀 있지 않음`은 "값 없음"이 아니라 "공식 코드에서 찾을 것"으로 본다. 코드에서도 못 찾으면 그렇게 밝힌다.
+  3. 만들기 **전에** 공식 모양과 다르게 할 점(기존 모양 재사용, 다른 프로젝트의 결정 포함)을 표로 보고한다. 다른 점이 없으면 없다고 적는다.
 - 종류와 상태 값은 [Carbon 대조표](../../flashcards/docs/Carbon-checklist.md)를 먼저 보고, 없으면 Carbon 공식 사이트에서 확인해 대조표에 추가한다. 지금 맞춘 범위는 [검수 결과](carbon-result.md)에 적는다.
 
 ## 모바일 상단 메뉴
