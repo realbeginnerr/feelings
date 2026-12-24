@@ -238,7 +238,7 @@ header nav.header-menu {
 .return-note > div > p {
   margin: 0;
   color: var(--body);
-  font-size: 14px;
+  font-size: var(--subtitle-size);
   text-align: center;
   word-break: keep-all;
   text-wrap: balance;
