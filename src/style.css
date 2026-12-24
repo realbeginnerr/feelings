@@ -18,7 +18,7 @@
   --primary: var(--interactive);
   --border: var(--neutral-40);
   --border-soft: var(--neutral-20);
-  --soft: var(--neutral-10);
+  --soft: var(--neutral-0);
   --body: var(--neutral-70);
   --muted-foreground: var(--neutral-60);
   --muted-soft: var(--neutral-50);
