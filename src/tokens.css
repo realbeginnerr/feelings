@@ -66,7 +66,7 @@
   /* 페이지·상단 메뉴 바탕 */
   --background: #fcfbf1;
   /* Step1~3 가운데 동그라미 */
-  --circle-background: #fdf4d5;
+  --circle-background: #d5eeea;
   --circle-text: #a3543e;
   /* 푸터처럼 어두운 면 */
   --background-inverse: var(--brand-70);
