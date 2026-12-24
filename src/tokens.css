@@ -64,6 +64,8 @@
   /* 시작 전 웃는 얼굴 일러스트 전용 */
   --face-yellow: #ffd45e;
   --face-pink: #ff8fa3;
+  /* 페이지·상단 메뉴 바탕 */
+  --background: #fcfbf1;
   /* Step1~3 가운데 동그라미 */
   --circle-background: #fdf4d5;
   --circle-text: #a3543e;
