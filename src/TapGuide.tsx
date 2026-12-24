@@ -55,7 +55,8 @@ export function TapGuide({
   intro: string;
   total: string;
   steps: Step[];
-  done: { speech: string; nextLabel?: string };
+  // result는 끝난 화면에 보여 주는 '방금 한 일' 한 줄이다.
+  done: { speech: string; result: string; nextLabel?: string };
 }) {
   const t = useText(),
     // -1은 시작 전, steps.length는 마친 상태다.
@@ -141,6 +142,7 @@ export function TapGuide({
       {active && steps.some((item) => item.note) && (
         <p className="guide-note">{step?.note}</p>
       )}
+      {finished && <p className="guide-result">{done.result}</p>}
       <p className="guide-count">
         {finished
           ? t(

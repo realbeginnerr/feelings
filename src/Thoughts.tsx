@@ -87,7 +87,11 @@ export function Thoughts({
           speech,
         };
       })}
-      done={{ speech: done, nextLabel: t("문장 보러 가기", "See quotes") }}
+      done={{
+        speech: done,
+        result: t("질문 5개에 답해 봤어요.", "You answered five questions."),
+        nextLabel: t("문장 보러 가기", "See quotes"),
+      }}
     />
   );
 }

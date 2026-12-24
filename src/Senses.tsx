@@ -75,6 +75,10 @@ export function Senses({
           "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
           "Well done. Are you feeling a little better? If not yet, it is fine to do it once more.",
         ),
+        result: t(
+          "다섯 가지 감각을 모두 살펴봤어요.",
+          "You noticed all five senses.",
+        ),
       }}
     />
   );

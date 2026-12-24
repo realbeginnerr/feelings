@@ -140,6 +140,14 @@ export function Breathing({
                 ? t("여기까지도 괜찮아요", "It is okay to stop here")
                 : t("준비되면 시작해요", "Start when you are ready")}
       </p>
+      {status === "done" && (
+        <p className="guide-result">
+          {t(
+            `약 2분 동안 ${ROUNDS}번 호흡했어요.\n천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요.`,
+            `You took ${ROUNDS} breaths in about 2 minutes.\nSlow breathing may help ease tension.`,
+          )}
+        </p>
+      )}
       <p className="guide-count">
         {active ? (
           <ProgressBar
