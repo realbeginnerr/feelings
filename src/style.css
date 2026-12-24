@@ -614,6 +614,7 @@ footer a {
   /* 손가락으로 누르기 쉬운 높이를 준다. */
   padding: var(--space-03) 0;
   color: inherit;
+  text-decoration: none;
 }
 footer span + span {
   color: var(--text-inverse-secondary);

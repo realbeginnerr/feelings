@@ -329,6 +329,8 @@ export function App() {
         </div>
       </div>
       <footer>
+        <span>칠은영쌤이필요해</span>
+        <span>© {new Date().getFullYear()} All rights reserved.</span>
         {/* 힘든 상태가 이어질 때 바로 걸 수 있게 모든 화면에 둔다. */}
         <a href="tel:1577-0199">
           {t(
@@ -336,8 +338,6 @@ export function App() {
             "Need help? Call 1577-0199 (24h, Korea)",
           )}
         </a>
-        <span>칠은영쌤이필요해</span>
-        <span>© {new Date().getFullYear()} All rights reserved.</span>
       </footer>
     </LanguageContext.Provider>
   );
