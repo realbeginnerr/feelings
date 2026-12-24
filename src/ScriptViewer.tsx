@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useText } from "./language";
 import { ModalHead } from "./ModalHead";
 
@@ -12,8 +13,8 @@ export function ScriptViewer({
 }) {
   const t = useText(),
     dialog = useRef<HTMLDialogElement>(null),
-    // 닫혀 있을 때는 대본을 그리지 않는다.
-    [open, setOpen] = useState(false);
+    // 한 번 열기 전에는 대본을 그리지 않는다. 닫히는 움직임 동안에는 남겨 둔다.
+    [opened, setOpened] = useState(false);
   return (
     <>
       <button
@@ -21,8 +22,10 @@ export function ScriptViewer({
         aria-label={t("스크립트 보기", "View script")}
         aria-haspopup="dialog"
         onClick={() => {
-          setOpen(true);
+          // 먼저 그려야 열릴 때 초점이 닫기 버튼으로 간다(Carbon passive modal).
+          flushSync(() => setOpened(true));
           dialog.current?.showModal();
+          dialog.current!.scrollTop = 0;
         }}
       >
         <svg
@@ -43,13 +46,12 @@ export function ScriptViewer({
         ref={dialog}
         className="script-dialog"
         aria-label={t("스크립트", "Script")}
-        onClose={() => setOpen(false)}
         // 바깥의 어두운 영역을 누르면 닫는다(안쪽은 아래 div가 모두 덮는다).
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
       >
-        {open && (
+        {opened && (
           <div className="script-body">
             {/* 닫기를 맨 위에 두어야 창이 대본 첫 줄부터 열린다. */}
             <ModalHead

@@ -334,8 +334,9 @@ header nav.header-menu {
   outline: 2px solid var(--focus-inset);
   outline-offset: -2px;
 }
+/* Carbon modal sm: 화면 폭의 60% → 42%(1056px~) → 36%(1312px~). 휴대폰은 꽉 채운다. */
 .script-dialog {
-  width: min(480px, calc(100vw - 32px));
+  width: 60vw;
   max-height: calc(100dvh - 64px);
   padding: 0;
   border: 1px solid var(--border-soft);
@@ -346,8 +347,67 @@ header nav.header-menu {
 .script-dialog::backdrop {
   background: var(--overlay);
 }
+@media (min-width: 1056px) {
+  .script-dialog {
+    width: 42vw;
+  }
+}
+@media (min-width: 1312px) {
+  .script-dialog {
+    width: 36vw;
+  }
+}
+/* 뒤 화면은 스크롤하지 않는다. */
+html:has(.script-dialog[open]) {
+  overflow: hidden;
+}
+/* Carbon modal: 흐려지며 24px 내려와 열리고, 반대로 닫힌다. */
+.script-dialog,
+.script-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--duration-slow),
+    transform var(--duration-slow),
+    overlay var(--duration-slow) allow-discrete,
+    display var(--duration-slow) allow-discrete;
+}
+.script-dialog {
+  transform: translateY(calc(-1 * var(--space-06)));
+}
+.script-dialog[open],
+.script-dialog[open]::backdrop {
+  opacity: 1;
+}
+.script-dialog[open] {
+  transform: none;
+}
+@starting-style {
+  .script-dialog[open],
+  .script-dialog[open]::backdrop {
+    opacity: 0;
+  }
+  .script-dialog[open] {
+    transform: translateY(calc(-1 * var(--space-06)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .script-dialog,
+  .script-dialog::backdrop {
+    transition: none;
+  }
+}
 .script-body {
-  padding: 0 var(--space-05) var(--space-05);
+  padding: 0 var(--space-05);
+}
+/* Carbon modal: 본문 아래 48px. 아래에 내용이 더 있으면 이 자리가 흐리게 덮는다. */
+.script-body::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: var(--space-09);
+  background: linear-gradient(transparent, var(--soft));
+  pointer-events: none;
 }
 /* Carbon modal 머리: 본문이 길어도 위에 남는다. */
 .modal-head {
@@ -393,8 +453,11 @@ header nav.header-menu {
   padding: 12px 0;
   border-top: 1px solid var(--border);
 }
+.script-dialog li small {
+  font-size: 14px;
+}
 .script-dialog li p {
-  margin: 4px 0 0;
+  margin: var(--space-02) 0 0;
   line-height: 1.6;
 }
 .script-dialog li[aria-current] p {
