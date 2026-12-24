@@ -34,6 +34,9 @@ import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
 import { About } from "./About";
 import { categorize } from "./categories";
+
+// Step1~3 화면. 여기서는 홈 화면에 추가 버튼이 푸터 대신 안내 상자 안에 있다.
+const stepMenus: (string | null)[] = ["home", "senses", "cbt"];
 import { useLanguage, LanguageContext } from "./language";
 
 export function App() {
@@ -284,14 +287,17 @@ export function App() {
               }}
             />
           )}
-          {(menu === "home" || menu === "senses" || menu === "cbt") && (
+          {stepMenus.includes(menu) && (
             <section className="return-note">
-              <p>
-                {t(
-                  "힘들 때 다시 오세요. 홈 화면에 추가하면 바로 열 수 있어요.",
-                  "Come back when it gets hard. Add this to your home screen to open it right away.",
-                )}
-              </p>
+              <div>
+                <p>
+                  {t(
+                    "힘들 때 다시 오세요. 홈 화면에 추가하면 바로 열 수 있어요.",
+                    "Come back when it gets hard. Add this to your home screen to open it right away.",
+                  )}
+                </p>
+                <InstallButton />
+              </div>
             </section>
           )}
           {menu === "about" && (
@@ -374,7 +380,7 @@ export function App() {
             "Need help? Call 1577-0199 (24h, Korea)",
           )}
         </a>
-        <InstallButton />
+        {!stepMenus.includes(menu) && <InstallButton />}
       </footer>
     </LanguageContext.Provider>
   );
