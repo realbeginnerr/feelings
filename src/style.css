@@ -213,6 +213,22 @@ header nav.header-menu {
   /* 원 위아래의 보이는 간격이 같도록 아래 여백을 원 영역 여백과 맞춘다. */
   margin-bottom: var(--space-04);
 }
+/* Step 화면 아래, 푸터 위의 다시 오기 안내 상자. */
+.return-note {
+  max-width: 480px;
+  margin: 0 auto var(--space-07);
+  padding: 0 var(--space-05);
+}
+.return-note p {
+  margin: 0;
+  padding: var(--space-05);
+  background: var(--soft);
+  color: var(--body);
+  font-size: 14px;
+  text-align: center;
+  word-break: keep-all;
+  text-wrap: balance;
+}
 .breathing-stage {
   position: relative;
   margin: var(--space-04) 0;

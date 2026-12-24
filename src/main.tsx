@@ -284,6 +284,16 @@ export function App() {
               }}
             />
           )}
+          {(menu === "home" || menu === "senses" || menu === "cbt") && (
+            <section className="return-note">
+              <p>
+                {t(
+                  "힘들 때 다시 오세요. 홈 화면에 추가하면 바로 열 수 있어요.",
+                  "Come back when it gets hard. Add this to your home screen to open it right away.",
+                )}
+              </p>
+            </section>
+          )}
           {menu === "about" && (
             <About onStart={() => navigate({ page: "home" })} />
           )}
