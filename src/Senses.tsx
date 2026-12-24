@@ -15,28 +15,45 @@ export const senseSteps = [
     sense: ["시각", "Sight"],
     ko: "지금 눈에 보이는 것 하나를 자세히 묘사해 주세요.",
     en: "Describe one thing you can see right now in detail.",
+    mark: ["눈에 보이는 것", "you can see"],
   },
   {
     sense: ["청각", "Hearing"],
     ko: "지금 들리는 소리 하나를 자세히 묘사해 주세요.",
     en: "Describe one sound you can hear right now in detail.",
+    mark: ["들리는 소리", "you can hear"],
   },
   {
     sense: ["촉각", "Touch"],
     ko: "지금 느껴지는 촉감 하나를 자세히 묘사해 주세요.",
     en: "Describe one thing you can feel touching you right now in detail.",
+    mark: ["느껴지는 촉감", "you can feel touching you"],
   },
   {
     sense: ["후각", "Smell"],
     ko: "지금 맡을 수 있는 향이나 기억 속 향 하나를 자세히 묘사해 주세요.",
     en: "Describe in detail one scent you can smell now or remember.",
+    mark: ["맡을 수 있는 향이나 기억 속 향", "scent you can smell now or remember"],
   },
   {
     sense: ["미각", "Taste"],
     ko: "지금 느낄 수 있는 맛이나 기억 속 맛 하나를 자세히 묘사해 주세요.",
     en: "Describe in detail one taste you notice now or remember.",
+    mark: ["느낄 수 있는 맛이나 기억 속 맛", "taste you notice now or remember"],
   },
 ];
+
+// 질문에서 감각을 가리키는 말만 굵게 강조한다.
+function emphasize(text: string, mark: string) {
+  const [before, after] = text.split(mark);
+  return (
+    <>
+      {before}
+      <strong className="sense-mark">{mark}</strong>
+      {after}
+    </>
+  );
+}
 
 export function Senses({
   language,
@@ -70,7 +87,7 @@ export function Senses({
           `${["First", "Second", "Third", "Fourth", "Fifth"][i]} sense`,
         ),
         progress: [i + 1, senseSteps.length],
-        label: t(item.ko, item.en),
+        label: emphasize(t(item.ko, item.en), t(item.mark[0], item.mark[1])),
         speech: t(item.ko, item.en),
       }))}
       done={{

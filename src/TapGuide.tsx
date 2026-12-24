@@ -14,7 +14,7 @@ export type Step = {
   count: string;
   // 진행 막대에 채울 칸과 전체 칸.
   progress: [number, number];
-  label: string;
+  label: ReactNode;
   speech: string;
 };
 
