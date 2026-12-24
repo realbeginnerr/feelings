@@ -232,7 +232,7 @@ header nav.header-menu {
   background: var(--background);
   color: var(--primary);
 }
-/* 소리 버튼은 오른쪽 위, 스크립트 버튼은 왼쪽 위. */
+/* 소리·스크립트 버튼은 오른쪽에 둔다. */
 .sound-toggle,
 .script-toggle {
   left: auto;
