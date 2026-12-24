@@ -30,8 +30,8 @@ export const thoughtSteps = [
     en: "Is that fearful thing really happening now, or is it something I imagine and worry might happen?",
     // 화면과 스크립트에 다음 문단으로 보여 주고, 음성으로는 읽지 않는다.
     note: [
-      "지금 위험하거나 몸이 많이 힘들면 119나 1577-0199에 도움을 청하세요.",
-      "If you are in danger or feel very unwell right now, call 119 or 1577-0199.",
+      "몸이 많이 힘들면 119나 1577-0199에 도움을 청하세요.",
+      "If you feel very unwell, you can call 119 or 1577-0199.",
     ],
   },
   {
