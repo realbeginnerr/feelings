@@ -239,7 +239,7 @@ header nav.header-menu {
   display: none;
 }
 .return-note > div {
-  padding: var(--space-08) var(--space-05);
+  padding: var(--space-07) var(--space-05);
   background: var(--background-footer);
   text-align: center;
 }
