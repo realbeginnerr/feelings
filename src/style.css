@@ -233,9 +233,14 @@ header nav.header-menu {
   color: var(--primary);
 }
 /* 소리 버튼은 오른쪽 위, 스크립트 버튼은 왼쪽 위. */
-.sound-toggle {
+.sound-toggle,
+.script-toggle {
   left: auto;
   right: 0;
+}
+/* 스크립트 버튼은 소리 버튼 바로 아래에 둔다. */
+.script-toggle {
+  top: calc(var(--control-height-lg) + var(--space-03));
 }
 /* 꺼진 상태는 흐리게 보여 켜진 상태와 구별한다. */
 .sound-toggle[data-muted="true"] {
