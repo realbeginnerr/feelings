@@ -48,7 +48,7 @@ export function Senses({
         "소리 내어 말해도 좋고, 속으로 말해도 좋아요.",
         "You may say it aloud or in your head.",
       )}
-      total={t("5단계", "5 steps")}
+      total={t("5단계 · 약 1분", "5 steps · about 1 minute")}
       steps={senseSteps.map((item, i) => ({
         circle: t(item.sense[0], item.sense[1]),
         count: t(
