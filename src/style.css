@@ -356,7 +356,7 @@ header nav.header-menu {
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 40px;
+  font-size: var(--title-size);
   color: var(--foreground);
   font-variant-numeric: tabular-nums;
 }
