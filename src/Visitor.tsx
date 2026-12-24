@@ -375,6 +375,8 @@ export function Visitor({
             </main>
           ) : (
             <main className="reading" ref={cards}>
+              {/* 화면 낭독기에 어느 화면인지 알린다. */}
+              <h1 className="sr-only">{t("문장 읽기", "Reading quotes")}</h1>
               {ordered.map((q, i) => (
                 <article
                   className="quote-page"

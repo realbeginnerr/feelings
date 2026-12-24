@@ -577,6 +577,11 @@ html:has(.script-dialog[open]) {
   height: 100%;
   transition: width 1s linear;
 }
+.empty h1 {
+  /* 검색어가 든 제목이 단어 중간에서 끊기지 않게 한다. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1505,6 +1510,10 @@ legend {
     --card-padding-x: var(--space-07);
     --card-padding-y: var(--space-09);
     --card-gap: var(--space-03);
+  }
+  /* 긴 문장이 화면을 다 채우지 않게 휴대폰에서는 한 단계 작게 둔다. */
+  .quote-page .quote-text {
+    font-size: 24px;
   }
   .viewer-toolbar-inner {
     padding: 0 var(--space-05);
