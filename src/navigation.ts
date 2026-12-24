@@ -6,17 +6,23 @@ export type Route = {
     | "senses"
     | "cbt"
     | "sentences"
+    | "about"
     | "viewer"
     | "detail"
     | "search"
     | "admin";
   id?: string;
 };
-export type Menu = "home" | "senses" | "cbt" | "sentences";
+export type Menu = "home" | "senses" | "cbt" | "sentences" | "about";
 // 뷰어·상세·검색은 모두 문장 메뉴에 속한다.
 export function menuOf(route: Route): Menu | null {
   if (route.page === "admin") return null;
-  if (route.page === "home" || route.page === "senses" || route.page === "cbt")
+  if (
+    route.page === "home" ||
+    route.page === "senses" ||
+    route.page === "cbt" ||
+    route.page === "about"
+  )
     return route.page;
   return "sentences";
 }
@@ -26,6 +32,7 @@ export function readRoute(): Route {
   if (hash === "#/senses") return { page: "senses" };
   if (hash === "#/cbt") return { page: "cbt" };
   if (hash === "#/sentences") return { page: "sentences" };
+  if (hash === "#/about") return { page: "about" };
   if (hash === "#/read") return { page: "viewer" };
   if (hash.startsWith("#/quotes/")) {
     try {
@@ -54,6 +61,7 @@ export function routeHash(route: Route) {
           senses: "#/senses",
           cbt: "#/cbt",
           sentences: "#/sentences",
+          about: "#/about",
           viewer: "#/read",
           admin: "#admin",
         } as const

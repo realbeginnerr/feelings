@@ -177,7 +177,7 @@ header nav.header-menu {
   grid-row: 1;
   align-self: end;
   display: grid;
-  grid-template-columns: repeat(4, 96px);
+  grid-template-columns: repeat(5, 96px);
   justify-content: center;
   gap: 8px;
 }
@@ -384,6 +384,34 @@ header nav.header-menu {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+/* 서비스 소개: 제목은 가운데, 읽는 글은 왼쪽 정렬. */
+.about :is(h2, dl, ul) {
+  text-align: left;
+}
+.about h2 {
+  font-size: 16px;
+  margin: var(--space-07) 0 var(--space-03);
+}
+.about dl > div {
+  display: flex;
+  gap: var(--space-05);
+  padding: var(--space-03) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.about dt {
+  flex: 0 0 48px;
+  font-weight: 600;
+}
+.about dd {
+  margin: 0;
+  word-break: keep-all;
+}
+.about ul {
+  padding-left: var(--space-05);
+  margin: 0 0 var(--space-07);
+  line-height: 1.6;
+  word-break: keep-all;
 }
 .guide-actions {
   display: flex;
@@ -1061,6 +1089,14 @@ legend {
   }
 }
 @media (max-width: 1199px) {
+  /* 좁은 화면에서는 메뉴 5개가 글자 너비만큼만 차지해 로고·관리자와 겹치지 않는다. */
+  header nav.header-menu {
+    grid-template-columns: repeat(5, auto);
+  }
+  .header-menu a {
+    padding: 0 var(--space-03);
+    white-space: nowrap;
+  }
   .header-end {
     display: contents;
   }
@@ -1094,7 +1130,7 @@ legend {
     justify-self: stretch;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .header-menu a:nth-child(4) {
+  .header-menu a:nth-child(n + 4) {
     display: none;
   }
   .menu-toggle {

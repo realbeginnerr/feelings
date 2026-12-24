@@ -31,6 +31,7 @@ import { ModalHead } from "./ModalHead";
 import { Breathing } from "./Breathing";
 import { Senses } from "./Senses";
 import { Thoughts } from "./Thoughts";
+import { About } from "./About";
 import { categorize } from "./categories";
 import { useLanguage, LanguageContext } from "./language";
 
@@ -157,6 +158,17 @@ export function App() {
         >
           {t("평상시", "Everyday")}
         </a>
+        <a
+          className="more-link"
+          href={routeHash({ page: "about" })}
+          aria-current={menu === "about" ? "page" : undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            navigate({ page: "about" });
+          }}
+        >
+          {t("서비스 소개", "About")}
+        </a>
         <div className="header-end">
         <nav aria-label={t("주요 메뉴", "Main navigation")}>
           <button
@@ -201,7 +213,10 @@ export function App() {
         {/* 모바일에서만 보인다. Step 밖의 메뉴를 여닫는다. */}
         <button
           type="button"
-          className={"menu-toggle" + (menu === "sentences" ? " current" : "")}
+          className={
+            "menu-toggle" +
+            (menu === "sentences" || menu === "about" ? " current" : "")
+          }
           aria-expanded={menuOpen}
           aria-controls="more-menu"
           aria-label={t("더보기", "More")}
@@ -262,6 +277,9 @@ export function App() {
               language={language}
               onNext={() => navigate({ page: "sentences" })}
             />
+          )}
+          {menu === "about" && (
+            <About onStart={() => navigate({ page: "home" })} />
           )}
           {loading ? (
             needsData && (
