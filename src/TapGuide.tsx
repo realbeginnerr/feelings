@@ -139,12 +139,12 @@ export function TapGuide({
         )}
       </div>
       <div className="guide-stop">
-        {finished && <InstallButton />}
         {active && (
           <button className="text-button" onClick={stop}>
             {t("그만하기", "Stop")}
           </button>
         )}
+        <InstallButton />
       </div>
     </main>
   );
