@@ -136,14 +136,6 @@ export function Breathing({
                 : exhaleText
               : t("준비되면 시작해요", "Start when you are ready")}
       </p>
-      {status === "done" && (
-        <p className="guide-result">
-          {t(
-            `약 2분 동안 ${ROUNDS}번 호흡했어요.\n천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요.`,
-            `You took ${ROUNDS} breaths in about 2 minutes.\nSlow breathing may help ease tension.`,
-          )}
-        </p>
-      )}
       <p className="guide-count">
         {active ? (
           <ProgressBar
@@ -153,8 +145,8 @@ export function Breathing({
           />
         ) : status === "done"
             ? t(
-              "조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.",
-              "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
+              `약 2분 동안 ${ROUNDS}번 호흡했어요.\n천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요.\n조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.`,
+              `You took ${ROUNDS} breaths in about 2 minutes.\nSlow breathing may help ease tension.\nAre you feeling a little better?\nIf not yet, it is fine to do it once more.`,
             )
             : (
                 t("약 2분", "About 2 minutes")

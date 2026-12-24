@@ -401,17 +401,11 @@ header nav.header-menu {
   /* 두 줄이 될 때 한 단어만 넘어가지 않게 줄 길이를 고르게 나눈다. */
   text-wrap: balance;
 }
-/* 끝난 화면에서 방금 한 일을 알려 주는 글. */
-.guide-result {
+.guide-count {
+  /* 완료 화면은 방금 한 일과 질문을 한 문단에 줄을 나눠 보여 준다. */
   white-space: pre-line;
   word-break: keep-all;
-  margin: var(--space-03) 0 var(--space-06);
-  color: var(--body);
   line-height: 1.6;
-}
-.guide-count {
-  /* 완료 화면의 질문과 안내를 두 줄로 보여 준다. */
-  white-space: pre-line;
   color: var(--body);
   font-variant-numeric: tabular-nums;
 }

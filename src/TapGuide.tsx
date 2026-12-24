@@ -130,13 +130,12 @@ export function TapGuide({
             ? t("잠시 멈췄어요", "Paused")
             : (step?.label ?? t("준비되면 시작해요", "Start when you are ready"))}
       </p>
-      {finished && <p className="guide-result">{done.result}</p>}
       <p className="guide-count">
         {finished
-          ? t(
+          ? `${done.result}\n${t(
               "조금 나아지셨나요?\n아직이면 한 번 더 해도 좋아요.",
               "Are you feeling a little better?\nIf not yet, it is fine to do it once more.",
-            )
+            )}`
           : step ? (
               <ProgressBar
                 label={step.count}
