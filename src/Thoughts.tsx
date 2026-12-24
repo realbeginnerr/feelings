@@ -63,8 +63,8 @@ export function Thoughts({
     length = thoughtSteps[thoughtSteps.length - 1].question,
     done = t(thoughtDone.ko, thoughtDone.en),
     result = t(
-      "사실과 상상을 구분하고 기울어진 생각의 균형을 잡아 주는 질문 5개에 답해 봤어요.",
-      "You answered five questions that separate fact from imagination and balance one-sided thoughts.",
+      "편향된 생각의 균형을 잡아주는 질문 5개에 답해 봤어요.",
+      "You answered five questions that balance one-sided thoughts.",
     );
   return (
     <TapGuide
