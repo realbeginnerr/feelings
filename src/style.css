@@ -277,7 +277,7 @@ header nav.header-menu {
 }
 @media (hover: hover) {
   .toggletip button:hover {
-    background: var(--neutral-90);
+    background: var(--interactive-hover);
   }
 }
 .toggletip button:focus-visible {
@@ -1637,11 +1637,10 @@ html[data-page-direction="back"]::view-transition-new(root) {
   .primary:hover:not(:disabled) {
     background: var(--interactive-hover);
   }
+  /* 테두리 버튼은 꽉 채우면 너무 진해, Carbon ghost의 연한 올림색을 쓴다. */
   .secondary:hover:not(:disabled),
   .stop-button:hover:not(:disabled) {
-    background: var(--interactive-hover);
-    border-color: var(--interactive-hover);
-    color: var(--neutral-0);
+    background: var(--background-hover);
   }
 }
 .primary:active:not(:disabled) {
@@ -1649,9 +1648,7 @@ html[data-page-direction="back"]::view-transition-new(root) {
 }
 .secondary:active:not(:disabled),
 .stop-button:active:not(:disabled) {
-  background: var(--interactive-active);
-  border-color: var(--interactive-active);
-  color: var(--neutral-0);
+  background: var(--background-active);
 }
 @media (hover: hover) {
   :is(.sound-toggle, .script-toggle, .share-button, .menu-toggle, .language-button, .nav-admin):hover:not(:disabled) {
