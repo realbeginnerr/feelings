@@ -357,7 +357,7 @@ header nav.header-menu {
   display: grid;
   place-items: center;
   font-size: 40px;
-  color: var(--circle-text);
+  color: var(--foreground);
   font-variant-numeric: tabular-nums;
 }
 /* 시작 전의 작아진 원(120px) 안에 들어가는 웃는 얼굴. */
