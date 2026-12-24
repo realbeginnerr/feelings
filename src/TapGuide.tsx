@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useText, type Language } from "./language";
 import { CalmFace } from "./CalmFace";
 import { ScriptViewer } from "./ScriptViewer";
@@ -9,7 +9,8 @@ import { ProgressBar } from "./ProgressBar";
 import { readProgress, useSaveProgress } from "./progress";
 
 export type Step = {
-  circle?: string;
+  // 원 안에 보여 주는 그림.
+  circle?: ReactNode;
   count: string;
   // 진행 막대에 채울 칸과 전체 칸.
   progress: [number, number];

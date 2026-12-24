@@ -1,5 +1,13 @@
 import { useText, type Language } from "./language";
 import { TapGuide } from "./TapGuide";
+import sight from "./assets/senses/sight.webp";
+import hearing from "./assets/senses/hearing.webp";
+import touch from "./assets/senses/touch.webp";
+import smell from "./assets/senses/smell.webp";
+import taste from "./assets/senses/taste.webp";
+
+// senseSteps와 같은 순서의 원 안 그림.
+const images = [sight, hearing, touch, smell, taste];
 
 // 화면에 크게 보여 주고 음성으로도 읽는 질문.
 export const senseSteps = [
@@ -50,7 +58,13 @@ export function Senses({
       )}
       total={t("5단계 · 약 1분", "5 steps · about 1 minute")}
       steps={senseSteps.map((item, i) => ({
-        circle: t(item.sense[0], item.sense[1]),
+        circle: (
+          <img
+            className="sense-image"
+            src={images[i]}
+            alt={t(item.sense[0], item.sense[1])}
+          />
+        ),
         count: t(
           `${["첫", "두", "세", "네", "다섯"][i]} 번째 감각`,
           `${["First", "Second", "Third", "Fourth", "Fifth"][i]} sense`,
