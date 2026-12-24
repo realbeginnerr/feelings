@@ -6,7 +6,6 @@ import { DoneActions } from "./DoneActions";
 import { InstallButton } from "./InstallButton";
 import { ProgressBar } from "./ProgressBar";
 import { KeepNote } from "./KeepNote";
-import { RestartButton } from "./RestartButton";
 import { readProgress, useSaveProgress } from "./progress";
 import { speak, stopSpeaking } from "./speech";
 
@@ -97,13 +96,6 @@ export function Breathing({
     setStopped(true);
     setStatus("idle");
     setSecond(0);
-  }
-  function pauseToAsk() {
-    const wasRunning = status === "running";
-    if (wasRunning) pause();
-    return () => {
-      if (wasRunning) setStatus("running");
-    };
   }
   return (
     <main className="guide">
@@ -216,7 +208,9 @@ export function Breathing({
       {/* 주 버튼에 시선이 가도록 맨 아래의 글자 버튼으로 둔다. 자리는 늘 잡아 화면이 움직이지 않게 한다. */}
       <div className="guide-stop">
         {active && (
-          <RestartButton onPause={pauseToAsk} onConfirm={stop} />
+          <button className="text-button" onClick={stop}>
+            {t("처음으로", "Start over")}
+          </button>
         )}
         <InstallButton />
       </div>

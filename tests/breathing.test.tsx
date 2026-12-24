@@ -34,15 +34,9 @@ const tick = async (seconds: number) => {
       vi.advanceTimersByTime(1000);
     });
 };
-// '처음으로'를 누르고 팝업에서 한 번 더 확인한다.
-const startOver = () => {
+// '처음으로'는 묻지 않고 바로 돌아간다.
+const startOver = () =>
   fireEvent.click(screen.getByRole("button", { name: "처음으로" }));
-  fireEvent.click(
-    within(screen.getByRole("dialog")).getByRole("button", {
-      name: "처음으로",
-    }),
-  );
-};
 beforeEach(() => {
   vi.useFakeTimers();
   vi.clearAllMocks();
