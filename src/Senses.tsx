@@ -33,7 +33,7 @@ export const senseSteps = [
     sense: ["후각", "Smell"],
     ko: "지금 맡을 수 있는 향이나 기억 속 향 하나를 자세히 묘사해 주세요.",
     en: "Describe in detail one scent you can smell now or remember.",
-    mark: ["맡을 수 있는 향이나 기억 속 향", "scent you can smell now or remember"],
+    mark: ["맡을 수 있는 향", "scent you can smell"],
   },
   {
     sense: ["미각", "Taste"],
