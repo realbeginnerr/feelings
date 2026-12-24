@@ -224,13 +224,17 @@ header nav.header-menu {
   left: 0;
   display: grid;
   place-items: center;
-  width: var(--control-height-lg);
-  height: var(--control-height-lg);
+  width: var(--control-height-md);
+  height: var(--control-height-md);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--background);
   color: var(--primary);
+}
+:is(.sound-toggle, .script-toggle) svg {
+  width: var(--space-05);
+  height: var(--space-05);
 }
 /* 소리·스크립트 버튼은 오른쪽에 둔다. */
 .sound-toggle,
@@ -240,7 +244,7 @@ header nav.header-menu {
 }
 /* 스크립트 버튼은 소리 버튼 바로 아래에 둔다. */
 .script-toggle {
-  top: calc(var(--control-height-lg) + var(--space-03));
+  top: calc(var(--control-height-md) + var(--space-03));
 }
 /* 꺼진 상태는 흐리게 보여 켜진 상태와 구별한다. */
 .sound-toggle[data-muted="true"] {
@@ -265,8 +269,8 @@ header nav.header-menu {
   content: "";
   position: absolute;
   top: 100%;
-  /* 화살표 끝을 48px 버튼 가운데에 맞춘다. */
-  right: 18px;
+  /* 화살표 끝을 40px 버튼 가운데에 맞춘다. */
+  right: 14px;
   border: 6px solid transparent;
   border-top-color: var(--background-inverse);
 }
