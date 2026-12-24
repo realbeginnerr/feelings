@@ -72,15 +72,16 @@ describe("thought guide", () => {
     fireEvent.click(screen.getByRole("button", { name: "시작" }));
     await tick(120);
     expect(spoken()).toHaveLength(1);
-    expect(spoken()[0]).toContain("다섯 가지를 천천히 물어볼게요");
-    expect(spoken()[0]).toMatch(/지금 어떤 감정이 느껴지나요\?$/);
+    expect(spoken()[0]).toBe(
+      "지금의 감정을 알아차리는 단계예요. 지금 어떤 감정이 느껴지나요?",
+    );
     fireEvent.click(screen.getByRole("button", { name: "다음" }));
-    expect(spoken()[1]).toContain("알아차리기만 하면 돼요. 몸에는 어떤 느낌이 있나요?");
+    expect(spoken()[1]).toBe("몸에는 어떤 느낌이 있나요?");
     screen.getByText("1/5번째");
     for (let i = 0; i < 5; i++)
       fireEvent.click(screen.getByRole("button", { name: "다음" }));
     expect(spoken()).toHaveLength(7);
-    expect(spoken()[2]).toMatch(/^지금 가장 두려운 것은/);
+    expect(spoken()[2]).toMatch(/^지금 두려움이 느껴진다면/);
     screen.getByRole("button", { name: "한 번 더" });
   });
 });
