@@ -99,7 +99,7 @@ describe("senses guide", () => {
       "지금 느껴지는 촉감 하나를 자세히 묘사해 주세요.",
       "지금 나는 향이나 기억 속 향 하나를 자세히 묘사해 주세요.",
       "지금 느낄 수 있는 맛이나 기억 속 맛 하나를 자세히 묘사해 주세요.",
-      "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
+      "잘하셨어요. 다섯 가지 감각을 모두 살펴봤어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "한 번 더" }));
     startOver();
@@ -175,7 +175,7 @@ describe("breathing home", () => {
     screen.getByRole("button", { name: "한 번 더" });
     expect(spoken().filter((text) => text === "내쉬고")).toHaveLength(12);
     expect(spoken().at(-1)).toBe(
-      "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
+      "잘하셨어요. 약 2분 동안 12번 호흡했어요. 천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
     );
     screen.getByText(/조금 나아지셨나요/);
     fireEvent.click(screen.getByRole("button", { name: "다음 단계로" }));

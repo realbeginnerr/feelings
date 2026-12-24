@@ -60,8 +60,8 @@ export function Breathing({
         setStatus("done");
         say(
           t(
-            "잘하셨어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.",
-            "Well done. Are you feeling a little better? If not yet, it is fine to do it once more.",
+            `잘하셨어요. 약 2분 동안 ${ROUNDS}번 호흡했어요. 천천히 호흡하면 긴장을 푸는 데 도움이 될 수 있어요. 조금 나아지셨나요? 아직이면 한 번 더 해도 좋아요.`,
+            `Well done. You took ${ROUNDS} breaths in about 2 minutes. Slow breathing may help ease tension. Are you feeling a little better? If not yet, it is fine to do it once more.`,
           ),
         );
         return;

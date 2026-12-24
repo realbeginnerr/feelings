@@ -61,7 +61,8 @@ export function Thoughts({
 }) {
   const t = useText(),
     length = thoughtSteps[thoughtSteps.length - 1].question,
-    done = t(thoughtDone.ko, thoughtDone.en);
+    done = t(thoughtDone.ko, thoughtDone.en),
+    result = t("질문 5개에 답해 봤어요.", "You answered five questions.");
   return (
     <TapGuide
       id="cbt"
@@ -88,8 +89,9 @@ export function Thoughts({
         };
       })}
       done={{
-        speech: done,
-        result: t("질문 5개에 답해 봤어요.", "You answered five questions."),
+        // 화면에만 있는 문장 없이, 방금 한 일도 읽는다.
+        speech: `${result} ${done}`,
+        result,
         nextLabel: t("문장 보러 가기", "See quotes"),
       }}
     />
