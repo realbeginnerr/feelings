@@ -590,9 +590,12 @@ html:has(.script-dialog[open]) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* 서비스 소개: 제목은 가운데, 읽는 글은 왼쪽 정렬. */
-.about :is(h2, dl, ul) {
+/* 서비스 소개는 제목부터 버튼까지 본문 폭 안에서 왼쪽에 맞춘다. */
+.about :is(h1, h2, p, dl, ul) {
   text-align: left;
+}
+.about .guide-actions {
+  justify-content: flex-start;
 }
 .about h2 {
   font-size: 16px;
