@@ -365,8 +365,8 @@ header nav.header-menu {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: var(--space-11);
-  height: var(--space-11);
+  width: calc(var(--space-09) + var(--space-03));
+  height: calc(var(--space-09) + var(--space-03));
 }
 .calm-face-skin {
   fill: var(--face-yellow);
