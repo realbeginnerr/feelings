@@ -61,18 +61,27 @@ export function TapGuide({
     // -1은 시작 전, steps.length는 마친 상태다.
     [index, setIndex] = useState(() => readProgress(id) ?? -1),
     [muted, setMuted] = useMuted(),
-    [stopped, setStopped] = useState(false);
+    [stopped, setStopped] = useState(false),
+    [paused, setPaused] = useState(false);
   const finished = index === steps.length,
     active = index >= 0 && !finished,
     step = active ? steps[index] : undefined;
   useSaveProgress(id, active ? index : null);
   // 누른 순간에 읽어야 아이폰에서 소리가 난다.
   function go(next: number) {
+    setPaused(false);
     setIndex(next);
     if (!muted) speak(steps[next]?.speech ?? done.speech, language);
   }
+  // 일시정지는 읽던 음성을 멈추고, 계속은 지금 단계를 처음부터 다시 읽는다.
+  function togglePause() {
+    if (paused) return go(index);
+    stopSpeaking();
+    setPaused(true);
+  }
   function stop() {
     stopSpeaking();
+    setPaused(false);
     setStopped(true);
     setIndex(-1);
   }
@@ -120,10 +129,12 @@ export function TapGuide({
       <p className="guide-phase" role="status">
         {finished
           ? t("잘하셨어요", "Well done")
-          : (step?.label ??
-            (stopped
-              ? t("여기까지도 괜찮아요", "It is okay to stop here")
-              : t("준비되면 시작해요", "Start when you are ready")))}
+          : active && paused
+            ? t("잠시 멈췄어요", "Paused")
+            : (step?.label ??
+              (stopped
+                ? t("여기까지도 괜찮아요", "It is okay to stop here")
+                : t("준비되면 시작해요", "Start when you are ready")))}
       </p>
       {/* 진행 중에는 안내가 없는 단계에도 자리를 지켜 버튼 위치가 바뀌지 않게 한다.
           시작 전과 마친 뒤에는 자리를 잡지 않아 다른 단계 화면과 배치가 같다. */}
@@ -151,6 +162,20 @@ export function TapGuide({
         {active ? (
           <>
             {back}
+            <button className="ghost" onClick={togglePause}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d={paused ? "M8 5v14l11-7z" : "M6 5h4v14H6zM14 5h4v14h-4z"}
+                />
+              </svg>
+              {paused ? t("계속", "Resume") : t("일시정지", "Pause")}
+            </button>
             <button className="primary" onClick={() => go(index + 1)}>
               {t("다음", "Next")}
               <Chevron d="M9 5l7 7-7 7" />
