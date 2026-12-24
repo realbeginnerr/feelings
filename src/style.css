@@ -408,6 +408,8 @@ header nav.header-menu {
   /* 완료 화면은 방금 한 일과 질문을 한 문단에 줄을 나눠 보여 준다. */
   white-space: pre-line;
   word-break: keep-all;
+  /* 긴 문장이 한 단어만 다음 줄로 넘어가지 않게 한다. pre-line 뒤에 둬야 적용된다. */
+  text-wrap: balance;
   line-height: 1.6;
   color: var(--body);
   font-variant-numeric: tabular-nums;
