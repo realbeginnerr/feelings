@@ -9,6 +9,8 @@
   --brand-40: #86ad94;
   --brand-50: #669377;
   --brand-70: #548065;
+  /* Carbon의 '60Hover'처럼 올림 전용인 반 단계 색 */
+  --brand-70-hover: #446f55;
   --brand-80: #1f4b32;
   --brand-90: #07361f;
   --neutral-0: #ffffff;
@@ -40,8 +42,8 @@
   --duration-slow: 0.24s;
 
   --interactive: var(--brand-70);
-  --interactive-hover: var(--brand-80);
-  --interactive-active: var(--brand-90);
+  --interactive-hover: var(--brand-70-hover);
+  --interactive-active: var(--brand-80);
   --layer-selected: var(--brand-10);
   /* Carbon 상태: 올림·누름·비활성·포커스 */
   --layer-hover: var(--neutral-20);
