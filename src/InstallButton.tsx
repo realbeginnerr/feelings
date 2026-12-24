@@ -35,6 +35,7 @@ export function InstallButton() {
         <Dialog
           title={t("홈 화면에 추가", "Add to home screen")}
           onClose={() => setHelp(false)}
+          size="xs"
         >
           <p>
             {/KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(agent)

@@ -4,9 +4,12 @@ export function Dialog({
   title,
   onClose,
   closeOutside = true,
+  size,
   children,
 }: {
   title: string;
+  // 짧은 확인·안내 팝업은 Carbon xs 크기를 쓴다.
+  size?: "xs";
   onClose: () => void;
   // 행동이 필요한 팝업은 바깥을 눌러도 닫지 않는다(Carbon).
   closeOutside?: boolean;
@@ -70,7 +73,7 @@ export function Dialog({
       }}
     >
       <section
-        className="modal emotion-dialog"
+        className={`modal emotion-dialog${size ? ` ${size}` : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

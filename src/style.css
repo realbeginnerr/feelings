@@ -1058,6 +1058,22 @@ label > select {
 .modal.compact {
   max-width: 480px;
 }
+/* Carbon modal xs: 화면 폭의 48% → 32%(1056px~) → 24%(1312px~). 휴대폰은 꽉 채운다. */
+@media (min-width: 768px) {
+  .modal.xs {
+    max-width: 48vw;
+  }
+}
+@media (min-width: 1056px) {
+  .modal.xs {
+    max-width: 32vw;
+  }
+}
+@media (min-width: 1312px) {
+  .modal.xs {
+    max-width: 24vw;
+  }
+}
 .modal form {
   display: grid;
   gap: var(--space-05);

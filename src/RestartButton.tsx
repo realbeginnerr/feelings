@@ -31,7 +31,7 @@ export function RestartButton({
         {label}
       </button>
       {asking && (
-        <Dialog title={label} onClose={cancel} closeOutside={false}>
+        <Dialog title={label} onClose={cancel} closeOutside={false} size="xs">
           <p>
             {t(
               "처음 화면으로 돌아갈 거예요. 지금까지 진행한 것은 사라져요.",
