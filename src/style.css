@@ -1041,7 +1041,7 @@ h1.list-heading {
 .small-tags span {
   font-size: 14px;
   color: var(--primary);
-  background: var(--neutral-0);
+  background: var(--background-footer);
   border-radius: var(--space-05);
   padding: 2px var(--space-03);
 }
