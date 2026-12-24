@@ -99,6 +99,27 @@ it("supports random exploration without a selected emotion and excludes private 
   expect(screen.queryByText(/원문 private/)).toBeNull();
   expect(screen.getByText("랜덤 탐색")).toBeTruthy();
 });
+it("opens the same reassuring sentence first after Step3", async () => {
+  service.loadData.mockResolvedValue({
+    quotes: [
+      ...quotes,
+      {
+        ...quote("calm", ["category-anxiety"]),
+        originalText: "불안 없애는 문장: 아직 모른다.",
+      },
+    ],
+    // loadData는 감정 묶음으로 바꿔 돌려주므로 불안 묶음을 함께 준다.
+    tags: [...tags, { ...tags[0], id: "category-anxiety", nameKo: "불안, 두려움" }],
+  });
+  window.history.replaceState(null, "", "/#/cbt");
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "시작" }));
+  for (let i = 0; i < 5; i++)
+    fireEvent.click(screen.getByRole("button", { name: "다음" }));
+  fireEvent.click(screen.getByRole("button", { name: "완료" }));
+  fireEvent.click(screen.getByRole("button", { name: "응원 문구 보러 가기" }));
+  await waitFor(() => expect(order()[0]).toBe("calm"));
+});
 it("shows recommendations as cards only, without a list view", async () => {
   await start();
   expect(document.querySelectorAll(".quote-page").length).toBeGreaterThan(0);

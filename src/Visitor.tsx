@@ -26,6 +26,7 @@ type Session = {
   round: number;
 };
 const pageSize = 20;
+const CHEER_FIRST = "불안 없애는 문장:";
 export function Visitor({
   quotes,
   tags,
@@ -105,7 +106,13 @@ export function Visitor({
   function toggle(id: string, list: string[], set: (ids: string[]) => void) {
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   }
-  function begin(ids = selected, random = false, repeat = false) {
+  // first는 맨 앞에 보여 줄 문장의 id다.
+  function begin(
+    ids = selected,
+    random = false,
+    repeat = false,
+    first?: string,
+  ) {
     const valid = ids.filter((id) =>
       tags.some((t) => t.id === id && t.isActive),
     );
@@ -118,10 +125,11 @@ export function Visitor({
       random,
       repeat ? ordered.at(-1)?.id : undefined,
     );
+    const round = result.quotes.map((q) => q.id);
     navigate({ page: "viewer" }, () => {
       setSelected(valid);
       setSession({
-        ids: result.quotes.map((q) => q.id),
+        ids: first ? [first, ...round.filter((id) => id !== first)] : round,
         selected: valid,
         random,
         fallback: result.fallback,
@@ -137,11 +145,15 @@ export function Visitor({
       );
   }
   // Step3에서 넘어오면 '불안, 두려움' 카드를 고른 것과 같이 바로 문장을 연다.
+  // 첫 카드는 항상 CHEER_FIRST로 시작하는 문장이다(관리자에서 앞 문구를 고치면 여기도 고친다).
   useEffect(() => {
     if (!cheer) return;
     onCheered?.();
     // 화면 전환은 렌더가 끝난 뒤에 해야 한다.
-    queueMicrotask(() => begin(["category-anxiety"]));
+    const first = publicQuotes.find((q) =>
+      q.originalText.startsWith(CHEER_FIRST),
+    )?.id;
+    queueMicrotask(() => begin(["category-anxiety"], false, false, first));
   }, [cheer]);
   useEffect(() => {
     if (!toast) return;
