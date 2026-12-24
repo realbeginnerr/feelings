@@ -1,7 +1,7 @@
 .language-switch {
   display: flex;
   align-items: center;
-  background: var(--surface);
+  background: var(--background-footer);
 }
 .language-button {
   border: 1px solid transparent;
