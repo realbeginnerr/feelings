@@ -1056,12 +1056,12 @@ h1.list-heading {
   line-height: var(--space-06);
   padding: 0 var(--space-03);
 }
-/* 카드가 푸터 색이라 카드 안의 태그는 흰 면이어야 보인다. */
-:is(.quote-page, .result-item) .small-tags span {
+/* 카드가 푸터 색이라 검색 결과의 태그는 흰 면이어야 보인다. */
+.result-item .small-tags span {
   background: var(--surface);
 }
-/* 문장 하나 화면의 태그는 테두리만 둔다. 높이는 24px 그대로다. */
-.quote-detail .quote-page .small-tags span {
+/* 문장 카드의 태그는 테두리만 둔다. 높이는 24px 그대로다. */
+.quote-page .small-tags span {
   background: transparent;
   border: 1px solid var(--border);
   line-height: calc(var(--space-06) - var(--space-01));
