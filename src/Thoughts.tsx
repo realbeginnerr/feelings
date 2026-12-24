@@ -26,8 +26,8 @@ export const thoughtSteps = [
   {
     question: 3,
     label: ["사실일까요, 상상일까요?", "Happening, or imagined?"],
-    ko: "그 두려운 일은 지금 실제로 일어나고 있는 일인가요, 아니면 일어날까 봐 걱정되는 내가 상상하는 일인가요?",
-    en: "Is that fearful thing really happening now, or is it something I imagine and worry might happen?",
+    ko: "그 두려운 일은 지금 실제로 일어나고 있는 일인가요, 아니면 일어날까 봐 걱정되는 내가 상상하는 일인가요? 지금 위험하거나 몸이 많이 힘들면 119나 1577-0199에 도움을 청하세요.",
+    en: "Is that fearful thing really happening now, or is it something I imagine and worry might happen? If you are in danger or feel very unwell right now, call 119 or 1577-0199.",
   },
   {
     question: 4,
