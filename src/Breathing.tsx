@@ -109,7 +109,7 @@ export function Breathing({
           style={{ transitionDuration: `${inhaling ? INHALE : EXHALE}s` }}
           aria-hidden="true"
         />
-        {status === "idle" && <CalmFace />}
+        {!active && <CalmFace happy={status === "done"} />}
         {/* 원이 커지고 작아져도 숫자 크기는 그대로다. */}
         {active && (
           <span className="breathing-number">

@@ -100,7 +100,7 @@ export function TapGuide({
       <p className="guide-intro">{intro}</p>
       <div className="breathing-stage">
         <div className="breathing-circle" data-phase="out" aria-hidden="true" />
-        {index === -1 && <CalmFace />}
+        {!active && <CalmFace happy={finished} />}
         {step?.circle && (
           <span className="breathing-number">{step.circle}</span>
         )}
