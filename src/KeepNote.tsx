@@ -6,7 +6,7 @@ export function KeepNote() {
   return (
     <p className="guide-keep">
       {t(
-        "다른 페이지에 갔다 와도 여기부터 이어져요.",
+        "다른 페이지에 갔다 와도 이 단계부터 이어져요.",
         "You can visit other pages and continue from here.",
       )}
     </p>
