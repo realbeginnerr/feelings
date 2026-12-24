@@ -38,8 +38,8 @@ export function Breathing({
     active = status === "running" || status === "paused",
     paused = status === "paused";
   useSaveProgress("breathing", active ? second : null);
-  const inhaleText = t("들이쉬세요", "Breathe in"),
-    exhaleText = t("내쉬세요", "Breathe out");
+  const inhaleText = t("들이쉬어요", "Breathe in"),
+    exhaleText = t("내쉬어요", "Breathe out");
   function say(text: string) {
     if (!muted) speak(text, language);
   }
