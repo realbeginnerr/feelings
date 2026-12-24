@@ -767,6 +767,14 @@ footer {
   gap: 8px;
   font-size: 14px;
 }
+/* 홈 화면에 추가: Carbon xs 버튼(24px·14px). 앞 글자와는 12px 떨어진다. */
+footer .stop-button {
+  min-height: var(--space-06);
+  margin-left: var(--space-02);
+  padding: 0 var(--space-05);
+  font-size: 14px;
+  line-height: 18px;
+}
 footer a {
   /* 손가락으로 누르기 쉬운 높이를 준다. */
   padding: var(--space-03) 0;
