@@ -19,8 +19,8 @@ export const senseSteps = [
   },
   {
     sense: ["촉각", "Touch"],
-    ko: "지금 몸에 닿아 있는 감촉 3개를 말해 보세요.",
-    en: "Name three things touching your body right now.",
+    ko: "지금 느껴지는 촉감 하나를 자세히 묘사해 주세요.",
+    en: "Describe one thing you can feel touching you right now in detail.",
     noteKo: "그 온도와 질감을 자세히 묘사해 주세요.",
     noteEn: "Describe the temperature and texture of each in detail.",
   },
